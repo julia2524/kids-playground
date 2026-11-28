@@ -59,6 +59,7 @@ export default function App() {
         await mobileAds().setRequestConfiguration({
           maxAdContentRating: MaxAdContentRating.G,
           tagForChildDirectedTreatment: true,
+          tagForUnderAgeOfConsent: true,
         });
 
         await mobileAds().initialize();

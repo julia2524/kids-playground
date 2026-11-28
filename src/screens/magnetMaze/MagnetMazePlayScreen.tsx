@@ -114,7 +114,7 @@ import { triggerHaptic } from "../../utils/haptic";
 // ============================================================
 
 /** 개발/테스트용 레벨·라운드 컨트롤 (다른 게임과 동일하게 기본 숨김) */
-const SHOW_TEST_CONTROLS = false;
+const SHOW_TEST_CONTROLS = true;
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
 
