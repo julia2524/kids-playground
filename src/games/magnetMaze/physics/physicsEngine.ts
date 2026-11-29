@@ -643,7 +643,11 @@ import {
   PenTarget,
   type PhysicsShared,
 } from "./physicsTypes";
-import { moveWithWalls, resolveWalls } from "./wallCollision";
+import {
+  moveWithWalls,
+  resolveWalls,
+  segmentInsideCorridor,
+} from "./wallCollision";
 
 /** 펜 중심(손가락) 좌표 → 자석 끝 좌표 */
 export function getTip(penX: number, penY: number) {
@@ -1279,95 +1283,167 @@ function stepBallPhysics(s: PhysicsShared, rawDt: number) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// 움직이는 장애물 (Level 13 전용)
+// 막대 장애물 (Level 13 전용)
 //
-// 쇠구슬 물리(stepBallPhysics)는 건드리지 않고, 그 "뒤에" 장애물 단계를 덧붙인다.
+// 막대 = 중앙 자석 좌석(obstacleX/Y)에서 고정 방향(obstacleDirX/Y)으로 뻗은 둥근 막대. 회전하지 않고 평행이동만 한다.
+// 쇠구슬 물리(stepBallPhysics)는 건드리지 않고, 그 "뒤에" 막대 단계를 덧붙인다.
 // obstacleEnabled === 0 인 레벨(Level 1~12)은 아래 함수가 한 줄도 실행되지 않는다.
+//
+// 규칙
+//  - 자석 반응은 "자석 끝 ↔ 중앙 좌석" 사이에만 있다. 막대 몸체/끝은 펜을 끌어당기지 않고, 쇠구슬과도 자석 반응이 없다.
+//  - 막대의 위치는 자석펜(과 자기 관성)으로만 바뀐다. 쇠구슬이 막대를 밀거나 끌지 못한다 (막대는 쇠구슬에게 벽처럼 단단하다).
+//  - 막대는 쇠구슬을 밀 수 있다. 쇠구슬은 벽과 보드 경계를 계속 지킨다. 밀 수 없으면(쇠구슬이 벽에 막힘) 막대가 멈춘다.
 //
 // 한 프레임의 순서
 //   1) 쇠구슬 이동 (기존 코드 그대로)
-//   2) 쇠구슬이 움직여서 생긴 겹침 해소      ← 쇠구슬이 장애물로 굴러 들어온 경우
-//   3) 장애물 이동 (서브스텝마다 벽 보정 → 쇠구슬과 겹침 해소 → 속도 반응)
-// 겹침 해소는 "위치 보정 → 속도 반응" 순서이고, 한 접촉을 한 번만 처리한다 (진동 방지).
+//   2) 쇠구슬이 움직여서 막대와 겹쳤으면 쇠구슬을 막대 밖으로 되돌림
+//   3) 막대 이동 (작은 걸음마다: 벽 검사/슬라이딩 → 쇠구슬과 겹침 해소 → 속도 반응)
 // ═══════════════════════════════════════════════════════════════
 
-/** 장애물용 보드 경계 + 벽 보정. 쇠구슬 규칙과 같지만 반지름과 reach 를 장애물 기준으로 쓴다 (둘을 섞지 않는다) */
-function clampObstacle(
+/** 막대(좌석 위치 cx, cy)가 보드 안이고 통로 안에 완전히 들어가는가. 몸체와 양 끝을 모두 본다 */
+function barFits(s: PhysicsShared, cx: number, cy: number): boolean {
+  "worklet";
+  const hl = s.obstacleHalfLength.value;
+  const ht = s.obstacleHalfThickness.value;
+  const dx = s.obstacleDirX.value;
+  const dy = s.obstacleDirY.value;
+  const core = hl - ht;
+  const ex = Math.abs(dx) * core + ht;
+  const ey = Math.abs(dy) * core + ht;
+  if (
+    cx - ex < 0 ||
+    cy - ey < 0 ||
+    cx + ex > s.boardW.value ||
+    cy + ey > s.boardH.value
+  )
+    return false;
+  const count = s.wallCount.value;
+  if (count <= 0) return true;
+  return segmentInsideCorridor(
+    s.wallSegs.value,
+    count,
+    s.obstacleWallReach.value,
+    cx - dx * core,
+    cy - dy * core,
+    cx + dx * core,
+    cy + dy * core,
+  );
+}
+
+/** (x, y) 에서 (dx, dy) 만큼 가려 할 때 막대가 들어맞는 가장 먼 비율 t (0~1). 이분 탐색 */
+function barAdvanceFraction(
   s: PhysicsShared,
   x: number,
   y: number,
-  anchorX?: number,
-  anchorY?: number,
-): ClampResult {
+  dx: number,
+  dy: number,
+): number {
   "worklet";
-  const r = s.obstacleRadius.value;
-  const reach = s.obstacleReach.value;
-  const count = s.wallCount.value;
-
-  let cx = x;
-  let cy = y;
-  let wallHit = false;
-  let wallNx = 0;
-  let wallNy = 0;
-  let edgeNx = 0;
-  let edgeNy = 0;
-
-  if (count > 0 && reach > 0) {
-    const res = resolveWalls(
-      s.wallSegs.value,
-      count,
-      reach,
-      cx,
-      cy,
-      anchorX,
-      anchorY,
-    );
-    cx = res.x;
-    cy = res.y;
-    wallHit = res.hit;
-    wallNx = -res.nx;
-    wallNy = -res.ny;
+  if (barFits(s, x + dx, y + dy)) return 1;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 7; i++) {
+    const mid = (lo + hi) * 0.5;
+    if (barFits(s, x + dx * mid, y + dy * mid)) lo = mid;
+    else hi = mid;
   }
-
-  const maxX = s.boardW.value - r;
-  const maxY = s.boardH.value - r;
-  if (cx < r) {
-    cx = r;
-    edgeNx = 1;
-  } else if (cx > maxX) {
-    cx = maxX;
-    edgeNx = -1;
-  }
-  if (cy < r) {
-    cy = r;
-    edgeNy = 1;
-  } else if (cy > maxY) {
-    cy = maxY;
-    edgeNy = -1;
-  }
-  return { x: cx, y: cy, wallHit, wallNx, wallNy, edgeNx, edgeNy };
+  return lo;
 }
 
-/** 라운드 시작/재도전 때 장애물을 정해진 자리에 두고 속도·조작 상태를 전부 지운다 */
-export function resetObstacle(s: PhysicsShared, x: number, y: number) {
+interface BarMove {
+  x: number;
+  y: number;
+  blockedX: boolean; // x 방향 이동이 벽에 막힘
+  blockedY: boolean;
+}
+
+/**
+ * 막대를 (x, y) 에서 (dx, dy) 만큼 옮긴다. 벽에 막히면 막힌 만큼만 가고, 막히지 않은 축으로는 계속 미끄러진다.
+ * 이동량은 호출하는 쪽이 BAR_STEP 이하로 나눠서 넘긴다 (벽을 뛰어넘지 못하게).
+ */
+function moveBar(
+  s: PhysicsShared,
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+): BarMove {
+  "worklet";
+  const t = barAdvanceFraction(s, x, y, dx, dy);
+  if (t >= 1) return { x: x + dx, y: y + dy, blockedX: false, blockedY: false };
+  // 대각선 이동이 막힘: 막히기 직전까지 간 뒤 한 축씩 따로 시도 (벽을 따라 미끄러짐)
+  let cx = x + dx * t;
+  let cy = y + dy * t;
+  let blockedX = false;
+  let blockedY = false;
+  if (Math.abs(dx) > 1e-9) {
+    const rx = dx * (1 - t);
+    const tx = barAdvanceFraction(s, cx, cy, rx, 0);
+    cx += rx * tx;
+    if (tx < 1) blockedX = true;
+  }
+  if (Math.abs(dy) > 1e-9) {
+    const ry = dy * (1 - t);
+    const ty = barAdvanceFraction(s, cx, cy, 0, ry);
+    cy += ry * ty;
+    if (ty < 1) blockedY = true;
+  }
+  // 한 축만 움직이는 이동이면 그 축이 막힌 것
+  if (Math.abs(dx) <= 1e-9) blockedX = false;
+  if (Math.abs(dy) <= 1e-9) blockedY = false;
+  return { x: cx, y: cy, blockedX, blockedY };
+}
+
+/** 라운드 시작/재도전 때 막대를 정해진 자리와 방향에 두고 속도·조작 상태를 전부 지운다 */
+export function resetObstacle(
+  s: PhysicsShared,
+  x: number,
+  y: number,
+  dirX: number,
+  dirY: number,
+) {
   "worklet";
   s.obstacleX.value = x;
   s.obstacleY.value = y;
   s.obstacleVX.value = 0;
   s.obstacleVY.value = 0;
+  s.obstacleDirX.value = dirX;
+  s.obstacleDirY.value = dirY;
   s.obstacleMode.value = ObstacleMode.FREE;
   s.obstacleAttachOffX.value = 0;
   s.obstacleAttachOffY.value = 0;
   s.penTarget.value = PenTarget.NONE;
 }
 
+/** 자석 끝이 좌석 중심에서 이 거리 안이면 막대를 잡는다. 막대 길이의 절반을 넘지 않게 제한해서 몸체/끝은 잡히지 않는다 */
+function seatGrabRadius(s: PhysicsShared): number {
+  "worklet";
+  return Math.min(
+    GAME_CONFIG.BAR_SEAT_ATTACH_DISTANCE,
+    s.obstacleHalfLength.value * 0.6,
+  );
+}
+
+// 주의: Reanimated 워크릿은 "자기보다 위에서 정의된" 함수만 호출할 수 있다 (정의 시점에 캡처되기 때문).
+// 그래서 attachBar 는 이 함수를 호출하는 selectPenTarget / stepObstacle 보다 위에 둔다.
+/** 막대를 자석 끝에 붙인다. 지금의 상대 위치를 기억해 두고 거기서부터 서서히 끌려 들어간다 */
+function attachBar(s: PhysicsShared, tipX: number, tipY: number) {
+  "worklet";
+  s.penTarget.value = PenTarget.OBSTACLE;
+  s.obstacleMode.value = ObstacleMode.ATTACHED;
+  s.obstacleAttachOffX.value = s.obstacleX.value - tipX;
+  s.obstacleAttachOffY.value = s.obstacleY.value - tipY;
+  s.obstacleVX.value = 0;
+  s.obstacleVY.value = 0;
+}
+
 /**
  * 터치 시작 때 한 번 호출 (movePen 으로 펜 위치를 정한 직후).
- * 펜의 "자석 끝" 좌표(펜 이미지의 좌상단이나 중심이 아님)가 어느 물체에 닿는지로 조작 대상을 정한다.
- *  - 장애물: 자석 끝이 장애물 표면에서 (ATTACH_DISTANCE - 구슬반지름) 이내
+ * 펜의 "자석 끝" 좌표(getTip, 펜 이미지의 좌상단이나 손가락 위치가 아님)가 무엇에 닿았는지로 조작 대상을 정한다.
+ *  - 막대: 자석 끝이 "중앙 좌석" 안 (몸체나 양 끝은 해당 없음)
  *  - 쇠구슬: 자석 끝이 구슬 중심에서 ATTACH_DISTANCE 이내 (기존 부착 거리 그대로)
- *  - 둘 다 닿으면 표면에 더 가까운 쪽, 아무것도 안 닿으면 NONE (기존 동작 그대로)
- * 정해진 대상은 손을 뗄 때까지 바뀌지 않는다 (GameBoard 의 onFinalize 에서 NONE 으로 되돌림).
+ *  - 둘 다 닿으면 더 가까운 쪽, 아무것도 안 닿으면 NONE (기존 동작 그대로 + 이후 좌석에 닿으면 막대가 붙을 수 있음)
+ * 한 번 정해진 대상은 손을 뗄 때까지 바뀌지 않는다 (GameBoard 의 onFinalize 에서 NONE 으로 되돌림).
  */
 export function selectPenTarget(s: PhysicsShared) {
   "worklet";
@@ -1376,23 +1452,14 @@ export function selectPenTarget(s: PhysicsShared) {
 
   const C = GAME_CONFIG;
   const tip = getTip(s.penX.value, s.penY.value);
-  const rB = s.ballRadius.value > 0 ? s.ballRadius.value : C.BALL_RADIUS;
-  const rO = s.obstacleRadius.value;
-  const margin = Math.max(0, C.ATTACH_DISTANCE - rB);
+  const dBall = distance(tip.x, tip.y, s.ballX.value, s.ballY.value);
+  const dSeat = distance(tip.x, tip.y, s.obstacleX.value, s.obstacleY.value);
+  const seatR = seatGrabRadius(s);
+  const hitBall = dBall <= C.ATTACH_DISTANCE;
+  const hitSeat = dSeat <= seatR;
 
-  const gapBall = distance(tip.x, tip.y, s.ballX.value, s.ballY.value) - rB;
-  const gapObs =
-    distance(tip.x, tip.y, s.obstacleX.value, s.obstacleY.value) - rO;
-  const hitBall = gapBall <= margin;
-  const hitObs = gapObs <= margin;
-
-  if (hitObs && (!hitBall || gapObs < gapBall)) {
-    s.penTarget.value = PenTarget.OBSTACLE;
-    s.obstacleMode.value = ObstacleMode.ATTACHED;
-    s.obstacleAttachOffX.value = s.obstacleX.value - tip.x;
-    s.obstacleAttachOffY.value = s.obstacleY.value - tip.y;
-    s.obstacleVX.value = 0;
-    s.obstacleVY.value = 0;
+  if (hitSeat && (!hitBall || dSeat / seatR < dBall / C.ATTACH_DISTANCE)) {
+    attachBar(s, tip.x, tip.y);
   } else if (hitBall) {
     s.penTarget.value = PenTarget.BALL;
   }
@@ -1401,214 +1468,200 @@ export function selectPenTarget(s: PhysicsShared) {
 interface ContactResult {
   touched: boolean;
   jammed: boolean;
-  nx: number; // 장애물 → 쇠구슬 방향 법선
+  nx: number; // 막대(가장 가까운 점) → 쇠구슬 방향 법선
   ny: number;
   ballBlocked: boolean; // 쇠구슬이 벽/보드 테두리에 막혀 더 못 밀림
-  obsBlocked: boolean; // 장애물이 벽에 막혀 더 못 밀림
+}
+
+/** 쇠구슬 중심에서 막대 중심축까지의 최근접점과 거리 */
+function ballToBar(s: PhysicsShared, bx: number, by: number) {
+  "worklet";
+  const hl = s.obstacleHalfLength.value;
+  const ht = s.obstacleHalfThickness.value;
+  const dx = s.obstacleDirX.value;
+  const dy = s.obstacleDirY.value;
+  const core = hl - ht;
+  const cx = s.obstacleX.value;
+  const cy = s.obstacleY.value;
+  let u = (bx - cx) * dx + (by - cy) * dy;
+  u = u < -core ? -core : u > core ? core : u;
+  const px = cx + dx * u;
+  const py = cy + dy * u;
+  const ex = bx - px;
+  const ey = by - py;
+  return { px, py, ex, ey, d: Math.sqrt(ex * ex + ey * ey) };
 }
 
 /**
- * 쇠구슬 ↔ 장애물 겹침 해소 (위치).
- *  - 겹친 깊이를 질량 역수 비율로 나눠 서로 반대로 민다 (질량 = 반지름², 쇠구슬 = 1)
- *  - 자석이 쥐고 있는 물체(ATTACHED)는 밀리지 않는다 (펜이 위치를 정한다)
- *  - 밀린 쪽이 벽에 막혀 덜 움직이면, 다음 반복에서 남은 깊이를 상대편이 전부 맡는다
- *  - 반복해도 해소할 수 없으면(벽과 물체 사이에 끼임) 두 물체를 prev 위치로 되돌린다 → 파고들지 않는다
- * prev = 이번 이동 "직전"의 두 물체 위치 (겹치지 않았던 상태)
+ * 쇠구슬 ↔ 막대 겹침 해소 (위치). 막대는 움직이지 않고 "쇠구슬만" 막대 밖으로 밀려난다.
+ *  - 쇠구슬은 벽/보드 경계(clampToBoardAndWalls)를 지키면서 밀려난다
+ *  - 벽에 막혀 다 못 밀려나면(쇠구슬이 막대와 벽 사이에 낌) 두 물체를 이동 "직전" 위치(prev)로 되돌린다 → 파고들지 않는다
+ *  - ballImmovable: 쇠구슬이 자석에 붙어 펜이 위치를 정하고 있고, 움직이는 쪽이 막대인 경우. 쇠구슬을 밀 수 없으므로 바로 끼임 처리
  */
-function separateBallObstacle(
+function separateBallBar(
   s: PhysicsShared,
   prevBX: number,
   prevBY: number,
-  prevOX: number,
-  prevOY: number,
+  prevBarX: number,
+  prevBarY: number,
+  ballImmovable: boolean,
 ): ContactResult {
   "worklet";
   const C = GAME_CONFIG;
   const rB = s.ballRadius.value > 0 ? s.ballRadius.value : C.BALL_RADIUS;
-  const rO = s.obstacleRadius.value;
-  const minD = rB + rO;
-  const ratio = rO / rB;
-  const massO = ratio * ratio; // 쇠구슬 질량 = 1
-  const ballHeld = s.ballMode.value === BallMode.ATTACHED;
-  const obsHeld = s.obstacleMode.value === ObstacleMode.ATTACHED;
-
+  const minD = rB + s.obstacleHalfThickness.value;
   const out: ContactResult = {
     touched: false,
     jammed: false,
     nx: 0,
     ny: 0,
     ballBlocked: false,
-    obsBlocked: false,
   };
 
-  for (let i = 0; i < C.OBSTACLE_SEPARATION_ITERS; i++) {
+  for (let i = 0; i < 4; i++) {
     const bx = s.ballX.value;
     const by = s.ballY.value;
-    const ox = s.obstacleX.value;
-    const oy = s.obstacleY.value;
-    const dx = bx - ox;
-    const dy = by - oy;
-    const d = Math.sqrt(dx * dx + dy * dy);
-    if (d >= minD) break;
+    const c = ballToBar(s, bx, by);
+    if (c.d >= minD) break;
     out.touched = true;
 
-    if (d > 1e-6) {
-      out.nx = dx / d;
-      out.ny = dy / d;
-    } else if (out.nx === 0 && out.ny === 0) {
-      // 중심이 정확히 겹침: 직전 위치 기준 방향, 그것도 없으면 +x
-      const pdx = prevBX - prevOX;
-      const pdy = prevBY - prevOY;
-      const pd = Math.sqrt(pdx * pdx + pdy * pdy);
-      if (pd > 1e-6) {
-        out.nx = pdx / pd;
-        out.ny = pdy / pd;
+    if (c.d > 1e-6) {
+      out.nx = c.ex / c.d;
+      out.ny = c.ey / c.d;
+    } else {
+      // 중심이 정확히 막대 중심축 위: 직전 위치 쪽, 그것도 없으면 막대에 수직인 방향
+      const pc = ballToBar(s, prevBX, prevBY);
+      if (pc.d > 1e-6) {
+        out.nx = pc.ex / pc.d;
+        out.ny = pc.ey / pc.d;
       } else {
-        out.nx = 1;
-        out.ny = 0;
+        out.nx = -s.obstacleDirY.value;
+        out.ny = s.obstacleDirX.value;
       }
     }
-
-    const pen = minD - d + C.OBSTACLE_SEPARATION_SLOP;
-    const invB = ballHeld || out.ballBlocked ? 0 : 1;
-    const invO = obsHeld || out.obsBlocked ? 0 : 1 / massO;
-    const sum = invB + invO;
-    if (sum <= 0) break; // 둘 다 못 움직임 → 아래 끼임 처리
-
-    const mvB = (pen * invB) / sum;
-    const mvO = (pen * invO) / sum;
-
-    if (mvB > 0) {
-      const c = clampToBoardAndWalls(
-        s,
-        bx + out.nx * mvB,
-        by + out.ny * mvB,
-        rB,
-        bx,
-        by,
-      );
-      if (Math.hypot(c.x - bx, c.y - by) < mvB * 0.9) out.ballBlocked = true;
-      s.ballX.value = c.x;
-      s.ballY.value = c.y;
+    if (ballImmovable) {
+      out.ballBlocked = true;
+      break;
     }
-    if (mvO > 0) {
-      const c = clampObstacle(s, ox - out.nx * mvO, oy - out.ny * mvO, ox, oy);
-      if (Math.hypot(c.x - ox, c.y - oy) < mvO * 0.9) out.obsBlocked = true;
-      s.obstacleX.value = c.x;
-      s.obstacleY.value = c.y;
-    }
+    const pen = minD - c.d + C.OBSTACLE_SEPARATION_SLOP;
+    const r = clampToBoardAndWalls(
+      s,
+      bx + out.nx * pen,
+      by + out.ny * pen,
+      rB,
+      bx,
+      by,
+    );
+    if (
+      Math.sqrt((r.x - bx) * (r.x - bx) + (r.y - by) * (r.y - by)) <
+      pen * 0.9
+    )
+      out.ballBlocked = true;
+    s.ballX.value = r.x;
+    s.ballY.value = r.y;
+    if (out.ballBlocked) break;
   }
 
-  // 끝까지 겹쳐 있으면 끼임 → 이동 전 위치로 되돌린다
-  const fd = distance(
-    s.ballX.value,
-    s.ballY.value,
-    s.obstacleX.value,
-    s.obstacleY.value,
-  );
-  if (fd < minD - 0.05) {
-    s.ballX.value = prevBX;
-    s.ballY.value = prevBY;
-    s.obstacleX.value = prevOX;
-    s.obstacleY.value = prevOY;
-    out.jammed = true;
-    out.touched = true;
-    out.ballBlocked = true;
-    if (out.nx === 0 && out.ny === 0) {
-      const pdx = prevBX - prevOX;
-      const pdy = prevBY - prevOY;
-      const pd = Math.sqrt(pdx * pdx + pdy * pdy);
-      out.nx = pd > 1e-6 ? pdx / pd : 1;
-      out.ny = pd > 1e-6 ? pdy / pd : 0;
+  // 아직 겹쳐 있으면 끼임 → 이동 전 위치로 되돌린다
+  if (out.touched) {
+    const c = ballToBar(s, s.ballX.value, s.ballY.value);
+    if (c.d < minD - 0.05) {
+      s.ballX.value = prevBX;
+      s.ballY.value = prevBY;
+      s.obstacleX.value = prevBarX;
+      s.obstacleY.value = prevBarY;
+      out.jammed = true;
+      out.ballBlocked = true;
     }
   }
   return out;
 }
 
 /**
- * 접촉 속도 반응 (충격량). 법선 방향으로 서로 다가오는 속도만 처리한다.
- *   j = -(1 + e) * vrel / (1/mB + 1/mO)
- * 막혀 있거나 자석이 쥐고 있는 물체는 역질량 0 (움직이지 않는 벽처럼 취급).
- * 둘 다 못 움직이면 자석이 쥔 장애물의 "쇠구슬 쪽으로 향하는 속도"만 없애서 옆으로 미끄러지게 한다.
+ * 접촉 속도 반응. 막대는 쇠구슬에게 벽처럼 단단하다 (막대의 속도는 쇠구슬 때문에 바뀌지 않는다).
+ *  - 쇠구슬이 막대 쪽으로 다가오는 중이면(상대 속도 vrel < 0) 막대와 같은 속도로 따라가며 살짝 튕겨 나간다:
+ *      v_ball += -(1 + e) * vrel * n         (vrel = (v_ball - v_bar)·n)
+ *    막대가 쇠구슬 쪽으로 움직이면 쇠구슬은 막대 속도보다 조금 더 빨리 밀려나가 곧 떨어진다 → 끌고 다니는 동작 없음
+ *  - 쇠구슬이 막혀서 못 밀리면 자석이 쥔 막대의 "쇠구슬 쪽으로 향하는 속도"만 없애 옆으로 미끄러지게 한다
  */
-function applyContactVelocity(s: PhysicsShared, c: ContactResult) {
+function applyBarContactVelocity(s: PhysicsShared, c: ContactResult) {
   "worklet";
   const C = GAME_CONFIG;
-  const rB = s.ballRadius.value > 0 ? s.ballRadius.value : C.BALL_RADIUS;
-  const ratio = s.obstacleRadius.value / rB;
-  const massO = ratio * ratio;
   const ballHeld = s.ballMode.value === BallMode.ATTACHED;
-  const obsHeld = s.obstacleMode.value === ObstacleMode.ATTACHED;
-  const invB = ballHeld || c.ballBlocked ? 0 : 1;
-  const invO = obsHeld || c.obsBlocked ? 0 : 1 / massO;
-
-  const vbx = s.ballVX.value;
-  const vby = s.ballVY.value;
   const vox = s.obstacleVX.value;
   const voy = s.obstacleVY.value;
-  const vrel = (vbx - vox) * c.nx + (vby - voy) * c.ny;
-  if (vrel >= 0) return; // 이미 멀어지는 중
 
-  const sum = invB + invO;
-  if (sum > 0) {
-    const j = (-(1 + C.OBSTACLE_BALL_RESTITUTION) * vrel) / sum;
-    if (invB > 0) {
-      let nvx = vbx + j * invB * c.nx;
-      let nvy = vby + j * invB * c.ny;
-      // 충돌 직후에도 쇠구슬 최대 속도를 넘지 않게 한다
-      const nsp = Math.sqrt(nvx * nvx + nvy * nvy);
-      if (nsp > C.MAX_SPEED) {
-        nvx = (nvx / nsp) * C.MAX_SPEED;
-        nvy = (nvy / nsp) * C.MAX_SPEED;
-      }
-      s.ballVX.value = nvx;
-      s.ballVY.value = nvy;
-      // 정지 중이던 구슬이 밀려서 움직이기 시작하면 RELEASED 로 (FREE 와 물리는 같음)
-      if (s.ballMode.value === BallMode.FREE) {
-        s.ballMode.value = BallMode.RELEASED;
-      }
-    }
-    if (invO > 0) {
-      let nvx = vox - j * invO * c.nx;
-      let nvy = voy - j * invO * c.ny;
-      const nsp = Math.sqrt(nvx * nvx + nvy * nvy);
-      if (nsp > C.MAX_SPEED) {
-        nvx = (nvx / nsp) * C.MAX_SPEED;
-        nvy = (nvy / nsp) * C.MAX_SPEED;
-      }
-      s.obstacleVX.value = nvx;
-      s.obstacleVY.value = nvy;
-    }
-  } else if (obsHeld) {
+  if (c.ballBlocked) {
+    // 쇠구슬을 밀 수 없는 접촉 → 막대가 쇠구슬 쪽으로 가던 속도 제거
     const von = vox * c.nx + voy * c.ny;
     if (von > 0) {
       s.obstacleVX.value = vox - von * c.nx;
       s.obstacleVY.value = voy - von * c.ny;
     }
+    return;
   }
+  if (ballHeld) return; // 자석이 쥔 쇠구슬의 속도는 펜 추종 제어기가 정한다
+
+  const vbx = s.ballVX.value;
+  const vby = s.ballVY.value;
+  const vrel = (vbx - vox) * c.nx + (vby - voy) * c.ny;
+  if (vrel >= 0) return; // 이미 멀어지는 중
+
+  let nvx = vbx - (1 + C.OBSTACLE_BALL_RESTITUTION) * vrel * c.nx;
+  let nvy = vby - (1 + C.OBSTACLE_BALL_RESTITUTION) * vrel * c.ny;
+  const nsp = Math.sqrt(nvx * nvx + nvy * nvy);
+  if (nsp > C.MAX_SPEED) {
+    nvx = (nvx / nsp) * C.MAX_SPEED;
+    nvy = (nvy / nsp) * C.MAX_SPEED;
+  }
+  s.ballVX.value = nvx;
+  s.ballVY.value = nvy;
+  // 정지 중이던 구슬이 밀려서 움직이기 시작하면 RELEASED 로 (FREE 와 물리는 같음)
+  if (s.ballMode.value === BallMode.FREE) s.ballMode.value = BallMode.RELEASED;
 }
 
-/** 장애물이 한 걸음 움직인 뒤(또는 쇠구슬이 움직인 뒤) 접촉을 처리한다: 위치 보정 → 속도 반응 */
-function resolveBallObstacleContact(
+/** 막대나 쇠구슬이 움직인 뒤의 접촉 처리: 위치 보정 → 속도 반응 */
+function resolveBallBarContact(
   s: PhysicsShared,
   prevBX: number,
   prevBY: number,
-  prevOX: number,
-  prevOY: number,
+  prevBarX: number,
+  prevBarY: number,
+  barMoved: boolean,
 ) {
   "worklet";
-  const c = separateBallObstacle(s, prevBX, prevBY, prevOX, prevOY);
-  if (c.touched) applyContactVelocity(s, c);
+  const c = separateBallBar(
+    s,
+    prevBX,
+    prevBY,
+    prevBarX,
+    prevBarY,
+    barMoved && s.ballMode.value === BallMode.ATTACHED,
+  );
+  if (!c.touched) return;
+  applyBarContactVelocity(s, c);
 }
 
-/** 장애물 한 스텝: 자석 부착 이동 / 놓은 뒤 관성 이동. 서브스텝마다 벽 보정과 쇠구슬 접촉을 처리한다 */
+/** 막대 한 스텝: 자석 부착 이동 / 놓은 뒤 관성 이동. 작은 걸음마다 벽 검사와 쇠구슬 접촉을 처리한다 */
 function stepObstacle(s: PhysicsShared, dt: number) {
   "worklet";
   const C = GAME_CONFIG;
-  const step = C.COLLISION_STEP;
+  const tip = getTip(s.penX.value, s.penY.value);
+
+  // ── 0) 아직 아무것도 잡지 않은 채(NONE) 자석 끝이 중앙 좌석에 닿으면 막대가 붙는다 (쇠구슬이 붙어 있거나 잡힌 상태가 아닐 때만) ──
+  if (
+    s.penActive.value === 1 &&
+    s.penTarget.value === PenTarget.NONE &&
+    s.obstacleMode.value !== ObstacleMode.ATTACHED &&
+    s.ballMode.value !== BallMode.ATTACHED &&
+    distance(tip.x, tip.y, s.obstacleX.value, s.obstacleY.value) <=
+      seatGrabRadius(s)
+  ) {
+    attachBar(s, tip.x, tip.y);
+  }
+
   const active =
     s.penActive.value === 1 && s.penTarget.value === PenTarget.OBSTACLE;
-  const tip = getTip(s.penX.value, s.penY.value);
 
   // ── 1) 손을 뗐다 → 분리 (쇠구슬과 같은 관성 규칙) ──
   if (!active && s.obstacleMode.value === ObstacleMode.ATTACHED) {
@@ -1624,8 +1677,10 @@ function stepObstacle(s: PhysicsShared, dt: number) {
     s.obstacleMode.value = ObstacleMode.RELEASED;
   }
 
+  const step = C.BAR_STEP;
+
   if (s.obstacleMode.value === ObstacleMode.ATTACHED) {
-    // ── 2) 부착: 쇠구슬과 같은 PD 추종 ──
+    // ── 2) 부착: 쇠구슬과 같은 PD 추종. 막대는 막힌 방향으로는 못 가고 열린 방향으로 미끄러진다 ──
     const decay = Math.exp(-C.ATTACH_SNAP_RATE * dt);
     const offX = s.obstacleAttachOffX.value * decay;
     const offY = s.obstacleAttachOffY.value * decay;
@@ -1634,10 +1689,8 @@ function stepObstacle(s: PhysicsShared, dt: number) {
 
     let ox = s.obstacleX.value;
     let oy = s.obstacleY.value;
-    const targetX = tip.x + offX;
-    const targetY = tip.y + offY;
-    const tdx = targetX - ox;
-    const tdy = targetY - oy;
+    const tdx = tip.x + offX - ox;
+    const tdy = tip.y + offY - oy;
     const td = Math.sqrt(tdx * tdx + tdy * tdy);
 
     let pvx = s.penVX.value;
@@ -1651,21 +1704,10 @@ function stepObstacle(s: PhysicsShared, dt: number) {
     const POS_DEAD = 1.5;
     const VEL_DEAD = 18;
 
+    // 펜이 멈췄고 목표에 거의 도착: 속도 0 (펜을 움직이지 않으면 막대도 움직이지 않는다)
     if (td <= POS_DEAD && penSp < 15) {
-      const prevOX = ox;
-      const prevOY = oy;
-      const c = clampObstacle(s, targetX, targetY, ox, oy);
-      s.obstacleX.value = c.x;
-      s.obstacleY.value = c.y;
       s.obstacleVX.value = 0;
       s.obstacleVY.value = 0;
-      resolveBallObstacleContact(
-        s,
-        s.ballX.value,
-        s.ballY.value,
-        prevOX,
-        prevOY,
-      );
       return;
     }
 
@@ -1697,48 +1739,23 @@ function stepObstacle(s: PhysicsShared, dt: number) {
       const stepDt = Math.min(remaining, step / Math.max(spd, 1));
       const prevX = ox;
       const prevY = oy;
-      const res = clampObstacle(
-        s,
-        ox + fvx * stepDt,
-        oy + fvy * stepDt,
-        prevX,
-        prevY,
-      );
-      // 벽에 닿으면 튕기지 않고 벽을 파고드는 속도만 제거 (미끄러짐)
-      if (res.wallHit) {
-        const vn = fvx * res.wallNx + fvy * res.wallNy;
-        if (vn < 0) {
-          fvx -= vn * res.wallNx;
-          fvy -= vn * res.wallNy;
-        }
-      }
-      if (res.edgeNx !== 0 && fvx * res.edgeNx < 0) fvx = 0;
-      if (res.edgeNy !== 0 && fvy * res.edgeNy < 0) fvy = 0;
+      const m = moveBar(s, ox, oy, fvx * stepDt, fvy * stepDt);
+      // 막힌 방향 속도 제거 (벽에서 튕기지 않고 미끄러짐)
+      if (m.blockedX) fvx = 0;
+      if (m.blockedY) fvy = 0;
 
-      let nx1 = res.x;
-      let ny1 = res.y;
-      const mdx = nx1 - prevX;
-      const mdy = ny1 - prevY;
-      const md = Math.sqrt(mdx * mdx + mdy * mdy);
-      const maxMove = step * 1.5;
-      if (md > maxMove) {
-        const fix = clampObstacle(
-          s,
-          prevX + (mdx / md) * maxMove,
-          prevY + (mdy / md) * maxMove,
-          prevX,
-          prevY,
-        );
-        nx1 = fix.x;
-        ny1 = fix.y;
-      }
-
-      // 쇠구슬과의 접촉: 위치 보정 + 속도 반응
-      s.obstacleX.value = nx1;
-      s.obstacleY.value = ny1;
+      s.obstacleX.value = m.x;
+      s.obstacleY.value = m.y;
       s.obstacleVX.value = fvx;
       s.obstacleVY.value = fvy;
-      resolveBallObstacleContact(s, s.ballX.value, s.ballY.value, prevX, prevY);
+      resolveBallBarContact(
+        s,
+        s.ballX.value,
+        s.ballY.value,
+        prevX,
+        prevY,
+        true,
+      );
       ox = s.obstacleX.value;
       oy = s.obstacleY.value;
       fvx = s.obstacleVX.value;
@@ -1746,7 +1763,7 @@ function stepObstacle(s: PhysicsShared, dt: number) {
       remaining -= stepDt;
     }
 
-    // 자석이 장애물을 놓침 (벽/쇠구슬에 막혀 끝과 너무 멀어짐)
+    // 자석이 막대를 놓침 (벽/쇠구슬에 막혀 자석 끝과 너무 멀어짐)
     if (distance(ox, oy, tip.x, tip.y) > C.DETACH_DISTANCE) {
       s.obstacleMode.value = ObstacleMode.RELEASED;
       let rvx = fvx * 0.85;
@@ -1771,13 +1788,14 @@ function stepObstacle(s: PhysicsShared, dt: number) {
     return;
   }
 
-  // ── 3) 자유/놓은 뒤: 마찰 → 관성 이동 (벽에서 튕김) ──
+  // ── 3) 자유/놓은 뒤: 마찰 → 관성 이동 (벽에서 튕김). 막대는 쇠구슬 때문에 움직이지 않는다 ──
   let ox = s.obstacleX.value;
   let oy = s.obstacleY.value;
   let vx = s.obstacleVX.value;
   let vy = s.obstacleVY.value;
 
-  const damp = Math.exp(-C.FRICTION * dt);
+  // 무거워서 쇠구슬보다 훨씬 빨리 멈춘다
+  const damp = Math.exp(-C.BAR_FRICTION * dt);
   vx *= damp;
   vy *= damp;
   const sp = Math.sqrt(vx * vx + vy * vy);
@@ -1785,17 +1803,12 @@ function stepObstacle(s: PhysicsShared, dt: number) {
     vx = (vx / sp) * C.MAX_SPEED;
     vy = (vy / sp) * C.MAX_SPEED;
   }
-  if (sp < 4) {
+  if (sp < 12) {
     vx = 0;
     vy = 0;
     if (s.obstacleMode.value === ObstacleMode.RELEASED) {
       s.obstacleMode.value = ObstacleMode.FREE;
     }
-    const idle = clampObstacle(s, ox, oy);
-    s.obstacleX.value = idle.x;
-    s.obstacleY.value = idle.y;
-    ox = idle.x;
-    oy = idle.y;
   }
   s.obstacleVX.value = vx;
   s.obstacleVY.value = vy;
@@ -1813,38 +1826,15 @@ function stepObstacle(s: PhysicsShared, dt: number) {
     const stepDt = Math.min(remaining, step / spd);
     const prevX = ox;
     const prevY = oy;
-    const res = clampObstacle(
-      s,
-      ox + vx * stepDt,
-      oy + vy * stepDt,
-      prevX,
-      prevY,
-    );
-    const bounced = applyCollisionResponse(vx, vy, res);
-
-    let nx1 = res.x;
-    let ny1 = res.y;
-    const mdx = nx1 - prevX;
-    const mdy = ny1 - prevY;
-    const md = Math.sqrt(mdx * mdx + mdy * mdy);
-    const maxMove = step * 1.5;
-    if (md > maxMove) {
-      const fix = clampObstacle(
-        s,
-        prevX + (mdx / md) * maxMove,
-        prevY + (mdy / md) * maxMove,
-        prevX,
-        prevY,
-      );
-      nx1 = fix.x;
-      ny1 = fix.y;
-    }
-
-    s.obstacleX.value = nx1;
-    s.obstacleY.value = ny1;
-    s.obstacleVX.value = bounced.vx;
-    s.obstacleVY.value = bounced.vy;
-    resolveBallObstacleContact(s, s.ballX.value, s.ballY.value, prevX, prevY);
+    const m = moveBar(s, ox, oy, vx * stepDt, vy * stepDt);
+    // 막대는 무겁다: 벽에 부딪혀도 튕기지 않고, 막힌 방향의 속도만 없어진다 (열린 방향으로는 계속 미끄러진다)
+    if (m.blockedX) vx = 0;
+    if (m.blockedY) vy = 0;
+    s.obstacleX.value = m.x;
+    s.obstacleY.value = m.y;
+    s.obstacleVX.value = vx;
+    s.obstacleVY.value = vy;
+    resolveBallBarContact(s, s.ballX.value, s.ballY.value, prevX, prevY, true);
     ox = s.obstacleX.value;
     oy = s.obstacleY.value;
     remaining -= stepDt;
@@ -1853,8 +1843,8 @@ function stepObstacle(s: PhysicsShared, dt: number) {
 
 /**
  * 물리 한 스텝. 프레임마다 실제 경과 시간(dt, 초)을 넣어서 호출한다.
- *  - 장애물이 없는 레벨: 기존 쇠구슬 물리만 (stepBallPhysics 와 완전히 같다)
- *  - Level 13: 쇠구슬 → 겹침 해소 → 장애물 순서
+ *  - 막대가 없는 레벨: 기존 쇠구슬 물리만 (stepBallPhysics 와 완전히 같다)
+ *  - Level 13: 쇠구슬 → 겹침 해소 → 막대 순서
  */
 export function stepPhysics(s: PhysicsShared, rawDt: number) {
   "worklet";
@@ -1869,13 +1859,23 @@ export function stepPhysics(s: PhysicsShared, rawDt: number) {
   const ballStartY = s.ballY.value;
   stepBallPhysics(s, rawDt);
 
-  // 쇠구슬이 움직여서 장애물과 겹쳤다면 먼저 해소 (장애물 위치는 그대로, 쇠구슬은 직전 위치로 되돌릴 수 있음)
-  resolveBallObstacleContact(
+  // 쇠구슬이 자석으로 붙었다면 이번 터치의 대상은 쇠구슬로 확정 (이후 막대로 바뀌지 않는다)
+  if (
+    s.penActive.value === 1 &&
+    s.penTarget.value === PenTarget.NONE &&
+    s.ballMode.value === BallMode.ATTACHED
+  ) {
+    s.penTarget.value = PenTarget.BALL;
+  }
+
+  // 쇠구슬이 움직여서 막대와 겹쳤다면 쇠구슬만 막대 밖으로 되돌린다 (막대는 그대로)
+  resolveBallBarContact(
     s,
     ballStartX,
     ballStartY,
     s.obstacleX.value,
     s.obstacleY.value,
+    false,
   );
 
   stepObstacle(s, dt);

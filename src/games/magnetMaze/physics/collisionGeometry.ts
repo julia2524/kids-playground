@@ -311,7 +311,7 @@
 //   return issues;
 // }
 import type { GeneratedRound, Point, WallSettings } from "../levels/levelTypes";
-import { nearestOnCenterline } from "./wallCollision";
+import { nearestOnCenterline, segmentInsideCorridor } from "./wallCollision";
 
 /**
  * 중심선(Centerline) → 통로(Corridor) → 벽(Wall) 변환.
@@ -624,106 +624,204 @@ export function verifyBoardGeometry(g: WallGeometry): string[] {
 }
 
 // ───────────────────────────────────────────────────────────────
-// 움직이는 장애물 (Level 13). 쇠구슬의 reach 와는 따로 계산한다.
+// 막대 장애물 (Level 13). 원형 반지름 하나로 판정하지 않고, 길이/두께/고정 방향으로 막대 전체를 검사한다.
+//
+// 막대 = 중앙 자석 좌석(cx, cy)에서 방향 (dirX, dirY)로 양쪽으로 뻗은 둥근 막대(스타디움).
+//   중심축 선분 = 좌석 ± dir × coreHalf   (coreHalf = (길이 - 두께) / 2)
+//   막대 영역   = 중심축 선분에서 halfThickness 이내
+// 막대 전체가 통로 안 ⇔ 중심축 선분의 모든 점이 "통로 중심선에서 wallReach(= 통로 반폭 - 막대 반두께) 이내".
+// (쇠구슬이 쓰는 reach = 통로 반폭 - 구슬 반지름 과는 별개의 값이다. 서로 섞어 쓰지 않는다.)
 // ───────────────────────────────────────────────────────────────
 
-export interface ObstacleSpec {
-  /** 장애물 반지름(px). 쇠구슬보다 크고, 통로(반폭)보다는 작다 */
-  radius: number;
-  /** 장애물 중심이 중심선에서 떨어질 수 있는 최대 거리 = corridorWidth / 2 - radius. 쇠구슬의 reach 를 쓰면 안 된다 */
-  reach: number;
-  /** 통로를 지나갈 수 있는가 (reach > 0) */
+export interface BarSpec {
+  /** 막대 전체 길이 / 두께 (px) */
+  length: number;
+  thickness: number;
+  halfLength: number;
+  halfThickness: number;
+  /** 중심축 선분의 반길이 = (길이 - 두께) / 2 */
+  coreHalf: number;
+  /** 중심축이 중심선에서 떨어질 수 있는 최대 거리 = corridorWidth / 2 - halfThickness */
+  wallReach: number;
+  /** 두께가 통로보다 작고 길이가 두께보다 긴가 */
   passable: boolean;
 }
 
-/**
- * 통로 폭과 비율에서 장애물 크기를 정한다.
- *  - radius = corridorWidth * radiusRatio
- *  - 통로를 통과하려면 radius < corridorWidth / 2 이어야 하므로 reach 가 minReach 이상 남도록 상한을 둔다
- *  - 그래도 쇠구슬보다는 항상 커야 한다 (ballRadius * 1.1 이상). 둘을 동시에 만족할 수 없으면 passable = false
- */
-export function computeObstacleSpec(
+/** 통로 폭과 비율에서 막대 크기를 정한다. 두께는 통로를 지나갈 여유(minReach)가 남도록 제한한다. */
+export function computeBarSpec(
   corridorWidth: number,
-  ballRadius: number,
-  radiusRatio: number,
+  lengthRatio: number,
+  thicknessRatio: number,
   minReach: number,
-): ObstacleSpec {
+): BarSpec {
   const half = corridorWidth / 2;
-  const maxRadius = half - minReach;
-  const wanted = Math.max(corridorWidth * radiusRatio, ballRadius * 1.1);
-  const radius = Math.min(wanted, maxRadius);
-  const reach = half - radius;
+  const thickness = Math.min(
+    corridorWidth * thicknessRatio,
+    2 * (half - minReach),
+  );
+  const length = Math.max(corridorWidth * lengthRatio, thickness * 1.5);
+  const halfThickness = thickness / 2;
   return {
-    radius,
-    reach,
-    passable: radius > ballRadius && reach > 0,
+    length,
+    thickness,
+    halfLength: length / 2,
+    halfThickness,
+    coreHalf: (length - thickness) / 2,
+    wallReach: half - halfThickness,
+    passable: thickness > 0 && half - halfThickness > 0 && length > thickness,
   };
 }
 
-/** 장애물 중심이 지금 통로 안(= 벽과 겹치지 않는 위치)인가. 쇠구슬이 아니라 장애물의 반지름 기준이다 */
-export function isObstacleInCorridor(
+/** 막대 중심축의 양 끝점 (좌석 ± 방향 × coreHalf) */
+export function barCoreEnds(
+  cx: number,
+  cy: number,
+  dirX: number,
+  dirY: number,
+  spec: BarSpec,
+) {
+  return {
+    ax: cx - dirX * spec.coreHalf,
+    ay: cy - dirY * spec.coreHalf,
+    bx: cx + dirX * spec.coreHalf,
+    by: cy + dirY * spec.coreHalf,
+  };
+}
+
+/** 막대 전체(몸체 + 양 끝)가 보드 안이고 통로 안인가 */
+export function isBarInCorridor(
   g: WallGeometry,
-  x: number,
-  y: number,
-  spec: ObstacleSpec,
+  cx: number,
+  cy: number,
+  dirX: number,
+  dirY: number,
+  spec: BarSpec,
 ): boolean {
-  if (!g.hasWalls) return true;
+  const ex = Math.abs(dirX) * spec.coreHalf + spec.halfThickness;
+  const ey = Math.abs(dirY) * spec.coreHalf + spec.halfThickness;
   if (
-    x < spec.radius ||
-    y < spec.radius ||
-    x > g.boardWidth - spec.radius ||
-    y > g.boardHeight - spec.radius
+    cx - ex < 0 ||
+    cy - ey < 0 ||
+    cx + ex > g.boardWidth ||
+    cy + ey > g.boardHeight
   )
     return false;
-  return nearestOnCenterline(g.segs, g.segCount, x, y).d <= spec.reach + 1e-6;
+  if (!g.hasWalls) return true;
+  const e = barCoreEnds(cx, cy, dirX, dirY, spec);
+  return segmentInsideCorridor(
+    g.segs,
+    g.segCount,
+    spec.wallReach,
+    e.ax,
+    e.ay,
+    e.bx,
+    e.by,
+  );
+}
+
+function distPointToSegment(
+  px: number,
+  py: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): number {
+  const ex = bx - ax;
+  const ey = by - ay;
+  const l2 = ex * ex + ey * ey;
+  let u = l2 > 0 ? ((px - ax) * ex + (py - ay) * ey) / l2 : 0;
+  u = u < 0 ? 0 : u > 1 ? 1 : u;
+  return Math.hypot(px - (ax + ex * u), py - (ay + ey * u));
+}
+
+export interface BarPlacement {
+  /** 좌석(막대 중심) 위치. 보드 px */
+  x: number;
+  y: number;
+  /** 고정 방향 단위벡터 (가로 (1,0) / 세로 (0,1)) */
+  dirX: number;
+  dirY: number;
 }
 
 /**
- * 장애물 시작 위치. 통로 중심선 위의 점 중에서 고른다 (그래서 항상 통로 안이고 벽과 겹치지 않는다).
- *  - 쇠구슬 시작점/목적지와 충분히 떨어진 곳 (겹침 방지 + 시작하자마자 부딪히지 않게)
- *  - 가능하면 정답(최단) 경로 밖의 갈래(막다른 길, 곁가지)를 먼저 쓴다 → 처음부터 길을 막고 있지 않다
- *  - 같은 라운드(seed)에서는 항상 같은 자리, 라운드마다 다른 자리
- * 반환: 보드 px 좌표. 후보가 하나도 없으면 null.
+ * 막대의 시작 위치와 방향. 라운드가 시작될 때 한 번 정하고, 막대는 그 방향을 끝까지 유지한다.
+ *  - 후보 = 미로의 곧은 통로(가로/세로)마다 그 통로 방향으로 놓은 막대
+ *  - 막대 전체(몸체+양 끝)가 통로 안이고 보드 안일 것 (isBarInCorridor)
+ *  - 쇠구슬 시작점/목적지와 충분히 떨어져 있을 것 (막대 몸체까지의 거리 기준)
+ *  - 정답(최단) 경로 밖의 통로를 먼저 쓴다 → 처음부터 길을 막고 있지 않다
+ *  - 같은 라운드(seed)에서는 항상 같은 결과, 라운드마다 다른 자리
+ * 조건에 맞는 후보가 하나도 없으면 null (호출한 쪽이 라운드 배치 실패로 처리한다).
  */
-export function chooseObstacleStart(
+export function chooseBarStart(
   round: GeneratedRound,
-  boardW: number,
-  boardH: number,
+  g: WallGeometry,
   ballStart: Point,
   goal: Point,
   ballRadius: number,
-  spec: ObstacleSpec,
-): Point | null {
-  const toPx = (p: Point): Point => ({ x: p.x * boardW, y: p.y * boardH });
-  const need = spec.radius + ballRadius;
-  const farFromBall = need * 3;
-  const farFromGoal = need * 2;
+  spec: BarSpec,
+): BarPlacement | null {
+  if (!spec.passable) return null;
+  const toPx = (p: Point): Point => ({
+    x: p.x * g.boardWidth,
+    y: p.y * g.boardHeight,
+  });
+  const farFromBall = (spec.halfThickness + ballRadius) * 2.2;
+  const farFromGoal = (spec.halfThickness + ballRadius) * 1.6;
 
-  const ok = (p: Point) =>
-    Math.hypot(p.x - ballStart.x, p.y - ballStart.y) >= farFromBall &&
-    Math.hypot(p.x - goal.x, p.y - goal.y) >= farFromGoal &&
-    p.x >= spec.radius &&
-    p.y >= spec.radius &&
-    p.x <= boardW - spec.radius &&
-    p.y <= boardH - spec.radius;
+  const cands: BarPlacement[] = [];
+  const collect = (line: Point[], list: BarPlacement[]) => {
+    for (let i = 0; i < line.length - 1; i++) {
+      const a = toPx(line[i]);
+      const b = toPx(line[i + 1]);
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len < spec.coreHalf * 2) continue; // 막대 중심축이 이 통로 안에 다 들어가야 한다
+      const ux = (b.x - a.x) / len;
+      const uy = (b.y - a.y) / len;
+      // 가로/세로 통로만 쓴다 (막대 방향은 가로 또는 세로)
+      let dirX = 0;
+      let dirY = 0;
+      if (Math.abs(uy) < 1e-6) dirX = 1;
+      else if (Math.abs(ux) < 1e-6) dirY = 1;
+      else continue;
+      // 통로 안에서 막대가 놓일 수 있는 범위 중 시드로 한 곳 (아래 정렬 단계에서 고른다)
+      const s0 = spec.coreHalf;
+      const s1 = len - spec.coreHalf;
+      const frac =
+        0.25 +
+        0.5 *
+          (((Math.imul(round.seed ^ ((i + 1) * 40503), 2654435761) >>> 0) %
+            1000) /
+            1000);
+      const s = s0 + (s1 - s0) * frac;
+      list.push({ x: a.x + ux * s, y: a.y + uy * s, dirX, dirY });
+    }
+  };
+  const side: BarPlacement[] = [];
+  const main: BarPlacement[] = [];
+  for (const line of round.extraPathPoints ?? []) collect(line, side);
+  collect(round.pathPoints, main);
 
-  // 후보 1순위: 정답 경로 밖 통로의 꼭짓점 (갈림길/막다른 길 끝)
-  const side: Point[] = [];
-  for (const line of round.extraPathPoints ?? []) {
-    for (const p of line) side.push(toPx(p));
-  }
-  // 후보 2순위: 정답 경로 위의 점
-  const main: Point[] = round.pathPoints.map(toPx);
+  const valid = (c: BarPlacement) => {
+    if (!isBarInCorridor(g, c.x, c.y, c.dirX, c.dirY, spec)) return false;
+    const e = barCoreEnds(c.x, c.y, c.dirX, c.dirY, spec);
+    if (
+      distPointToSegment(ballStart.x, ballStart.y, e.ax, e.ay, e.bx, e.by) <
+      farFromBall
+    )
+      return false;
+    if (
+      distPointToSegment(goal.x, goal.y, e.ax, e.ay, e.bx, e.by) < farFromGoal
+    )
+      return false;
+    return true;
+  };
 
-  // 막다른 길 끝 같은 곳은 반원 끝에 너무 붙지 않게, 통로 끝에서 반폭만큼 안쪽을 쓰고 싶지만
-  // 꼭짓점 자체가 통로 중심선 위이므로 그대로 두어도 장애물 중심은 항상 통로 안에 있다.
-  const pick = (cands: Point[]): Point | null => {
-    const good = cands.filter(ok);
+  const pick = (list: BarPlacement[]): BarPlacement | null => {
+    const good = list.filter(valid);
     if (good.length === 0) return null;
-    // seed 로 결정적으로 고른다 (라운드 재시작 시 같은 자리)
     const h = Math.imul(round.seed ^ 0x5bd1e995, 2654435761) >>> 0;
     return good[h % good.length];
   };
-
   return pick(side) ?? pick(main);
 }

@@ -649,18 +649,22 @@ export interface LevelConfigBase {
    */
   gridStretch?: GridStretch;
   /**
-   * (Level 13+, 선택) 자석펜으로 움직일 수 있는 장애물 1개를 둔다. 생략하면 장애물이 없다 (Level 1~12).
-   * 쇠구슬은 기존과 같이 움직이고, 장애물은 쇠구슬과 독립된 물체로 실제로 부딪혔을 때만 쇠구슬을 민다.
+   * (Level 13+, 선택) 가운데에 자석 좌석이 있는 막대 장애물 1개를 둔다. 생략하면 장애물이 없다 (Level 1~12).
+   * 막대는 회전 없이 평행이동만 하고, 쇠구슬과 실제로 부딪혔을 때만 쇠구슬을 민다.
    */
   movableObstacle?: MovableObstacleSettings;
 }
 
 export interface MovableObstacleSettings {
   /**
-   * 장애물 반지름 = 통로 폭 × radiusRatio. 쇠구슬(통로 폭 × 0.375)보다 크고 통로 반폭(0.5)보다 작아야 한다.
-   * 실제 반지름은 통로를 지나갈 여유가 남도록 한 번 더 제한한다 (collisionGeometry.computeObstacleSpec).
+   * 막대 전체 길이 = 통로 폭 × lengthRatio (끝의 반원 포함). 회전하지 않으므로 통로 방향으로만 지나갈 수 있다.
    */
-  radiusRatio: number;
+  lengthRatio: number;
+  /**
+   * 막대 두께 = 통로 폭 × thicknessRatio. 통로 폭(1.0)보다 작아야 통로에 들어갈 수 있다.
+   * 실제 두께는 통로를 지나갈 여유가 남도록 한 번 더 제한한다 (collisionGeometry.computeBarSpec).
+   */
+  thicknessRatio: number;
 }
 
 export interface GridStretch {

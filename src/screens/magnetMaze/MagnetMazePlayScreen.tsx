@@ -1221,9 +1221,10 @@ import { generateRound } from "../../games/magnetMaze/levels/levelGenerator";
 
 import {
   buildWallGeometry,
-  chooseObstacleStart,
-  computeObstacleSpec,
-  isObstacleInCorridor,
+  chooseBarStart,
+  computeBarSpec,
+  type BarPlacement,
+  type BarSpec,
 } from "../../games/magnetMaze/physics/collisionGeometry";
 
 import { resolveWalls } from "../../games/magnetMaze/physics/wallCollision";
@@ -1362,15 +1363,18 @@ export default function MagnetMazePlayScreen({
     wallContactTime: useSharedValue(0),
     wallContactNormals: useSharedValue<number[]>([0, 0, 0, 0, 0]),
 
-    // 움직이는 장애물 (Level 13). 장애물이 없는 레벨은 obstacleEnabled = 0 으로 두고 화면 밖에 둔다.
+    // 막대 장애물 (Level 13). 장애물이 없는 레벨은 obstacleEnabled = 0 으로 두고 화면 밖에 둔다.
     obstacleEnabled: useSharedValue(0),
     obstacleX: useSharedValue(-100),
     obstacleY: useSharedValue(-100),
     obstacleVX: useSharedValue(0),
     obstacleVY: useSharedValue(0),
     obstacleMode: useSharedValue<number>(ObstacleMode.FREE),
-    obstacleRadius: useSharedValue<number>(0),
-    obstacleReach: useSharedValue<number>(0),
+    obstacleHalfLength: useSharedValue<number>(0),
+    obstacleHalfThickness: useSharedValue<number>(0),
+    obstacleDirX: useSharedValue<number>(1),
+    obstacleDirY: useSharedValue<number>(0),
+    obstacleWallReach: useSharedValue<number>(0),
     obstacleAttachOffX: useSharedValue(0),
     obstacleAttachOffY: useSharedValue(0),
     penTarget: useSharedValue<number>(PenTarget.NONE),
@@ -1513,31 +1517,79 @@ export default function MagnetMazePlayScreen({
   // Round Generation
   // ==========================================================
 
-  const { round, error } = useMemo(() => {
-    if (!size) {
-      return {
-        round: null,
-        error: null,
-      };
-    }
+  const { round, error, barSpec, barPlacement } = useMemo(() => {
+    const none = {
+      round: null,
+      error: null,
+      barSpec: null as BarSpec | null,
+      barPlacement: null as BarPlacement | null,
+    };
+    if (!size) return none;
 
     try {
-      return {
-        round: generateRound(config, roundIndex, {
+      const makeRound = (seedOffset: number) =>
+        generateRound(config, roundIndex, {
           boardAspect: size.w / size.h,
           boardWidthPx: size.w,
           // 레벨 플레이마다 고정된 시드 → 리렌더링/라운드 재시작에도 같은 미로, 레벨 재시작 시 새 미로
-          baseSeed: game.sessionSeed,
-        }),
-        error: null,
-      };
+          baseSeed: game.sessionSeed + seedOffset,
+        });
+
+      const barCfg = config.movableObstacle;
+      if (!barCfg) {
+        return { ...none, round: makeRound(0), error: null };
+      }
+
+      // Level 13: 막대를 둘 수 있는 미로가 나올 때까지 같은 시드 규칙으로 다시 뽑는다 (결정적: 같은 입력이면 같은 결과).
+      // 유효한 배치를 끝내 못 찾으면 막대를 잘못된 곳에 두지 않고 라운드 생성 실패로 처리한다.
+      const spec = computeBarSpec(
+        config.walls.corridorWidth,
+        barCfg.lengthRatio,
+        barCfg.thicknessRatio,
+        GAME_CONFIG.OBSTACLE_MIN_REACH,
+      );
+      if (!spec.passable) {
+        throw new Error(
+          `Level ${levelId} 막대(길이 ${spec.length.toFixed(0)}, 두께 ${spec.thickness.toFixed(0)})가 통로(${config.walls.corridorWidth.toFixed(0)})를 지나갈 수 없음`,
+        );
+      }
+      const MAX_BAR_ATTEMPTS = 24;
+      for (let attempt = 0; attempt < MAX_BAR_ATTEMPTS; attempt++) {
+        const r = makeRound(attempt * 7919);
+        const g = buildWallGeometry(
+          r,
+          config.walls,
+          config.ballRadius,
+          size.w,
+          size.h,
+        );
+        const placement = chooseBarStart(
+          r,
+          g,
+          {
+            x: r.startPosition.x * size.w,
+            y: r.startPosition.y * size.h,
+          },
+          { x: r.goalPosition.x * size.w, y: r.goalPosition.y * size.h },
+          config.ballRadius,
+          spec,
+        );
+        if (placement) {
+          return {
+            round: r,
+            error: null,
+            barSpec: spec,
+            barPlacement: placement,
+          };
+        }
+      }
+      throw new Error(
+        `Level ${levelId} Round ${roundIndex + 1} 막대 배치 실패 (${MAX_BAR_ATTEMPTS}회 시도)`,
+      );
     } catch (e) {
-      return {
-        round: null,
-        error: e instanceof Error ? e.message : String(e),
-      };
+      return { ...none, error: e instanceof Error ? e.message : String(e) };
     }
-  }, [config, roundIndex, size, game.sessionSeed]);
+  }, [config, roundIndex, size, game.sessionSeed, levelId]);
 
   // ==========================================================
   // Wall Geometry
@@ -1926,47 +1978,27 @@ export default function MagnetMazePlayScreen({
       config.walls.hasWalls ? config.walls.corridorWidth : undefined,
     );
 
-    // ── 움직이는 장애물 (Level 13) ──
+    // ── 막대 장애물 (Level 13) ──
     // 라운드 시작 / 재도전 / 다음 라운드 / 새 세션 모두 이 함수를 거치므로,
-    // 장애물의 위치·속도·조작 상태를 여기서 매번 처음부터 다시 정한다 (이전 라운드의 값이 남지 않는다).
-    let obstacleReady = false;
-    const obstacleCfg = config.movableObstacle;
-    if (obstacleCfg && walls && walls.hasWalls && walls.segCount > 0) {
-      const spec = computeObstacleSpec(
-        config.walls.corridorWidth,
-        r,
-        obstacleCfg.radiusRatio,
-        GAME_CONFIG.OBSTACLE_MIN_REACH,
+    // 막대의 위치·방향·속도·조작 상태를 여기서 매번 처음부터 다시 정한다 (이전 라운드의 값이 남지 않는다).
+    if (barSpec && barPlacement) {
+      s.obstacleHalfLength.value = barSpec.halfLength;
+      s.obstacleHalfThickness.value = barSpec.halfThickness;
+      s.obstacleWallReach.value = barSpec.wallReach;
+      resetObstacle(
+        s,
+        barPlacement.x,
+        barPlacement.y,
+        barPlacement.dirX,
+        barPlacement.dirY,
       );
-      const start = spec.passable
-        ? chooseObstacleStart(
-            round,
-            size.w,
-            size.h,
-            { x: sx, y: sy },
-            { x: s.goalX.value, y: s.goalY.value },
-            r,
-            spec,
-          )
-        : null;
-
-      if (start && isObstacleInCorridor(walls, start.x, start.y, spec)) {
-        s.obstacleRadius.value = spec.radius;
-        s.obstacleReach.value = spec.reach;
-        resetObstacle(s, start.x, start.y);
-        s.obstacleEnabled.value = 1;
-        obstacleReady = true;
-      } else if (__DEV__) {
-        console.warn(
-          `[MagnetMaze] Level ${levelId} 장애물을 둘 수 없음 (통과 가능=${spec.passable}, 시작 위치=${start ? "있음" : "없음"})`,
-        );
-      }
-    }
-    if (!obstacleReady) {
+      s.obstacleEnabled.value = 1;
+    } else {
       s.obstacleEnabled.value = 0;
-      s.obstacleRadius.value = 0;
-      s.obstacleReach.value = 0;
-      resetObstacle(s, -100, -100);
+      s.obstacleHalfLength.value = 0;
+      s.obstacleHalfThickness.value = 0;
+      s.obstacleWallReach.value = 0;
+      resetObstacle(s, -100, -100, 1, 0);
     }
 
     s.locked.value = 0;
@@ -1999,7 +2031,7 @@ export default function MagnetMazePlayScreen({
       realBallVisibility.value = 1;
       setTutorialDone(true);
     }
-  }, [round, size, walls, config, levelId, roundIndex]);
+  }, [round, size, walls, config, levelId, roundIndex, barSpec, barPlacement]);
 
   useEffect(() => {
     if (playing) {
@@ -2268,11 +2300,17 @@ export default function MagnetMazePlayScreen({
                 ballRadius={config.ballRadius}
               />
             )}
-            <MagnetPen s={s} />
-
-            {config.movableObstacle && (
-              <MovableObstacle s={s} timeoutProgress={timeoutProgress} />
+            {barSpec && barPlacement && (
+              <MovableObstacle
+                s={s}
+                length={barSpec.length}
+                thickness={barSpec.thickness}
+                horizontal={barPlacement.dirX !== 0}
+                timeoutProgress={timeoutProgress}
+              />
             )}
+
+            <MagnetPen s={s} />
 
             <IronBall
               s={s}

@@ -135,20 +135,29 @@ export interface PhysicsShared {
    */
   wallContactNormals: SharedValue<number[]>;
 
-  // ── 움직이는 장애물 (Level 13 전용). obstacleEnabled === 0 이면 아래 값은 전부 쓰이지 않는다 ──
-  /** 1 = 이 레벨에 장애물이 있음. 0 이면 stepPhysics 는 기존 쇠구슬 물리만 실행한다 */
+  // ── 막대 장애물 (Level 13 전용). obstacleEnabled === 0 이면 아래 값은 전부 쓰이지 않는다 ──
+  // 막대 = 중앙 자석 좌석(obstacleX/Y)을 기준으로 고정 방향(obstacleDirX/Y)으로 길게 뻗은 둥근 막대.
+  // 회전하지 않으므로 방향과 크기는 라운드 시작 때 한 번 정하고 끝까지 그대로다.
+  /** 1 = 이 레벨에 막대가 있음. 0 이면 stepPhysics 는 기존 쇠구슬 물리만 실행한다 */
   obstacleEnabled: SharedValue<number>;
+  /** 중앙 자석 좌석의 위치 (= 막대의 중심) */
   obstacleX: SharedValue<number>;
   obstacleY: SharedValue<number>;
   obstacleVX: SharedValue<number>;
   obstacleVY: SharedValue<number>;
   obstacleMode: SharedValue<number>;
-  obstacleRadius: SharedValue<number>;
-  /** 장애물 "중심"이 통로 중심선에서 떨어질 수 있는 최대 거리 = corridorWidth / 2 - obstacleRadius */
-  obstacleReach: SharedValue<number>;
-  /** 부착 시 (장애물 - 자석끝) 상대 좌표. 0으로 서서히 줄어든다 (쇠구슬의 attachOff 와 같은 방식) */
+  /** 막대 전체 길이의 절반 (끝의 반원 포함) */
+  obstacleHalfLength: SharedValue<number>;
+  /** 막대 두께의 절반 */
+  obstacleHalfThickness: SharedValue<number>;
+  /** 고정 방향 단위벡터. 가로 막대 (1,0), 세로 막대 (0,1) */
+  obstacleDirX: SharedValue<number>;
+  obstacleDirY: SharedValue<number>;
+  /** 막대 중심축 위의 모든 점이 통로 중심선에서 떨어질 수 있는 최대 거리 = corridorWidth / 2 - 막대 반두께 */
+  obstacleWallReach: SharedValue<number>;
+  /** 부착 시 (좌석 - 자석끝) 상대 좌표. 0으로 서서히 줄어든다 (쇠구슬의 attachOff 와 같은 방식) */
   obstacleAttachOffX: SharedValue<number>;
   obstacleAttachOffY: SharedValue<number>;
-  /** PenTarget. 터치 시작 때 GameBoard 가 정한다 */
+  /** PenTarget. 터치 시작 때 정하고, 잡은 뒤에는 손을 뗄 때까지 바뀌지 않는다 */
   penTarget: SharedValue<number>;
 }
