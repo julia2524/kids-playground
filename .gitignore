@@ -53,3 +53,6 @@ credentials/
 *crash*.txt
 
 eas-archive/
+
+eas-archive-check/
+eas-prebuild-check/
