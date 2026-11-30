@@ -90,6 +90,7 @@ import { TaiwanFlagPuzzleScene } from "../../components/Puzzle/assets/flag/Taiwa
 import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/SwedenFlagPuzzleScene";
 import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
 import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
+import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -548,6 +549,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     cardBg: "#F0F5FF",
   },
   {
+    id: "greatwall",
+    titleKey: "landmark_greatwall_title",
+    descKey: "landmark_greatwall_desc",
+    accentColor: "#FF6FAE",
+    cardBg: "#FFF0F5",
+  },
+  {
     id: "liberty",
     titleKey: "landmark_liberty_title",
     descKey: "landmark_liberty_desc",
@@ -576,6 +584,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     cardBg: "#FFF7E8",
   },
   {
+    id: "sagradafamilia",
+    titleKey: "landmark_sagradafamilia_title",
+    descKey: "landmark_sagradafamilia_desc",
+    accentColor: "#FFB020",
+    cardBg: "#FFF7E8",
+  },
+  {
     id: "tajmahal",
     titleKey: "landmark_tajmahal_title",
     descKey: "landmark_tajmahal_desc",
@@ -586,13 +601,6 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     id: "tokyotower",
     titleKey: "landmark_tokyotower_title",
     descKey: "landmark_tokyotower_desc",
-    accentColor: "#FF6FAE",
-    cardBg: "#FFF0F5",
-  },
-  {
-    id: "greatwall",
-    titleKey: "landmark_greatwall_title",
-    descKey: "landmark_greatwall_desc",
     accentColor: "#FF6FAE",
     cardBg: "#FFF0F5",
   },
@@ -744,6 +752,8 @@ export function renderPuzzleIllustration(id: string) {
       return <TokyoTowerPuzzleScene />;
     case "greatwall":
       return <GreatWallPuzzleScene />;
+    case "sagradafamilia":
+      return <SagradaFamiliaPuzzleScene />;
 
     default:
       return null;

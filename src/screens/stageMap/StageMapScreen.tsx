@@ -833,6 +833,10 @@ export default function StageMapScreen() {
         title: i18n.t("landmark_greatwall_title"),
         subtitle: i18n.t("landmark_greatwall_desc"),
       },
+      sagradafamilia: {
+        title: i18n.t("landmark_sagradafamilia_title"),
+        subtitle: i18n.t("landmark_sagradafamilia_desc"),
+      },
     }),
     [locale],
   );
