@@ -781,7 +781,6 @@ export default function StageMapScreen() {
         title: i18n.t("flag_nepal_title"),
         subtitle: i18n.t("flag_nepal_desc"),
       },
-
       tanzania: {
         title: i18n.t("flag_tanzania_title"),
         subtitle: i18n.t("flag_tanzania_desc"),
@@ -795,32 +794,40 @@ export default function StageMapScreen() {
         title: i18n.t("landmark_bigben_title"),
         subtitle: i18n.t("landmark_bigben_desc"),
       },
-
-      pyramid: {
-        title: i18n.t("landmark_pyramid_title"),
-        subtitle: i18n.t("landmark_pyramid_desc"),
-      },
-
       eiffel: {
         title: i18n.t("landmark_eiffel_title"),
         subtitle: i18n.t("landmark_eiffel_desc"),
+      },
+      greatwall: {
+        title: i18n.t("landmark_greatwall_title"),
+        subtitle: i18n.t("landmark_greatwall_desc"),
+      },
+      liberty: {
+        title: i18n.t("landmark_liberty_title"),
+        subtitle: i18n.t("landmark_liberty_desc"),
+      },
+      niagarafalls: {
+        title: i18n.t("landmark_niagarafalls_title"),
+        subtitle: i18n.t("landmark_niagarafalls_desc"),
+      },
+      operahouse: {
+        title: i18n.t("landmark_operahouse_title"),
+        subtitle: i18n.t("landmark_operahouse_desc"),
       },
 
       pisa: {
         title: i18n.t("landmark_pisa_title"),
         subtitle: i18n.t("landmark_pisa_desc"),
       },
-
-      operahouse: {
-        title: i18n.t("landmark_operahouse_title"),
-        subtitle: i18n.t("landmark_operahouse_desc"),
+      pyramid: {
+        title: i18n.t("landmark_pyramid_title"),
+        subtitle: i18n.t("landmark_pyramid_desc"),
       },
 
-      liberty: {
-        title: i18n.t("landmark_liberty_title"),
-        subtitle: i18n.t("landmark_liberty_desc"),
+      sagradafamilia: {
+        title: i18n.t("landmark_sagradafamilia_title"),
+        subtitle: i18n.t("landmark_sagradafamilia_desc"),
       },
-
       tajmahal: {
         title: i18n.t("landmark_tajmahal_title"),
         subtitle: i18n.t("landmark_tajmahal_desc"),
@@ -828,14 +835,6 @@ export default function StageMapScreen() {
       tokyotower: {
         title: i18n.t("landmark_tokyotower_title"),
         subtitle: i18n.t("landmark_tokyotower_desc"),
-      },
-      greatwall: {
-        title: i18n.t("landmark_greatwall_title"),
-        subtitle: i18n.t("landmark_greatwall_desc"),
-      },
-      sagradafamilia: {
-        title: i18n.t("landmark_sagradafamilia_title"),
-        subtitle: i18n.t("landmark_sagradafamilia_desc"),
       },
     }),
     [locale],

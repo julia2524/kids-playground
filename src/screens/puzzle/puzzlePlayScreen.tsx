@@ -95,6 +95,7 @@ import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/Swede
 import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
 import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
 import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
+import { NiagaraFallsPuzzleScene } from "../../components/Puzzle/assets/landmark/NiagaraFallsPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -390,6 +391,10 @@ const LANDMARK_PUZZLE_DATA: Record<
   sagradafamilia: {
     title: "🇪🇸 사그리다 파밀리아 퍼즐",
     Artwork: SagradaFamiliaPuzzleScene,
+  },
+  niagarafalls: {
+    title: "🇨🇦 나이아가라 폭포 퍼즐",
+    Artwork: NiagaraFallsPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;

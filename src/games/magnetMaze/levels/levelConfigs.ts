@@ -672,6 +672,21 @@
 //   movableObstacle: { ...level13.movableObstacle!, count: 2 },
 // };
 
+// // ── Level 15. Level 14 와 같은 미로 + 같은 막대 2개. 달라지는 것은 출발점/목적지/막대 시작 위치뿐 ──
+// // 미로(벽/통로)는 Level 14 와 같은 시드로 만들어서 모양이 그대로다 (mazeSourceLevelId: 14).
+// // 쇠구슬 출발점과 목적지는 "서로 겹치지 않는 경로가 정확히 2개"인 두 갈래 길의 양쪽 끝에 놓는다 (forkLayout).
+// // 막대 1(A)은 출발점 가까이, 막대 2(B)는 목적지 가까이의 가장 짧은 경로 위에 놓인다.
+// // 막대를 반드시 치워야 하는 레벨은 아니다: 막대를 옮겨서 가도 되고, 막대가 없는 다른 갈래로 돌아가도 된다.
+// // (둘 다 가능한 배치만 확정한다 - collisionGeometry.chooseNearEndBars)
+
+// const level15: LevelConfig = {
+//   ...level14,
+//   levelId: 15,
+//   mazeSourceLevelId: 14,
+//   forkLayout: true,
+//   movableObstacle: { ...level14.movableObstacle!, placement: "NEAR_ENDS" },
+// };
+
 // export const LEVEL_CONFIGS: readonly LevelConfig[] = [
 //   level1,
 //   level2,
@@ -687,6 +702,7 @@
 //   level12,
 //   level13,
 //   level14,
+//   level15,
 // ];
 
 // /**
@@ -1422,6 +1438,16 @@ const level15: LevelConfig = {
   movableObstacle: { ...level14.movableObstacle!, placement: "NEAR_ENDS" },
 };
 
+// ── Level 16: 두 막대 중 하나만 옮겨도 길이 열린다 ──
+// 미로/출발점/목적지는 Level 15 와 완전히 같다. 두 갈래 길 중 한쪽(정답 경로)은 막대 A, 다른 쪽(우회로)은 막대 B 가 막는다.
+// 처음엔 둘 다 막혀서 통과 불가, A 만 옮겨도 / B 만 옮겨도 / 둘 다 옮겨도 통과 가능한 배치만 확정한다
+// (collisionGeometry.chooseRouteBars).
+const level16: LevelConfig = {
+  ...level15,
+  levelId: 16,
+  movableObstacle: { ...level15.movableObstacle!, placement: "TWO_ROUTES" },
+};
+
 export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level1,
   level2,
@@ -1438,6 +1464,7 @@ export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level13,
   level14,
   level15,
+  level16,
 ];
 
 /**

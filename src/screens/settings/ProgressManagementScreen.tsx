@@ -122,6 +122,7 @@ const PUZZLE_RESET_ITEMS: readonly PuzzleResetItem[] = [
       "tokyotower",
       "greatwall",
       "sagradafamilia",
+      "niagarafalls",
     ],
   },
 ];

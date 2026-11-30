@@ -398,6 +398,88 @@
 //   };
 // }
 
+// // ── Level 15: 두 갈래 길의 양쪽 끝 ──────────────────────────────
+
+// /** 두 갈래 길의 양쪽 끝 후보: 출발지-목적지 최단 경로의 칸 수 범위와 목표값 */
+// const FORK_ROUTE = { min: 7, max: 16, target: 11 };
+
+// /**
+//  * 미로(벽/통로)는 그대로 두고 출발지/목적지만 다시 고른다.
+//  *  - 둘 다 연결이 정확히 2개인 칸 (세 갈래 이상 갈림길 위가 아니다. 모서리 칸도 제외)
+//  *  - 서로 간선이 겹치지 않는 경로가 정확히 2개 = "두 갈래 길" (한쪽은 지름길, 다른 쪽은 우회로)
+//  *  - 최단 경로가 너무 짧거나 길지 않고, 우회로가 너무 멀지 않다
+//  * 같은 미로면 항상 같은 결과 (난수를 쓰지 않는다). 못 찾으면 null.
+//  */
+// export function chooseForkEnds(
+//   m: GridMaze,
+// ): { start: number; goal: number; shortest: number[] } | null {
+//   const g = m.grid;
+//   const N = cellCount(g);
+//   const adj = adjacency(m);
+//   const cands: number[] = [];
+//   for (let i = 0; i < N; i++) {
+//     if (adj[i].length === 2 && !isCorner(g, i)) cands.push(i);
+//   }
+//   // 막대를 "옮겨서" 길을 열 수 있으려면, 출발점/목적지 가까이의 정답 경로에 막대가 비켜날 자리가 있어야 한다:
+//   // 경로가 꺾이는 갈림길 + 그 너머로 곧게 이어지는 통로(2칸 이상). 이런 자리가 양쪽 끝에 모두 있는 쌍을 우선한다.
+//   const dirOf = (a: number, b: number) =>
+//     `${colOf(g, b) - colOf(g, a)},${rowOf(g, b) - rowOf(g, a)}`;
+//   const cellAt = (c: number, r: number) =>
+//     c < 0 || r < 0 || c >= g.cols || r >= g.rows ? -1 : id(g, c, r);
+//   const hasSideOut = (cells: number[]): boolean => {
+//     for (let i = 1; i <= Math.min(5, cells.length - 2); i++) {
+//       const prev = cells[i - 1];
+//       const p = cells[i];
+//       const next = cells[i + 1];
+//       if (dirOf(prev, p) === dirOf(p, next)) continue; // 꺾이는 곳만
+//       const dc = colOf(g, p) - colOf(g, prev);
+//       const dr = rowOf(g, p) - rowOf(g, prev);
+//       const q = cellAt(colOf(g, p) + dc, rowOf(g, p) + dr);
+//       if (q < 0 || !m.open.has(edgeKey(g, p, q))) continue;
+//       const q2 = cellAt(colOf(g, q) + dc, rowOf(g, q) + dr);
+//       if (q2 < 0 || !m.open.has(edgeKey(g, q, q2))) continue;
+//       return true;
+//     }
+//     return false;
+//   };
+//   let best: { s: number; g: number; score: number; path: number[] } | null =
+//     null;
+//   let bestEscape = false;
+//   for (let a = 0; a < cands.length; a++) {
+//     for (let b = a + 1; b < cands.length; b++) {
+//       const S = cands[a];
+//       const G = cands[b];
+//       const path = bfsPath(adj, S, G, () => true);
+//       if (!path) continue;
+//       const d = path.length - 1;
+//       if (d < FORK_ROUTE.min || d > FORK_ROUTE.max) continue;
+//       if (edgeDisjointRoutes(adj, N, S, G, 3) !== 2) continue;
+//       const used = new Set<number>();
+//       for (let k = 1; k < path.length; k++)
+//         used.add(edgeKey(g, path[k - 1], path[k]));
+//       const alt = bfsPath(adj, S, G, (x, y) => !used.has(edgeKey(g, x, y)));
+//       if (!alt) continue;
+//       const altLen = alt.length - 1;
+//       if (altLen > d * 2.2 + 6) continue;
+//       const escape = hasSideOut(path) && hasSideOut(path.slice().reverse());
+//       if (bestEscape && !escape) continue;
+//       const tie =
+//         ((Math.imul(S + 1, 2654435761) ^ Math.imul(G + 1, 40503)) >>> 0) % 1000;
+//       const score =
+//         Math.abs(d - FORK_ROUTE.target) * 3 +
+//         Math.abs(altLen - d * 1.5) * 0.5 +
+//         tie / 1000;
+//       if ((escape && !bestEscape) || !best || score < best.score) {
+//         if (escape && !bestEscape) bestEscape = true;
+//         else if (best && score >= best.score) continue;
+//         best = { s: S, g: G, score, path };
+//       }
+//     }
+//   }
+//   if (!best) return null;
+//   return { start: best.s, goal: best.g, shortest: best.path };
+// }
+
 // // ── 좌표 변환 ─────────────────────────────────────────────────
 
 // export interface GridMazeBuild {
@@ -423,13 +505,26 @@
 // export function buildGridMazeRound(
 //   rng: Rng,
 //   ctx: GridMazeContext,
+//   opts?: { forkLayout?: boolean },
 // ): GridMazeBuild {
 //   const grid = computeMazeGrid(ctx);
 //   const g = grid;
-//   const maze = generateGridMaze(rng, grid);
-//   const analysis = validateGridMaze(maze);
+//   const baseMaze = generateGridMaze(rng, grid);
+//   const analysis = validateGridMaze(baseMaze);
 //   if (analysis.issues.length > 0) {
 //     throw new Error(`[gridMaze] ${analysis.issues.join(", ")}`);
+//   }
+
+//   // Level 15: 벽/통로(open)는 Level 14 와 똑같이 두고, 출발지/목적지(와 그 사이 최단 경로)만 바꾼다.
+//   // rng 는 여기서 쓰지 않는다 → 아래 좌우/상하 뒤집기 결과도 Level 14 와 같다.
+//   let maze: GridMaze = baseMaze;
+//   let shortestCells = analysis.shortest;
+//   if (opts?.forkLayout) {
+//     const fork = chooseForkEnds(baseMaze);
+//     if (!fork)
+//       throw new Error("[gridMaze] 두 갈래 길 양쪽 끝 배치를 찾지 못함");
+//     maze = { ...baseMaze, start: fork.start, goal: fork.goal };
+//     shortestCells = fork.shortest;
 //   }
 
 //   const flipX = rng() < 0.5;
@@ -446,7 +541,7 @@
 //   const norm = (p: Point): Point => ({ x: r4(p.x), y: r4(p.y / ctx.H) });
 
 //   // 최단 경로 (외곽/내부 어느 쪽이든 가장 짧은 길)
-//   const mainCells = analysis.shortest;
+//   const mainCells = shortestCells;
 //   const mainEdges = new Set<number>();
 //   for (let k = 1; k < mainCells.length; k++)
 //     mainEdges.add(edgeKey(g, mainCells[k - 1], mainCells[k]));
@@ -981,7 +1076,7 @@ const FORK_ROUTE = { min: 7, max: 16, target: 11 };
  */
 export function chooseForkEnds(
   m: GridMaze,
-): { start: number; goal: number; shortest: number[] } | null {
+): { start: number; goal: number; shortest: number[]; alt: number[] } | null {
   const g = m.grid;
   const N = cellCount(g);
   const adj = adjacency(m);
@@ -1011,8 +1106,13 @@ export function chooseForkEnds(
     }
     return false;
   };
-  let best: { s: number; g: number; score: number; path: number[] } | null =
-    null;
+  let best: {
+    s: number;
+    g: number;
+    score: number;
+    path: number[];
+    alt: number[];
+  } | null = null;
   let bestEscape = false;
   for (let a = 0; a < cands.length; a++) {
     for (let b = a + 1; b < cands.length; b++) {
@@ -1041,12 +1141,12 @@ export function chooseForkEnds(
       if ((escape && !bestEscape) || !best || score < best.score) {
         if (escape && !bestEscape) bestEscape = true;
         else if (best && score >= best.score) continue;
-        best = { s: S, g: G, score, path };
+        best = { s: S, g: G, score, path, alt };
       }
     }
   }
   if (!best) return null;
-  return { start: best.s, goal: best.g, shortest: best.path };
+  return { start: best.s, goal: best.g, shortest: best.path, alt: best.alt };
 }
 
 // ── 좌표 변환 ─────────────────────────────────────────────────
@@ -1059,6 +1159,8 @@ export interface GridMazeBuild {
   main: Point[];
   /** 그 밖의 모든 통로 중심선 (곧은 구간 단위) */
   extra: Point[][];
+  /** forkLayout 전용: 최단 경로와 간선이 겹치지 않는 두 번째 경로(중심선). 그 밖에는 undefined */
+  alt?: Point[];
   /** 최단 경로 길이 (보드 너비 = 1) */
   pathLength: number;
   analysis: GridMazeAnalysis;
@@ -1088,12 +1190,14 @@ export function buildGridMazeRound(
   // rng 는 여기서 쓰지 않는다 → 아래 좌우/상하 뒤집기 결과도 Level 14 와 같다.
   let maze: GridMaze = baseMaze;
   let shortestCells = analysis.shortest;
+  let altCells: number[] | undefined;
   if (opts?.forkLayout) {
     const fork = chooseForkEnds(baseMaze);
     if (!fork)
       throw new Error("[gridMaze] 두 갈래 길 양쪽 끝 배치를 찾지 못함");
     maze = { ...baseMaze, start: fork.start, goal: fork.goal };
     shortestCells = fork.shortest;
+    altCells = fork.alt;
   }
 
   const flipX = rng() < 0.5;
@@ -1226,6 +1330,7 @@ export function buildGridMazeRound(
     goal: norm(pos(maze.goal)),
     main: main.map(norm),
     extra: extra.map((line) => line.map(norm)),
+    ...(altCells ? { alt: simplify(altCells).map(norm) } : {}),
     pathLength: r4(len),
     analysis,
   };

@@ -91,6 +91,7 @@ import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/Swede
 import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
 import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
 import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
+import { NiagaraFallsPuzzleScene } from "../../components/Puzzle/assets/landmark/NiagaraFallsPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -563,6 +564,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     cardBg: "#EDFDF8",
   },
   {
+    id: "niagarafalls",
+    titleKey: "landmark_niagarafalls_title",
+    descKey: "landmark_niagarafalls_desc",
+    accentColor: "#34CDB2",
+    cardBg: "#EDFDF8",
+  },
+  {
     id: "operahouse",
     titleKey: "landmark_operahouse_title",
     descKey: "landmark_operahouse_desc",
@@ -736,14 +744,16 @@ export function renderPuzzleIllustration(id: string) {
     // 랜드마크
     case "bigben":
       return <BigBenPuzzleScene />;
-    case "pyramid":
-      return <EgyptPyramidPuzzleScene />;
     case "eiffel":
       return <EiffelTowerPuzzleScene />;
-    case "pisa":
-      return <LeaningTowerPuzzleScene />;
+    case "niagarafalls":
+      return <NiagaraFallsPuzzleScene />;
     case "operahouse":
       return <OperaHousePuzzleScene />;
+    case "pisa":
+      return <LeaningTowerPuzzleScene />;
+    case "pyramid":
+      return <EgyptPyramidPuzzleScene />;
     case "liberty":
       return <StatueOfLibertyPuzzleScene />;
     case "tajmahal":

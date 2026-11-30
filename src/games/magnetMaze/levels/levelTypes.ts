@@ -281,6 +281,17 @@
 //    * 막대는 회전 없이 평행이동만 하고, 쇠구슬과 실제로 부딪혔을 때만 쇠구슬을 민다.
 //    */
 //   movableObstacle?: MovableObstacleSettings;
+//   /**
+//    * (Level 15+, 선택) 미로 모양(벽/통로)을 만들 때 이 레벨 번호의 시드를 대신 쓴다.
+//    * Level 15 는 14 를 넣어서 "같은 시드 → Level 14 와 똑같은 미로"를 그대로 다시 쓴다.
+//    * 생략하면 자기 레벨 번호를 쓴다 (Level 1~14 는 변화 없음).
+//    */
+//   mazeSourceLevelId?: number;
+//   /**
+//    * (Level 15+, 선택, GRID_MAZE 전용) true 면 미로 벽/통로는 그대로 두고, 쇠구슬 출발점과 목적지만
+//    * "두 갈래 길(서로 겹치지 않는 경로가 정확히 2개)의 양쪽 끝"으로 다시 고른다.
+//    */
+//   forkLayout?: boolean;
 // }
 
 // export interface MovableObstacleSettings {
@@ -298,6 +309,11 @@
 //    * 두 막대는 같은 크기이고, 방향(가로/세로)과 시작 위치는 각각 따로 정해진다.
 //    */
 //   count?: 1 | 2;
+//   /**
+//    * 막대 시작 위치 규칙. 생략하면 "RANDOM"(Level 13/14: 라운드마다 랜덤).
+//    * "NEAR_ENDS"(Level 15): 막대 1은 쇠구슬 출발점 가까이, 막대 2는 목적지 가까이의 정답 경로 위에 둔다.
+//    */
+//   placement?: "RANDOM" | "NEAR_ENDS";
 // }
 
 // export interface GridStretch {
@@ -707,7 +723,7 @@ export interface MovableObstacleSettings {
    * 막대 시작 위치 규칙. 생략하면 "RANDOM"(Level 13/14: 라운드마다 랜덤).
    * "NEAR_ENDS"(Level 15): 막대 1은 쇠구슬 출발점 가까이, 막대 2는 목적지 가까이의 정답 경로 위에 둔다.
    */
-  placement?: "RANDOM" | "NEAR_ENDS";
+  placement?: "RANDOM" | "NEAR_ENDS" | "TWO_ROUTES";
 }
 
 export interface GridStretch {
@@ -791,6 +807,8 @@ export interface GeneratedRound {
    * 렌더링·충돌은 pathPoints + extraPathPoints 의 합집합 통로를 사용한다.
    */
   extraPathPoints?: Point[][];
+  /** forkLayout(Level 15~) 전용: 최단 경로와 겹치지 않는 두 번째 경로 중심선 (출발 → 목적지, 정규화 좌표) */
+  altPathPoints?: Point[];
   difficulty: number;
   seed: number;
   /** 경로 길이 (보드 너비 = 1). FREE 는 시작-목적지 직선거리. BRANCHED 는 정답 경로 길이 */

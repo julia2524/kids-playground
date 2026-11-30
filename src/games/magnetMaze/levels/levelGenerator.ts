@@ -656,7 +656,12 @@
 //     ...DEFAULT_VARIATION,
 //     ...config.variation,
 //   };
-//   const seed = hashSeed(options.baseSeed ?? 0, config.levelId, roundIndex);
+//   // Level 15 는 Level 14 의 미로를 그대로 다시 쓰므로 미로 시드는 mazeSourceLevelId 를 따른다 (그 밖의 레벨은 자기 번호)
+//   const seed = hashSeed(
+//     options.baseSeed ?? 0,
+//     config.mazeSourceLevelId ?? config.levelId,
+//     roundIndex,
+//   );
 
 //   // Level 12+: 보드 전체 격자 미로. 기존 분기 미로의 layout/validate 를 거치지 않고 전용 생성기/검증기를 쓴다.
 //   if (config.levelType === LevelType.GRID_MAZE) {
@@ -664,14 +669,18 @@
 //     for (let attempt = 0; attempt < MAX_RANDOM_ATTEMPTS; attempt++) {
 //       const rng = makeRng(seed + Math.imul(attempt, 0x9e3779b9));
 //       try {
-//         const built = buildGridMazeRound(rng, {
-//           H,
-//           W,
-//           boardMargin: rules.boardMargin,
-//           corridorWidth: config.walls.corridorWidth,
-//           wallThickness: config.walls.wallThickness,
-//           ballRadius: config.ballRadius,
-//         });
+//         const built = buildGridMazeRound(
+//           rng,
+//           {
+//             H,
+//             W,
+//             boardMargin: rules.boardMargin,
+//             corridorWidth: config.walls.corridorWidth,
+//             wallThickness: config.walls.wallThickness,
+//             ballRadius: config.ballRadius,
+//           },
+//           { forkLayout: config.forkLayout === true },
+//         );
 //         const t =
 //           config.roundCount > 1 ? roundIndex / (config.roundCount - 1) : 0;
 //         return {
@@ -1481,6 +1490,7 @@ export function generateRound(
           goalPosition: built.goal,
           pathPoints: built.main,
           extraPathPoints: built.extra,
+          ...(built.alt ? { altPathPoints: built.alt } : {}),
           difficulty: lerp(
             config.difficultyRange[0],
             config.difficultyRange[1],

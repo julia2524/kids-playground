@@ -76,6 +76,7 @@
 // import {
 //   buildWallGeometry,
 //   chooseBarStart,
+//   chooseNearEndBars,
 //   chooseTwoBarStarts,
 //   computeBarSpec,
 //   type BarPlacement,
@@ -449,14 +450,26 @@
 
 //         if (barCfg.count === 2) {
 //           // Level 14: 막대 2개. 각각 전체 형상을 검증하고, 서로/쇠구슬 시작점/목적지와 겹치지 않는 배치만 확정한다
-//           const two = chooseTwoBarStarts(
-//             r,
-//             g,
-//             ballStart,
-//             goal,
-//             config.ballRadius,
-//             spec,
-//           );
+//           // Level 15: 막대 A 는 출발점 가까이, 막대 B 는 목적지 가까이 (우회/이동 둘 다 가능한 배치만)
+//           // Level 14: 두 막대 모두 랜덤 배치
+//           const two =
+//             barCfg.placement === "NEAR_ENDS"
+//               ? chooseNearEndBars(
+//                   r,
+//                   g,
+//                   ballStart,
+//                   goal,
+//                   config.ballRadius,
+//                   spec,
+//                 )
+//               : chooseTwoBarStarts(
+//                   r,
+//                   g,
+//                   ballStart,
+//                   goal,
+//                   config.ballRadius,
+//                   spec,
+//                 );
 //           if (two) {
 //             return {
 //               round: r,
@@ -1423,6 +1436,7 @@ import {
   buildWallGeometry,
   chooseBarStart,
   chooseNearEndBars,
+  chooseRouteBars,
   chooseTwoBarStarts,
   computeBarSpec,
   type BarPlacement,
@@ -1799,23 +1813,26 @@ export default function MagnetMazePlayScreen({
           // Level 15: 막대 A 는 출발점 가까이, 막대 B 는 목적지 가까이 (우회/이동 둘 다 가능한 배치만)
           // Level 14: 두 막대 모두 랜덤 배치
           const two =
-            barCfg.placement === "NEAR_ENDS"
-              ? chooseNearEndBars(
-                  r,
-                  g,
-                  ballStart,
-                  goal,
-                  config.ballRadius,
-                  spec,
-                )
-              : chooseTwoBarStarts(
-                  r,
-                  g,
-                  ballStart,
-                  goal,
-                  config.ballRadius,
-                  spec,
-                );
+            barCfg.placement === "TWO_ROUTES"
+              ? // Level 16: 막대 A 는 정답 경로, 막대 B 는 우회로를 막는다 (하나만 옮겨도 통과 가능한 배치만)
+                chooseRouteBars(r, g, ballStart, goal, config.ballRadius, spec)
+              : barCfg.placement === "NEAR_ENDS"
+                ? chooseNearEndBars(
+                    r,
+                    g,
+                    ballStart,
+                    goal,
+                    config.ballRadius,
+                    spec,
+                  )
+                : chooseTwoBarStarts(
+                    r,
+                    g,
+                    ballStart,
+                    goal,
+                    config.ballRadius,
+                    spec,
+                  );
           if (two) {
             return {
               round: r,
