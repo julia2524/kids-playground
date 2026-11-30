@@ -661,6 +661,17 @@
 //   movableObstacle: { lengthRatio: 1.8, thicknessRatio: 0.8 },
 // };
 
+// // ── Level 14. Level 13 과 모든 것이 같고, 막대 장애물이 1개 → 2개 ──
+// // Level 13 설정(level13)은 그대로 두고 그것을 이어받는다. 달라지는 것은 막대 개수(count: 2)뿐이다.
+// // 미로/통로 폭/쇠구슬/제한 시간/5라운드/막대 크기는 Level 13 과 같다. 막대 1은 Level 13 의 막대 그대로이고,
+// // 막대 2가 추가된다. 두 막대의 방향(가로/세로)과 시작 위치는 라운드마다 따로 정해진다 (같은 시드면 같은 결과).
+
+// const level14: LevelConfig = {
+//   ...level13,
+//   levelId: 14,
+//   movableObstacle: { ...level13.movableObstacle!, count: 2 },
+// };
+
 // export const LEVEL_CONFIGS: readonly LevelConfig[] = [
 //   level1,
 //   level2,
@@ -675,6 +686,7 @@
 //   level11,
 //   level12,
 //   level13,
+//   level14,
 // ];
 
 // /**
@@ -1395,6 +1407,21 @@ const level14: LevelConfig = {
   movableObstacle: { ...level13.movableObstacle!, count: 2 },
 };
 
+// ── Level 15. Level 14 와 같은 미로 + 같은 막대 2개. 달라지는 것은 출발점/목적지/막대 시작 위치뿐 ──
+// 미로(벽/통로)는 Level 14 와 같은 시드로 만들어서 모양이 그대로다 (mazeSourceLevelId: 14).
+// 쇠구슬 출발점과 목적지는 "서로 겹치지 않는 경로가 정확히 2개"인 두 갈래 길의 양쪽 끝에 놓는다 (forkLayout).
+// 막대 1(A)은 출발점 가까이, 막대 2(B)는 목적지 가까이의 가장 짧은 경로 위에 놓인다.
+// 막대를 반드시 치워야 하는 레벨은 아니다: 막대를 옮겨서 가도 되고, 막대가 없는 다른 갈래로 돌아가도 된다.
+// (둘 다 가능한 배치만 확정한다 - collisionGeometry.chooseNearEndBars)
+
+const level15: LevelConfig = {
+  ...level14,
+  levelId: 15,
+  mazeSourceLevelId: 14,
+  forkLayout: true,
+  movableObstacle: { ...level14.movableObstacle!, placement: "NEAR_ENDS" },
+};
+
 export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level1,
   level2,
@@ -1410,6 +1437,7 @@ export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level12,
   level13,
   level14,
+  level15,
 ];
 
 /**

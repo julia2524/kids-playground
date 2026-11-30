@@ -514,6 +514,196 @@
 //   return pick(side) ?? pick(main);
 // }
 
+// // ───────────────────────────────────────────────────────────────
+// // Level 14: 막대 2개 배치. 막대 1은 Level 13 과 같은 chooseBarStart 를 그대로 쓰고,
+// // 막대 2는 독립적으로(다른 시드 값으로) 방향과 위치를 뽑은 뒤 겹침 검사를 통과할 때까지 재추첨한다.
+// // ───────────────────────────────────────────────────────────────
+
+// /** 두 선분 (a-b), (c-d) 사이의 최단 거리. 교차하면 0 (배치 검사용) */
+// function distSegmentToSegment(
+//   ax: number,
+//   ay: number,
+//   bx: number,
+//   by: number,
+//   cx: number,
+//   cy: number,
+//   dx: number,
+//   dy: number,
+// ): number {
+//   const r1x = bx - ax;
+//   const r1y = by - ay;
+//   const r2x = dx - cx;
+//   const r2y = dy - cy;
+//   const den = r1x * r2y - r1y * r2x;
+//   if (Math.abs(den) > 1e-9) {
+//     const t = ((cx - ax) * r2y - (cy - ay) * r2x) / den;
+//     const u = ((cx - ax) * r1y - (cy - ay) * r1x) / den;
+//     if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return 0;
+//   }
+//   return Math.min(
+//     distPointToSegment(ax, ay, cx, cy, dx, dy),
+//     distPointToSegment(bx, by, cx, cy, dx, dy),
+//     distPointToSegment(cx, cy, ax, ay, bx, by),
+//     distPointToSegment(dx, dy, ax, ay, bx, by),
+//   );
+// }
+
+// /** 두 막대가 겹치지 않고 (두께 합 + 쇠구슬 반지름) 이상 떨어져 있는가. 시작부터 서로 끼어 있는 배치를 막는다 */
+// export function barsClear(
+//   a: BarPlacement,
+//   b: BarPlacement,
+//   spec: BarSpec,
+//   ballRadius: number,
+// ): boolean {
+//   const ea = barCoreEnds(a.x, a.y, a.dirX, a.dirY, spec);
+//   const eb = barCoreEnds(b.x, b.y, b.dirX, b.dirY, spec);
+//   const d = distSegmentToSegment(
+//     ea.ax,
+//     ea.ay,
+//     ea.bx,
+//     ea.by,
+//     eb.ax,
+//     eb.ay,
+//     eb.bx,
+//     eb.by,
+//   );
+//   return d >= spec.halfThickness * 2 + ballRadius;
+// }
+
+// /**
+//  * 막대 후보 전체(조건을 만족하는 것만). 통로마다 여러 위치를 시드로 뽑는다. 가로/세로 통로가 섞여 있어서
+//  * 방향 조합(가로+가로, 가로+세로, 세로+가로, 세로+세로)이 모두 나올 수 있다.
+//  * salt 가 다르면 같은 라운드에서도 다른 후보 순서가 나온다 → 막대 2를 막대 1과 독립적으로 뽑는다.
+//  */
+// function listBarCandidates(
+//   round: GeneratedRound,
+//   g: WallGeometry,
+//   ballStart: Point,
+//   goal: Point,
+//   ballRadius: number,
+//   spec: BarSpec,
+//   salt: number,
+// ): BarPlacement[] {
+//   const toPx = (p: Point): Point => ({
+//     x: p.x * g.boardWidth,
+//     y: p.y * g.boardHeight,
+//   });
+//   const farFromBall = (spec.halfThickness + ballRadius) * 2.2;
+//   const farFromGoal = (spec.halfThickness + ballRadius) * 1.6;
+//   const PER_LINE = 5;
+
+//   const raw: { c: BarPlacement; key: number }[] = [];
+//   const collect = (lines: Point[][], side: boolean) => {
+//     lines.forEach((line, li) => {
+//       for (let i = 0; i < line.length - 1; i++) {
+//         const a = toPx(line[i]);
+//         const b = toPx(line[i + 1]);
+//         const len = Math.hypot(b.x - a.x, b.y - a.y);
+//         if (len < spec.coreHalf * 2) continue;
+//         const ux = (b.x - a.x) / len;
+//         const uy = (b.y - a.y) / len;
+//         let dirX = 0;
+//         let dirY = 0;
+//         if (Math.abs(uy) < 1e-6) dirX = 1;
+//         else if (Math.abs(ux) < 1e-6) dirY = 1;
+//         else continue;
+//         const s0 = spec.coreHalf;
+//         const s1 = len - spec.coreHalf;
+//         for (let k = 0; k < PER_LINE; k++) {
+//           const h =
+//             Math.imul(
+//               round.seed ^
+//                 Math.imul(salt + 1, 0x9e3779b1) ^
+//                 ((li * 131 + i * 17 + k * 7 + 1) * 40503),
+//               2654435761,
+//             ) >>> 0;
+//           const frac = (h % 1000) / 1000;
+//           const s = s0 + (s1 - s0) * frac;
+//           const key = Math.imul(h ^ 0x85ebca6b, 2246822519) >>> 0;
+//           raw.push({
+//             c: { x: a.x + ux * s, y: a.y + uy * s, dirX, dirY },
+//             // 정답 경로 밖(갈래) 후보를 앞으로: 키의 최상위 비트로 구분
+//             key: (side ? 0 : 0x80000000) + (key >>> 1),
+//           });
+//         }
+//       }
+//     });
+//   };
+//   collect(round.extraPathPoints ?? [], true);
+//   collect([round.pathPoints], false);
+//   raw.sort((p, q) => p.key - q.key);
+
+//   return raw
+//     .map((r) => r.c)
+//     .filter((c) => {
+//       if (!isBarInCorridor(g, c.x, c.y, c.dirX, c.dirY, spec)) return false;
+//       const e = barCoreEnds(c.x, c.y, c.dirX, c.dirY, spec);
+//       if (
+//         distPointToSegment(ballStart.x, ballStart.y, e.ax, e.ay, e.bx, e.by) <
+//         farFromBall
+//       )
+//         return false;
+//       if (
+//         distPointToSegment(goal.x, goal.y, e.ax, e.ay, e.bx, e.by) < farFromGoal
+//       )
+//         return false;
+//       return true;
+//     });
+// }
+
+// /**
+//  * Level 14: 막대 2개의 시작 위치와 방향.
+//  *  1) 막대 1 = Level 13 과 같은 chooseBarStart 결과 (전체 형상 검증 포함)
+//  *  2) 막대 2 = 독립적으로 뽑은 후보 중 막대 1과 겹치지 않는 첫 번째 (전체 형상 검증 포함)
+//  *  3) 둘 다 쇠구슬 시작점/목적지와 떨어져 있고 서로 겹치지 않아야 확정
+//  *  4) 막대 2 후보가 없으면 막대 1도 다른 후보로 바꿔 가며 재시도한다 (최대 maxTries 번의 막대 1 후보)
+//  * 결정적이다 (같은 시드 → 같은 결과). 끝내 못 찾으면 null → 호출한 쪽이 미로를 다시 뽑는다.
+//  */
+// export function chooseTwoBarStarts(
+//   round: GeneratedRound,
+//   g: WallGeometry,
+//   ballStart: Point,
+//   goal: Point,
+//   ballRadius: number,
+//   spec: BarSpec,
+//   maxTries = 12,
+// ): [BarPlacement, BarPlacement] | null {
+//   if (!spec.passable) return null;
+//   const first = chooseBarStart(round, g, ballStart, goal, ballRadius, spec);
+//   const pool2 = listBarCandidates(
+//     round,
+//     g,
+//     ballStart,
+//     goal,
+//     ballRadius,
+//     spec,
+//     2,
+//   );
+
+//   const findSecond = (bar1: BarPlacement) =>
+//     pool2.find((c) => barsClear(bar1, c, spec, ballRadius)) ?? null;
+
+//   if (first) {
+//     const second = findSecond(first);
+//     if (second) return [first, second];
+//   }
+//   // 대체 배치: 막대 1을 다른 후보로 바꿔서 다시 시도
+//   const alt1 = listBarCandidates(
+//     round,
+//     g,
+//     ballStart,
+//     goal,
+//     ballRadius,
+//     spec,
+//     1,
+//   );
+//   for (let i = 0; i < Math.min(maxTries, alt1.length); i++) {
+//     const second = findSecond(alt1[i]);
+//     if (second) return [alt1[i], second];
+//   }
+//   return null;
+// }
+
 import type { GeneratedRound, Point, WallSettings } from "../levels/levelTypes";
 import { nearestOnCenterline, segmentInsideCorridor } from "./wallCollision";
 
@@ -1216,6 +1406,330 @@ export function chooseTwoBarStarts(
   for (let i = 0; i < Math.min(maxTries, alt1.length); i++) {
     const second = findSecond(alt1[i]);
     if (second) return [alt1[i], second];
+  }
+  return null;
+}
+
+// ───────────────────────────────────────────────────────────────
+// Level 15: 막대 A(출발점 근처) / 막대 B(목적지 근처) 배치.
+// 막대를 반드시 치워야 하는 레벨이 아니므로, 확정하기 전에 다음 세 가지를 쇠구슬이 갈 수 있는 길 기준으로 직접 확인한다.
+//   1) 막대 둘이 모두 놓여 있어도 목적지에 갈 수 있다 (막대 없는 다른 갈래로 우회)
+//   2) 막대 하나만으로도 가장 짧은 길이 막혀서 길이 실제로 길어진다 (막대가 "실질적인 영향"을 준다)
+//   3) 각 막대는 자기 축을 따라 밀어서 길을 열 수 있다 (옮겨서 가는 길이 실제로 있다)
+// 쇠구슬이 갈 수 있는 곳 = 통로 중심선에서 reach(통로 반폭 - 쇠구슬 반지름) 이내이고 막대 몸체 밖인 곳.
+// ───────────────────────────────────────────────────────────────
+
+const BALL_GRID_STEP = 3;
+
+interface BallGrid {
+  cols: number;
+  rows: number;
+  step: number;
+  /** 1 = 막대가 없을 때 쇠구슬 중심이 있을 수 있는 칸 */
+  free: Uint8Array;
+}
+
+function buildBallGrid(g: WallGeometry): BallGrid {
+  const step = BALL_GRID_STEP;
+  const cols = Math.floor(g.boardWidth / step) + 1;
+  const rows = Math.floor(g.boardHeight / step) + 1;
+  const free = new Uint8Array(cols * rows);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = c * step;
+      const y = r * step;
+      if (nearestOnCenterline(g.segs, g.segCount, x, y).d <= g.reach)
+        free[r * cols + c] = 1;
+    }
+  }
+  return { cols, rows, step, free };
+}
+
+/** 막대들(중심축 선분 + 반두께 + 쇠구슬 반지름)에 막힌 칸을 뺀 칸 지도 */
+function blockedByBars(
+  grid: BallGrid,
+  bars: { x: number; y: number; dirX: number; dirY: number }[],
+  spec: BarSpec,
+  ballRadius: number,
+): Uint8Array {
+  const open = grid.free.slice();
+  const need = spec.halfThickness + ballRadius;
+  for (const b of bars) {
+    const e = barCoreEnds(b.x, b.y, b.dirX, b.dirY, spec);
+    const c0 = Math.max(
+      0,
+      Math.floor((Math.min(e.ax, e.bx) - need) / grid.step),
+    );
+    const c1 = Math.min(
+      grid.cols - 1,
+      Math.ceil((Math.max(e.ax, e.bx) + need) / grid.step),
+    );
+    const r0 = Math.max(
+      0,
+      Math.floor((Math.min(e.ay, e.by) - need) / grid.step),
+    );
+    const r1 = Math.min(
+      grid.rows - 1,
+      Math.ceil((Math.max(e.ay, e.by) + need) / grid.step),
+    );
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        if (
+          distPointToSegment(
+            c * grid.step,
+            r * grid.step,
+            e.ax,
+            e.ay,
+            e.bx,
+            e.by,
+          ) < need
+        )
+          open[r * grid.cols + c] = 0;
+      }
+    }
+  }
+  return open;
+}
+
+/** 출발 칸에서 목적지 칸까지의 최소 칸 수 (4방향). 못 가면 -1 */
+function gridDistance(
+  grid: BallGrid,
+  open: Uint8Array,
+  from: Point,
+  to: Point,
+): number {
+  const { cols, rows, step } = grid;
+  const sc = Math.round(from.x / step);
+  const sr = Math.round(from.y / step);
+  const tc = Math.round(to.x / step);
+  const tr = Math.round(to.y / step);
+  const s = sr * cols + sc;
+  const t = tr * cols + tc;
+  if (!open[s] || !open[t]) return -1;
+  const dist = new Int32Array(cols * rows).fill(-1);
+  const queue = new Int32Array(cols * rows);
+  let qh = 0;
+  let qt = 0;
+  queue[qt++] = s;
+  dist[s] = 0;
+  while (qh < qt) {
+    const cur = queue[qh++];
+    if (cur === t) return dist[cur];
+    const c = cur % cols;
+    const r = (cur - c) / cols;
+    if (c > 0 && open[cur - 1] && dist[cur - 1] < 0) {
+      dist[cur - 1] = dist[cur] + 1;
+      queue[qt++] = cur - 1;
+    }
+    if (c < cols - 1 && open[cur + 1] && dist[cur + 1] < 0) {
+      dist[cur + 1] = dist[cur] + 1;
+      queue[qt++] = cur + 1;
+    }
+    if (r > 0 && open[cur - cols] && dist[cur - cols] < 0) {
+      dist[cur - cols] = dist[cur] + 1;
+      queue[qt++] = cur - cols;
+    }
+    if (r < rows - 1 && open[cur + cols] && dist[cur + cols] < 0) {
+      dist[cur + cols] = dist[cur] + 1;
+      queue[qt++] = cur + cols;
+    }
+  }
+  return -1;
+}
+
+/** 막대가 자기 축을 따라 밀려서 갈 수 있는 위치들 (시작 위치에서 이어진 구간만, 다른 막대는 없는 것으로 본다) */
+function slidePositions(
+  g: WallGeometry,
+  bar: BarPlacement,
+  spec: BarSpec,
+  stride: number,
+): BarPlacement[] {
+  const out: BarPlacement[] = [bar];
+  for (const sign of [1, -1]) {
+    for (let k = 1; k < 400; k++) {
+      const p: BarPlacement = {
+        x: bar.x + bar.dirX * sign * k * BALL_GRID_STEP,
+        y: bar.y + bar.dirY * sign * k * BALL_GRID_STEP,
+        dirX: bar.dirX,
+        dirY: bar.dirY,
+      };
+      if (!isBarInCorridor(g, p.x, p.y, p.dirX, p.dirY, spec)) break;
+      if (k % stride === 0) out.push(p);
+    }
+  }
+  return out;
+}
+
+/**
+ * Level 15 막대 배치: [막대 A(출발점 근처), 막대 B(목적지 근처)]. 못 찾으면 null (호출한 쪽이 미로를 다시 뽑는다).
+ * 후보 = 가장 짧은 경로(round.pathPoints, 출발 → 목적지)의 곧은 구간 위. 가로/세로 방향은 그 구간이 정한다.
+ * 결정적이다 (같은 라운드 → 같은 결과).
+ */
+export function chooseNearEndBars(
+  round: GeneratedRound,
+  g: WallGeometry,
+  ballStart: Point,
+  goal: Point,
+  ballRadius: number,
+  spec: BarSpec,
+): [BarPlacement, BarPlacement] | null {
+  if (!spec.passable || !g.hasWalls) return null;
+  const toPx = (p: Point): Point => ({
+    x: p.x * g.boardWidth,
+    y: p.y * g.boardHeight,
+  });
+  const pts = round.pathPoints.map(toPx);
+  const cum: number[] = [0];
+  for (let i = 1; i < pts.length; i++)
+    cum.push(
+      cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y),
+    );
+  const total = cum[cum.length - 1];
+
+  const farFromBall = (spec.halfThickness + ballRadius) * 1.35;
+  const farFromGoal = (spec.halfThickness + ballRadius) * 1.35;
+  const NEAR_MAX = g.corridorWidth * 8; // "가까이" = 출발점/목적지에서 경로를 따라 통로 폭의 8배 이내
+  const STRIDE = 8;
+
+  interface Cand {
+    c: BarPlacement;
+    d: number; // 출발점(A) 또는 목적지(B)에서 경로를 따라간 거리
+  }
+  const gather = (fromGoal: boolean): Cand[] => {
+    const list: Cand[] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const len = cum[i + 1] - cum[i];
+      if (len < spec.coreHalf * 2) continue;
+      const ux = (b.x - a.x) / len;
+      const uy = (b.y - a.y) / len;
+      let dirX = 0;
+      let dirY = 0;
+      if (Math.abs(uy) < 1e-6) dirX = 1;
+      else if (Math.abs(ux) < 1e-6) dirY = 1;
+      else continue;
+      // 구간 끝 너머(통로가 곧게 이어지는 곳)까지 후보를 넓힌다: 갈림길 위에 걸쳐 앉은 막대도 후보가 된다
+      // (통로 안에 완전히 들어가는 자리만 아래 isBarInCorridor 에서 살아남는다)
+      const ext = g.corridorWidth * 1.2;
+      for (let s = -ext; s <= len + ext + 1e-6; s += STRIDE) {
+        const c: BarPlacement = {
+          x: a.x + ux * s,
+          y: a.y + uy * s,
+          dirX,
+          dirY,
+        };
+        const along = cum[i] + Math.min(Math.max(s, 0), len);
+        const d = fromGoal ? total - along : along;
+        if (d > NEAR_MAX) continue;
+        if (!isBarInCorridor(g, c.x, c.y, c.dirX, c.dirY, spec)) continue;
+        const e = barCoreEnds(c.x, c.y, c.dirX, c.dirY, spec);
+        if (
+          distPointToSegment(ballStart.x, ballStart.y, e.ax, e.ay, e.bx, e.by) <
+          farFromBall
+        )
+          continue;
+        if (
+          distPointToSegment(goal.x, goal.y, e.ax, e.ay, e.bx, e.by) <
+          farFromGoal
+        )
+          continue;
+        list.push({ c, d });
+      }
+    }
+    // 가까운 것부터. 같은 라운드에서는 항상 같은 순서 (시드로 약간 흔들어 라운드마다 자리가 달라지게)
+    const jit = (k: number) =>
+      ((Math.imul(
+        round.seed ^ Math.imul(k + 1, 0x9e3779b1) ^ (fromGoal ? 7 : 3),
+        2654435761,
+      ) >>>
+        0) %
+        1000) /
+      1000;
+    return list
+      .map((x, k) => ({ x, key: x.d + jit(k) * g.corridorWidth * 1.5 }))
+      .sort((p, q) => p.key - q.key)
+      .map((p) => p.x);
+  };
+  const candA = gather(false).slice(0, 80);
+  const candB = gather(true).slice(0, 80);
+  if (candA.length === 0 || candB.length === 0) return null;
+
+  const grid = buildBallGrid(g);
+  const noBars = blockedByBars(grid, [], spec, ballRadius);
+  const base = gridDistance(grid, noBars, ballStart, goal);
+  if (base < 0) return null;
+
+  // "정답 경로(가장 짧은 길)만" 지도: 두 갈래 길은 길이가 비슷할 수 있어서, 막대의 영향은
+  // "막대가 정답 경로를 실제로 막는가"로 본다 (우회로가 더 길어지는지로 보지 않는다).
+  const mainSegs: number[] = [];
+  for (let i = 1; i < pts.length; i++)
+    mainSegs.push(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y);
+  const mainCount = mainSegs.length / 4;
+  const mainFree = grid.free.slice();
+  for (let r = 0; r < grid.rows; r++) {
+    for (let c = 0; c < grid.cols; c++) {
+      const k = r * grid.cols + c;
+      if (
+        mainFree[k] &&
+        nearestOnCenterline(mainSegs, mainCount, c * grid.step, r * grid.step)
+          .d > g.reach
+      )
+        mainFree[k] = 0;
+    }
+  }
+  const mainGrid: BallGrid = { ...grid, free: mainFree };
+  if (gridDistance(mainGrid, mainFree, ballStart, goal) < 0) return null;
+  const mainWith = (bars: BarPlacement[]) =>
+    gridDistance(
+      mainGrid,
+      blockedByBars(mainGrid, bars, spec, ballRadius),
+      ballStart,
+      goal,
+    );
+
+  /**
+   * 막대 하나만 놓았을 때:
+   *  - 영향: 정답 경로가 막힌다 (막대 없이는 열려 있다)
+   *  - 우회: 그래도 다른 갈래로 목적지에 갈 수 있다
+   *  - 이동: 막대를 자기 축으로 밀면 정답 경로가 다시 열리는 자리가 있다
+   */
+  const works = (c: BarPlacement, needOpen: boolean): boolean => {
+    if (mainWith([c]) >= 0) return false;
+    if (
+      gridDistance(
+        grid,
+        blockedByBars(grid, [c], spec, ballRadius),
+        ballStart,
+        goal,
+      ) < 0
+    )
+      return false;
+    if (!needOpen) return true;
+    for (const p of slidePositions(g, c, spec, 5)) {
+      if (mainWith([p]) >= 0) return true;
+    }
+    return false;
+  };
+  // 1차: 모든 조건 (영향 + 우회 + 옮겨서 열림). 그런 자리가 없는 미로는 2차로 "옮겨서 열림"만 뺀다
+  // (미로 모양을 Level 14 와 똑같이 지키는 것이 우선이라, 미로를 바꾸기 전에 막대 조건을 한 단계 낮춘다).
+  for (const needOpen of [true, false]) {
+    const okA = candA.filter((x) => works(x.c, needOpen));
+    const okB = candB.filter((x) => works(x.c, needOpen));
+    for (const a of okA) {
+      for (const b of okB) {
+        if (!barsClear(a.c, b.c, spec, ballRadius)) continue;
+        // 둘 다 놓여 있어도 우회해서 갈 수 있어야 한다
+        const both = gridDistance(
+          grid,
+          blockedByBars(grid, [a.c, b.c], spec, ballRadius),
+          ballStart,
+          goal,
+        );
+        if (both < 0) continue;
+        return [a.c, b.c];
+      }
+    }
   }
   return null;
 }

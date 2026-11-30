@@ -76,6 +76,7 @@
 // import {
 //   buildWallGeometry,
 //   chooseBarStart,
+//   chooseTwoBarStarts,
 //   computeBarSpec,
 //   type BarPlacement,
 //   type BarSpec,
@@ -86,7 +87,9 @@
 // import {
 //   getTip,
 //   movePen,
+//   barView2,
 //   resetObstacle,
+//   resetObstacle2,
 //   stepPhysics,
 // } from "../../games/magnetMaze/physics/physicsEngine";
 
@@ -232,7 +235,24 @@
 //     obstacleAttachOffX: useSharedValue(0),
 //     obstacleAttachOffY: useSharedValue(0),
 //     penTarget: useSharedValue<number>(PenTarget.NONE),
+
+//     // 막대 장애물 2 (Level 14). 막대 1(위의 obstacle*)과 완전히 따로 관리하는 독립된 상태다.
+//     obstacle2Enabled: useSharedValue(0),
+//     obstacle2X: useSharedValue(-100),
+//     obstacle2Y: useSharedValue(-100),
+//     obstacle2VX: useSharedValue(0),
+//     obstacle2VY: useSharedValue(0),
+//     obstacle2Mode: useSharedValue<number>(ObstacleMode.FREE),
+//     obstacle2HalfLength: useSharedValue<number>(0),
+//     obstacle2HalfThickness: useSharedValue<number>(0),
+//     obstacle2DirX: useSharedValue<number>(1),
+//     obstacle2DirY: useSharedValue<number>(0),
+//     obstacle2WallReach: useSharedValue<number>(0),
+//     obstacle2AttachOffX: useSharedValue(0),
+//     obstacle2AttachOffY: useSharedValue(0),
 //   };
+//   // 막대 2를 그리는 컴포넌트에 넘기는 뷰 (같은 MovableObstacle 을 막대 1/2에 재사용하기 위함)
+//   const bar2View = barView2(s);
 
 //   // 이미 소리를 낸 충돌 번호 (UI 스레드 전용)
 //   const lastWallEventHandled = useSharedValue(0);
@@ -371,12 +391,13 @@
 //   // Round Generation
 //   // ==========================================================
 
-//   const { round, error, barSpec, barPlacement } = useMemo(() => {
+//   const { round, error, barSpec, barPlacement, barPlacement2 } = useMemo(() => {
 //     const none = {
 //       round: null,
 //       error: null,
 //       barSpec: null as BarSpec | null,
 //       barPlacement: null as BarPlacement | null,
+//       barPlacement2: null as BarPlacement | null, // Level 14 의 두 번째 막대
 //     };
 //     if (!size) return none;
 
@@ -394,7 +415,7 @@
 //         return { ...none, round: makeRound(0), error: null };
 //       }
 
-//       // Level 13: 막대를 둘 수 있는 미로가 나올 때까지 같은 시드 규칙으로 다시 뽑는다 (결정적: 같은 입력이면 같은 결과).
+//       // Level 13/14: 막대를 둘 수 있는 미로가 나올 때까지 같은 시드 규칙으로 다시 뽑는다 (결정적: 같은 입력이면 같은 결과).
 //       // 유효한 배치를 끝내 못 찾으면 막대를 잘못된 곳에 두지 않고 라운드 생성 실패로 처리한다.
 //       const spec = computeBarSpec(
 //         config.walls.corridorWidth,
@@ -417,14 +438,42 @@
 //           size.w,
 //           size.h,
 //         );
+//         const ballStart = {
+//           x: r.startPosition.x * size.w,
+//           y: r.startPosition.y * size.h,
+//         };
+//         const goal = {
+//           x: r.goalPosition.x * size.w,
+//           y: r.goalPosition.y * size.h,
+//         };
+
+//         if (barCfg.count === 2) {
+//           // Level 14: 막대 2개. 각각 전체 형상을 검증하고, 서로/쇠구슬 시작점/목적지와 겹치지 않는 배치만 확정한다
+//           const two = chooseTwoBarStarts(
+//             r,
+//             g,
+//             ballStart,
+//             goal,
+//             config.ballRadius,
+//             spec,
+//           );
+//           if (two) {
+//             return {
+//               round: r,
+//               error: null,
+//               barSpec: spec,
+//               barPlacement: two[0],
+//               barPlacement2: two[1],
+//             };
+//           }
+//           continue;
+//         }
+
 //         const placement = chooseBarStart(
 //           r,
 //           g,
-//           {
-//             x: r.startPosition.x * size.w,
-//             y: r.startPosition.y * size.h,
-//           },
-//           { x: r.goalPosition.x * size.w, y: r.goalPosition.y * size.h },
+//           ballStart,
+//           goal,
 //           config.ballRadius,
 //           spec,
 //         );
@@ -434,6 +483,7 @@
 //             error: null,
 //             barSpec: spec,
 //             barPlacement: placement,
+//             barPlacement2: null as BarPlacement | null,
 //           };
 //         }
 //       }
@@ -855,6 +905,27 @@
 //       resetObstacle(s, -100, -100, 1, 0);
 //     }
 
+//     // ── 막대 장애물 2 (Level 14). 막대 1과 같은 방식으로, 상태는 따로 초기화한다 ──
+//     if (barSpec && barPlacement2) {
+//       s.obstacle2HalfLength.value = barSpec.halfLength;
+//       s.obstacle2HalfThickness.value = barSpec.halfThickness;
+//       s.obstacle2WallReach.value = barSpec.wallReach;
+//       resetObstacle2(
+//         s,
+//         barPlacement2.x,
+//         barPlacement2.y,
+//         barPlacement2.dirX,
+//         barPlacement2.dirY,
+//       );
+//       s.obstacle2Enabled.value = 1;
+//     } else {
+//       s.obstacle2Enabled.value = 0;
+//       s.obstacle2HalfLength.value = 0;
+//       s.obstacle2HalfThickness.value = 0;
+//       s.obstacle2WallReach.value = 0;
+//       resetObstacle2(s, -100, -100, 1, 0);
+//     }
+
 //     s.locked.value = 0;
 
 //     // Level 1 전 라운드(1~5) 진입 시 자동 시연
@@ -885,7 +956,17 @@
 //       realBallVisibility.value = 1;
 //       setTutorialDone(true);
 //     }
-//   }, [round, size, walls, config, levelId, roundIndex, barSpec, barPlacement]);
+//   }, [
+//     round,
+//     size,
+//     walls,
+//     config,
+//     levelId,
+//     roundIndex,
+//     barSpec,
+//     barPlacement,
+//     barPlacement2,
+//   ]);
 
 //   useEffect(() => {
 //     if (playing) {
@@ -1164,6 +1245,16 @@
 //               />
 //             )}
 
+//             {barSpec && barPlacement2 && (
+//               <MovableObstacle
+//                 s={bar2View}
+//                 length={barSpec.length}
+//                 thickness={barSpec.thickness}
+//                 horizontal={barPlacement2.dirX !== 0}
+//                 timeoutProgress={timeoutProgress}
+//               />
+//             )}
+
 //             <MagnetPen s={s} />
 
 //             <IronBall
@@ -1331,6 +1422,7 @@ import { generateRound } from "../../games/magnetMaze/levels/levelGenerator";
 import {
   buildWallGeometry,
   chooseBarStart,
+  chooseNearEndBars,
   chooseTwoBarStarts,
   computeBarSpec,
   type BarPlacement,
@@ -1704,14 +1796,26 @@ export default function MagnetMazePlayScreen({
 
         if (barCfg.count === 2) {
           // Level 14: 막대 2개. 각각 전체 형상을 검증하고, 서로/쇠구슬 시작점/목적지와 겹치지 않는 배치만 확정한다
-          const two = chooseTwoBarStarts(
-            r,
-            g,
-            ballStart,
-            goal,
-            config.ballRadius,
-            spec,
-          );
+          // Level 15: 막대 A 는 출발점 가까이, 막대 B 는 목적지 가까이 (우회/이동 둘 다 가능한 배치만)
+          // Level 14: 두 막대 모두 랜덤 배치
+          const two =
+            barCfg.placement === "NEAR_ENDS"
+              ? chooseNearEndBars(
+                  r,
+                  g,
+                  ballStart,
+                  goal,
+                  config.ballRadius,
+                  spec,
+                )
+              : chooseTwoBarStarts(
+                  r,
+                  g,
+                  ballStart,
+                  goal,
+                  config.ballRadius,
+                  spec,
+                );
           if (two) {
             return {
               round: r,
