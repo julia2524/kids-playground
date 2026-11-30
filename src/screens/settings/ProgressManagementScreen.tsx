@@ -120,6 +120,7 @@ const PUZZLE_RESET_ITEMS: readonly PuzzleResetItem[] = [
       "liberty",
       "tajmahal",
       "tokyotower",
+      "greatwall",
     ],
   },
 ];

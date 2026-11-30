@@ -829,6 +829,10 @@ export default function StageMapScreen() {
         title: i18n.t("landmark_tokyotower_title"),
         subtitle: i18n.t("landmark_tokyotower_desc"),
       },
+      greatwall: {
+        title: i18n.t("landmark_greatwall_title"),
+        subtitle: i18n.t("landmark_greatwall_desc"),
+      },
     }),
     [locale],
   );

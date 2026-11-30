@@ -96,6 +96,7 @@ const LANDMARK_GROUPS: Record<string, PuzzleGroupId> = {
   liberty: "northAmerica",
   tajmahal: "asia",
   tokyotower: "asia",
+  greatwall: "asia",
 };
 
 export const PUZZLE_GROUP_CONFIGS: readonly PuzzleGroupConfig[] = [

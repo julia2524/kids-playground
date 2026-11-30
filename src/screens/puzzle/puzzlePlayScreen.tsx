@@ -93,6 +93,7 @@ import { KoreaFlagPuzzleScene } from "../../components/Puzzle/assets/flag/KoreaF
 import { TaiwanFlagPuzzleScene } from "../../components/Puzzle/assets/flag/TaiwanFlagPuzzleScene";
 import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/SwedenFlagPuzzleScene";
 import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
+import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -380,6 +381,10 @@ const LANDMARK_PUZZLE_DATA: Record<
   tokyotower: {
     title: "🇯🇵 도쿄 타워 퍼즐",
     Artwork: TokyoTowerPuzzleScene,
+  },
+  greatwall: {
+    title: "🇨🇳 만리장성 퍼즐",
+    Artwork: GreatWallPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;

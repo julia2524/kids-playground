@@ -89,6 +89,7 @@ import { KoreaFlagPuzzleScene } from "../../components/Puzzle/assets/flag/KoreaF
 import { TaiwanFlagPuzzleScene } from "../../components/Puzzle/assets/flag/TaiwanFlagPuzzleScene";
 import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/SwedenFlagPuzzleScene";
 import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
+import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -588,6 +589,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     accentColor: "#FF6FAE",
     cardBg: "#FFF0F5",
   },
+  {
+    id: "greatwall",
+    titleKey: "landmark_greatwall_title",
+    descKey: "landmark_greatwall_desc",
+    accentColor: "#FF6FAE",
+    cardBg: "#FFF0F5",
+  },
 ] as const;
 
 // ⭐ 각 아이템 ID에 맞는 SVG 일러스트를 렌더링하는 헬퍼 함수
@@ -734,6 +742,8 @@ export function renderPuzzleIllustration(id: string) {
       return <TajMahalPuzzleScene />;
     case "tokyotower":
       return <TokyoTowerPuzzleScene />;
+    case "greatwall":
+      return <GreatWallPuzzleScene />;
 
     default:
       return null;
