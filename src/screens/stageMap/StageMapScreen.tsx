@@ -825,6 +825,10 @@ export default function StageMapScreen() {
         title: i18n.t("landmark_tajmahal_title"),
         subtitle: i18n.t("landmark_tajmahal_desc"),
       },
+      tokyotower: {
+        title: i18n.t("landmark_tokyotower_title"),
+        subtitle: i18n.t("landmark_tokyotower_desc"),
+      },
     }),
     [locale],
   );

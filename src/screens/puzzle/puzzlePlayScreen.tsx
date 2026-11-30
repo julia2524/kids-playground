@@ -92,6 +92,7 @@ import { TanzaniaFlagPuzzleScene } from "../../components/Puzzle/assets/flag/Tan
 import { KoreaFlagPuzzleScene } from "../../components/Puzzle/assets/flag/KoreaFlagPuzzleScene";
 import { TaiwanFlagPuzzleScene } from "../../components/Puzzle/assets/flag/TaiwanFlagPuzzleScene";
 import { SwedenFlagPuzzleScene } from "../../components/Puzzle/assets/flag/SwedenFlagPuzzleScene";
+import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/TokyoTowerPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -375,6 +376,10 @@ const LANDMARK_PUZZLE_DATA: Record<
   tajmahal: {
     title: "🇮🇳 타지마할 퍼즐",
     Artwork: TajMahalPuzzleScene,
+  },
+  tokyotower: {
+    title: "🇯🇵 도쿄 타워 퍼즐",
+    Artwork: TokyoTowerPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;
