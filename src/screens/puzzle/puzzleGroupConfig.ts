@@ -99,6 +99,7 @@ const LANDMARK_GROUPS: Record<string, PuzzleGroupId> = {
   greatwall: "asia",
   sagradafamilia: "europe",
   niagarafalls: "northAmerica",
+  machupicchu: "southAmerica",
 };
 
 export const PUZZLE_GROUP_CONFIGS: readonly PuzzleGroupConfig[] = [

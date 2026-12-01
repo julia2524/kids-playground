@@ -806,6 +806,10 @@ export default function StageMapScreen() {
         title: i18n.t("landmark_liberty_title"),
         subtitle: i18n.t("landmark_liberty_desc"),
       },
+      machupicchu: {
+        title: i18n.t("landmark_machupicchu_title"),
+        subtitle: i18n.t("landmark_machupicchu_desc"),
+      },
       niagarafalls: {
         title: i18n.t("landmark_niagarafalls_title"),
         subtitle: i18n.t("landmark_niagarafalls_desc"),

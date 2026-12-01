@@ -96,6 +96,7 @@ import { TokyoTowerPuzzleScene } from "../../components/Puzzle/assets/landmark/T
 import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/GreatWallPuzzleScene";
 import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
 import { NiagaraFallsPuzzleScene } from "../../components/Puzzle/assets/landmark/NiagaraFallsPuzzleScene";
+import { MachuPicchuPuzzleScene } from "../../components/Puzzle/assets/landmark/MachuPicchuPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -395,6 +396,10 @@ const LANDMARK_PUZZLE_DATA: Record<
   niagarafalls: {
     title: "🇨🇦 나이아가라 폭포 퍼즐",
     Artwork: NiagaraFallsPuzzleScene,
+  },
+  machupicchu: {
+    title: "🇵🇪 마추픽추 퍼즐",
+    Artwork: MachuPicchuPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;

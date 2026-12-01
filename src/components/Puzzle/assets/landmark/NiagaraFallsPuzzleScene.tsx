@@ -3,7 +3,7 @@ import { Rect, Path, Circle, Ellipse, G, Line } from "react-native-svg";
 
 export function NiagaraFallsPuzzleScene() {
   return (
-    <>
+    <G transform="translate(0,-20)">
       {/* 하늘 */}
       <Rect x="0" y="0" width="240" height="300" fill="#4DBCEB" />
 
@@ -534,6 +534,6 @@ export function NiagaraFallsPuzzleScene() {
         <Path d="M211 286 Q222 282 233 286" />
         <Path d="M145 293 Q157 289 169 293" />
       </G>
-    </>
+    </G>
   );
 }
