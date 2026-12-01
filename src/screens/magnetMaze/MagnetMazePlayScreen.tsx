@@ -1360,3 +1360,1507 @@ const FooterWrapper = styled.View`
   margin-top: 4px;
   margin-bottom: 4px;
 `;
+
+// import {
+//   useCallback,
+//   useEffect,
+//   useMemo,
+//   useReducer,
+//   useRef,
+//   useState,
+// } from "react";
+
+// import { StyleSheet, View } from "react-native";
+// import { LinearGradient } from "expo-linear-gradient";
+// import { useNavigation } from "@react-navigation/native";
+// import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+
+// import {
+//   runOnJS,
+//   useFrameCallback,
+//   useSharedValue,
+// } from "react-native-reanimated";
+
+// import { useSafeAreaInsets } from "react-native-safe-area-context";
+// import styled from "styled-components/native";
+
+// // ============================================================
+// // Kids Playground 공통 컴포넌트
+// // ============================================================
+
+// import AppHeader from "../../components/AppHeader";
+// import ColorSortingFooter from "../../components/ColorSorting/ColorSortingFooter";
+// import ClassificationTestControls from "../../components/common/ClassificationTestControls";
+// import { RootStackParamList } from "../../navigation/types";
+// import { computeBoardLayout } from "../../utils/magnetMaze/boardLayout";
+// import ResultOverlay from "../../components/ResultOverlay";
+
+// // ============================================================
+// // Magnet Maze 컴포넌트
+// // ============================================================
+
+// import { GameBoard } from "../../components/MagnetMaze/GameBoard";
+// import { MagnetPen } from "../../components/MagnetMaze/MagnetPen";
+// import { IronBall } from "../../components/MagnetMaze/IronBall";
+// import { MovableObstacle } from "../../components/MagnetMaze/MovableObstacle";
+// import { PathGuide } from "../../components/MagnetMaze/PathGuide";
+// import { PathWall } from "../../components/MagnetMaze/PathWall";
+// import { TimeBar } from "../../components/MagnetMaze/TimeBar";
+
+// // ============================================================
+// // Magnet Maze 게임 로직
+// // ============================================================
+
+// import { GAME_CONFIG } from "../../constants/magnetMaze/gameConfig";
+
+// import {
+//   goalArrivalRadiusFor,
+//   isArrived,
+// } from "../../games/magnetMaze/game/arrival";
+
+// import {
+//   AUTO_ADVANCE_MS,
+//   createGame,
+//   gameReducer,
+//   newSessionSeed,
+//   remainingMs,
+//   starsOf,
+//   TIMEOUT_AUTO_ADVANCE_MS,
+// } from "../../games/magnetMaze/game/gameState";
+
+// import {
+//   LEVEL_CONFIGS,
+//   fitConfigToBoard,
+//   getLevelConfig,
+// } from "../../games/magnetMaze/levels/levelConfigs";
+
+// import { generateRound } from "../../games/magnetMaze/levels/levelGenerator";
+
+// import {
+//   buildWallGeometry,
+//   chooseBarStart,
+//   chooseNearEndBars,
+//   chooseRouteBars,
+//   chooseTwoBarStarts,
+//   computeBarSpec,
+//   type BarPlacement,
+//   type BarSpec,
+// } from "../../games/magnetMaze/physics/collisionGeometry";
+
+// import { resolveWalls } from "../../games/magnetMaze/physics/wallCollision";
+
+// import {
+//   getTip,
+//   movePen,
+//   barView2,
+//   resetObstacle,
+//   resetObstacle2,
+//   stepPhysics,
+// } from "../../games/magnetMaze/physics/physicsEngine";
+
+// import {
+//   BallMode,
+//   ObstacleMode,
+//   PenTarget,
+//   type PhysicsShared,
+// } from "../../games/magnetMaze/physics/physicsTypes";
+// import StarRow from "../../design-system/components/StarRow";
+
+// import { TutorialGhostBall } from "../../components/Tutorial/MagnetMaze/TutorialGoastBall";
+// import {
+//   TutPhase,
+//   TUTORIAL_PEN_SPEED,
+//   TUTORIAL_ATTACH_DISTANCE,
+//   TUTORIAL_GOAL_ARRIVE,
+//   TUTORIAL_FINISH_HOLD,
+//   TUTORIAL_FADE_OUT,
+//   shouldRunMazeTutorial,
+// } from "../../components/Tutorial/MagnetMaze/MazeTutorialController";
+// import { GoalBurst } from "../../components/MagnetMaze/GoalBurst";
+// import { useBackgroundMusic } from "../../utils/BackgroundMusicContext";
+// import {
+//   playEarnedNotes,
+//   playMagnetGoalSound,
+//   playMagnetTimeoutSound,
+//   playMagnetWallSound,
+//   playSound,
+// } from "../../utils/sound";
+// import { triggerHaptic } from "../../utils/haptic";
+
+// // ============================================================
+// // Constants
+// // ============================================================
+
+// const SHOW_TEST_CONTROLS = true;
+
+// type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
+
+// const PEN_START = {
+//   x: 0.5,
+//   y: 0.85,
+// };
+
+// // ============================================================
+// // Diagnostic Helpers
+// // ============================================================
+
+// const profileNow = () => Date.now();
+
+// const profileLog = (label: string, data: Record<string, unknown>) => {
+//   console.log(`[MAZE_DIAG] ${label}`, data);
+// };
+
+// // ============================================================
+// // Props
+// // ============================================================
+
+// type Props = {
+//   onBack?: () => void;
+//   onHome?: () => void;
+//   onGoRoadmap?: () => void;
+// };
+
+// // ============================================================
+// // Screen
+// // ============================================================
+
+// export default function MagnetMazePlayScreen({
+//   onBack,
+//   onHome,
+//   onGoRoadmap,
+// }: Props) {
+//   const insets = useSafeAreaInsets();
+//   const navigation = useNavigation<NavigationProps>();
+
+//   const { playThemeBGM } = useBackgroundMusic();
+
+//   useEffect(() => {
+//     playThemeBGM("game");
+//     return () => {
+//       playThemeBGM("main");
+//     };
+//   }, []);
+
+//   // ==========================================================
+//   // Physics Shared Values
+//   // ==========================================================
+
+//   const s: PhysicsShared = {
+//     boardW: useSharedValue(0),
+//     boardH: useSharedValue(0),
+
+//     ballX: useSharedValue(-100),
+//     ballY: useSharedValue(-100),
+
+//     ballVX: useSharedValue(0),
+//     ballVY: useSharedValue(0),
+
+//     ballMode: useSharedValue<number>(BallMode.FREE),
+
+//     attachOffX: useSharedValue(0),
+//     attachOffY: useSharedValue(0),
+
+//     penX: useSharedValue(-100),
+//     penY: useSharedValue(-100),
+
+//     penActive: useSharedValue(0),
+//     penMargin: useSharedValue(0),
+
+//     penVX: useSharedValue(0),
+//     penVY: useSharedValue(0),
+
+//     prevTipX: useSharedValue(0),
+//     prevTipY: useSharedValue(0),
+
+//     ballRadius: useSharedValue<number>(GAME_CONFIG.BALL_RADIUS),
+
+//     wallSegs: useSharedValue<number[]>([]),
+//     wallCount: useSharedValue(0),
+//     wallReach: useSharedValue(0),
+
+//     locked: useSharedValue(1),
+
+//     goalX: useSharedValue(0),
+//     goalY: useSharedValue(0),
+//     goalR: useSharedValue(0),
+
+//     wallCollisionEvent: useSharedValue(0),
+//     wallCollisionIntensity: useSharedValue(0),
+//     wallContactTime: useSharedValue(0),
+//     wallContactNormals: useSharedValue<number[]>([0, 0, 0, 0, 0]),
+
+//     obstacleEnabled: useSharedValue(0),
+//     obstacleX: useSharedValue(-100),
+//     obstacleY: useSharedValue(-100),
+//     obstacleVX: useSharedValue(0),
+//     obstacleVY: useSharedValue(0),
+//     obstacleMode: useSharedValue<number>(ObstacleMode.FREE),
+//     obstacleHalfLength: useSharedValue<number>(0),
+//     obstacleHalfThickness: useSharedValue<number>(0),
+//     obstacleDirX: useSharedValue<number>(1),
+//     obstacleDirY: useSharedValue<number>(0),
+//     obstacleWallReach: useSharedValue<number>(0),
+//     obstacleAttachOffX: useSharedValue(0),
+//     obstacleAttachOffY: useSharedValue(0),
+//     penTarget: useSharedValue<number>(PenTarget.NONE),
+
+//     obstacle2Enabled: useSharedValue(0),
+//     obstacle2X: useSharedValue(-100),
+//     obstacle2Y: useSharedValue(-100),
+//     obstacle2VX: useSharedValue(0),
+//     obstacle2VY: useSharedValue(0),
+//     obstacle2Mode: useSharedValue<number>(ObstacleMode.FREE),
+//     obstacle2HalfLength: useSharedValue<number>(0),
+//     obstacle2HalfThickness: useSharedValue<number>(0),
+//     obstacle2DirX: useSharedValue<number>(1),
+//     obstacle2DirY: useSharedValue(0),
+//     obstacle2WallReach: useSharedValue<number>(0),
+//     obstacle2AttachOffX: useSharedValue(0),
+//     obstacle2AttachOffY: useSharedValue(0),
+//   };
+
+//   const bar2View = barView2(s);
+//   const lastWallEventHandled = useSharedValue(0);
+
+//   // ==========================================================
+//   // Tutorial Shared Values
+//   // ==========================================================
+
+//   const tutorialActive = useSharedValue<number>(0);
+//   const tutorialPhase = useSharedValue<number>(TutPhase.IDLE);
+//   const tutorialElapsed = useSharedValue<number>(0);
+//   const tutBallX = useSharedValue<number>(-100);
+//   const tutBallY = useSharedValue<number>(-100);
+//   const tutBallOpacity = useSharedValue<number>(0);
+//   const tutBallRadius = useSharedValue<number>(GAME_CONFIG.BALL_RADIUS);
+//   const realBallVisibility = useSharedValue<number>(1);
+
+//   const [tutorialDone, setTutorialDone] = useState(true);
+
+//   // ==========================================================
+//   // Timeout Animation Shared Values
+//   // ==========================================================
+
+//   const timeoutAnimationActive = useSharedValue<number>(0);
+//   const timeoutAnimationElapsed = useSharedValue<number>(0);
+//   const timeoutProgress = useSharedValue<number>(0);
+
+//   const TIMEOUT_ANIMATION_SECONDS = 0.35;
+
+//   const ballTimeProgress = useSharedValue<number>(0);
+
+//   // ==========================================================
+//   // Success Animation Shared Values
+//   // ==========================================================
+
+//   const successAnimationActive = useSharedValue<number>(0);
+//   const successAnimationElapsed = useSharedValue<number>(0);
+//   const successProgress = useSharedValue<number>(0);
+
+//   const SUCCESS_ANIMATION_SECONDS = 0.9;
+
+//   const successBurstSoundTriggered = useSharedValue<number>(0);
+
+//   // ==========================================================
+//   // Game State
+//   // ==========================================================
+
+//   const [game, dispatch] = useReducer(gameReducer, undefined, () =>
+//     createGame(1, LEVEL_CONFIGS[0].roundCount),
+//   );
+
+//   const { levelId, roundIndex } = game;
+
+//   // Diagnostic refs
+//   const renderCountRef = useRef(0);
+//   renderCountRef.current += 1;
+
+//   const generationCountRef = useRef(0);
+//   const roundResultStartRef = useRef<number | null>(null);
+
+//   const currentRoundKey = `${levelId}-${roundIndex + 1}-${game.serial}`;
+
+//   const [size, setSize] = useState<{
+//     w: number;
+//     h: number;
+//   } | null>(null);
+
+//   const [margin, setMargin] = useState(0);
+
+//   const baseConfig = getLevelConfig(levelId);
+//   const playing = game.phase === "PLAYING";
+
+//   // ==========================================================
+//   // Board Layout
+//   // ==========================================================
+
+//   const onBoardLayout = useCallback(
+//     (boardW: number, boardH: number) => {
+//       if (boardW < 1 || boardH < 1) return;
+
+//       const layout = computeBoardLayout(boardW, boardH);
+//       const w = layout.mazeW;
+//       const h = layout.mazeH;
+
+//       s.boardW.value = w;
+//       s.boardH.value = h;
+//       s.penMargin.value = layout.margin;
+
+//       if (s.ballX.value < 0 || s.ballY.value < 0) {
+//         const r =
+//           s.ballRadius.value > 1 ? s.ballRadius.value : GAME_CONFIG.BALL_RADIUS;
+
+//         s.ballX.value = w * 0.5;
+//         s.ballY.value = h * 0.5;
+//         s.ballRadius.value = r;
+//       }
+
+//       setMargin((prev) => (prev === layout.margin ? prev : layout.margin));
+
+//       setSize((prev) =>
+//         prev && Math.abs(prev.w - w) < 0.5 && Math.abs(prev.h - h) < 0.5
+//           ? prev
+//           : { w, h },
+//       );
+//     },
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//     [],
+//   );
+
+//   // ==========================================================
+//   // Level Configuration
+//   // ==========================================================
+
+//   const config = useMemo(
+//     () => (size ? fitConfigToBoard(baseConfig, size.w) : baseConfig),
+//     [baseConfig, size],
+//   );
+
+//   // ==========================================================
+//   // Round Generation - Diagnostic
+//   // ==========================================================
+
+//   const { round, error, barSpec, barPlacement, barPlacement2 } = useMemo(() => {
+//     const generationId = ++generationCountRef.current;
+//     const totalStart = profileNow();
+
+//     const none = {
+//       round: null,
+//       error: null,
+//       barSpec: null as BarSpec | null,
+//       barPlacement: null as BarPlacement | null,
+//       barPlacement2: null as BarPlacement | null,
+//     };
+
+//     profileLog("GENERATION_START", {
+//       generationId,
+//       level: levelId,
+//       round: roundIndex + 1,
+//       serial: game.serial,
+//       phase: game.phase,
+//       sessionSeed: game.sessionSeed,
+//       hasSize: !!size,
+//       boardWidth: size?.w ?? null,
+//       boardHeight: size?.h ?? null,
+//       renderCount: renderCountRef.current,
+//     });
+
+//     if (!size) {
+//       profileLog("GENERATION_SKIPPED_NO_SIZE", {
+//         generationId,
+//         level: levelId,
+//         round: roundIndex + 1,
+//       });
+
+//       return none;
+//     }
+
+//     try {
+//       const makeRound = (seedOffset: number) => {
+//         const start = profileNow();
+
+//         const generated = generateRound(config, roundIndex, {
+//           boardAspect: size.w / size.h,
+//           boardWidthPx: size.w,
+//           baseSeed: game.sessionSeed + seedOffset,
+//         });
+
+//         profileLog("MAZE_GENERATED", {
+//           generationId,
+//           level: levelId,
+//           round: roundIndex + 1,
+//           seedOffset,
+//           elapsedMs: profileNow() - start,
+//         });
+
+//         return generated;
+//       };
+
+//       const barCfg = config.movableObstacle;
+
+//       if (!barCfg) {
+//         const generatedRound = makeRound(0);
+
+//         profileLog("GENERATION_SUCCESS", {
+//           generationId,
+//           level: levelId,
+//           round: roundIndex + 1,
+//           totalMs: profileNow() - totalStart,
+//           hasObstacle: false,
+//         });
+
+//         return {
+//           ...none,
+//           round: generatedRound,
+//           error: null,
+//         };
+//       }
+
+//       const specStart = profileNow();
+
+//       const spec = computeBarSpec(
+//         config.walls.corridorWidth,
+//         barCfg.lengthRatio,
+//         barCfg.thicknessRatio,
+//         GAME_CONFIG.OBSTACLE_MIN_REACH,
+//       );
+
+//       profileLog("BAR_SPEC", {
+//         generationId,
+//         level: levelId,
+//         round: roundIndex + 1,
+//         elapsedMs: profileNow() - specStart,
+//         passable: spec.passable,
+//         length: spec.length,
+//         thickness: spec.thickness,
+//         halfLength: spec.halfLength,
+//         halfThickness: spec.halfThickness,
+//       });
+
+//       if (!spec.passable) {
+//         throw new Error(
+//           `Level ${levelId} 막대(길이 ${spec.length.toFixed(0)}, 두께 ${spec.thickness.toFixed(0)})가 통로(${config.walls.corridorWidth.toFixed(0)})를 지나갈 수 없음`,
+//         );
+//       }
+
+//       const MAX_BAR_ATTEMPTS = 24;
+
+//       for (let attempt = 0; attempt < MAX_BAR_ATTEMPTS; attempt++) {
+//         const attemptStart = profileNow();
+//         const seedOffset = attempt * 7919;
+
+//         const r = makeRound(seedOffset);
+
+//         const geometryStart = profileNow();
+
+//         const g = buildWallGeometry(
+//           r,
+//           config.walls,
+//           config.ballRadius,
+//           size.w,
+//           size.h,
+//         );
+
+//         const geometryMs = profileNow() - geometryStart;
+
+//         const ballStart = {
+//           x: r.startPosition.x * size.w,
+//           y: r.startPosition.y * size.h,
+//         };
+
+//         const goal = {
+//           x: r.goalPosition.x * size.w,
+//           y: r.goalPosition.y * size.h,
+//         };
+
+//         const placementStart = profileNow();
+
+//         let result: [BarPlacement, BarPlacement] | null = null;
+//         let singlePlacement: BarPlacement | null = null;
+//         let placementType = "SINGLE";
+
+//         if (barCfg.count === 2) {
+//           if (barCfg.placement === "TWO_ROUTES") {
+//             placementType = "TWO_ROUTES";
+//             result = chooseRouteBars(
+//               r,
+//               g,
+//               ballStart,
+//               goal,
+//               config.ballRadius,
+//               spec,
+//             );
+//           } else if (barCfg.placement === "NEAR_ENDS") {
+//             placementType = "NEAR_ENDS";
+//             result = chooseNearEndBars(
+//               r,
+//               g,
+//               ballStart,
+//               goal,
+//               config.ballRadius,
+//               spec,
+//             );
+//           } else {
+//             placementType = "TWO_BAR_STARTS";
+//             result = chooseTwoBarStarts(
+//               r,
+//               g,
+//               ballStart,
+//               goal,
+//               config.ballRadius,
+//               spec,
+//             );
+//           }
+//         } else {
+//           singlePlacement = chooseBarStart(
+//             r,
+//             g,
+//             ballStart,
+//             goal,
+//             config.ballRadius,
+//             spec,
+//           );
+//         }
+
+//         const placementMs = profileNow() - placementStart;
+//         const attemptMs = profileNow() - attemptStart;
+
+//         const success =
+//           barCfg.count === 2 ? result !== null : singlePlacement !== null;
+
+//         profileLog("BAR_PLACEMENT_ATTEMPT", {
+//           generationId,
+//           level: levelId,
+//           round: roundIndex + 1,
+//           attempt: attempt + 1,
+//           seedOffset,
+//           placementType,
+//           geometryMs,
+//           placementMs,
+//           attemptMs,
+//           success,
+//           wallSegmentCount: g.segCount,
+//           wallReach: g.reach,
+//           barCount: barCfg.count,
+//         });
+
+//         if (barCfg.count === 2 && result) {
+//           profileLog("GENERATION_SUCCESS", {
+//             generationId,
+//             level: levelId,
+//             round: roundIndex + 1,
+//             attempt: attempt + 1,
+//             totalMs: profileNow() - totalStart,
+//             placementType,
+//           });
+
+//           return {
+//             round: r,
+//             error: null,
+//             barSpec: spec,
+//             barPlacement: result[0],
+//             barPlacement2: result[1],
+//           };
+//         }
+
+//         if (barCfg.count !== 2 && singlePlacement) {
+//           profileLog("GENERATION_SUCCESS", {
+//             generationId,
+//             level: levelId,
+//             round: roundIndex + 1,
+//             attempt: attempt + 1,
+//             totalMs: profileNow() - totalStart,
+//             placementType,
+//           });
+
+//           return {
+//             round: r,
+//             error: null,
+//             barSpec: spec,
+//             barPlacement: singlePlacement,
+//             barPlacement2: null as BarPlacement | null,
+//           };
+//         }
+//       }
+
+//       throw new Error(
+//         `Level ${levelId} Round ${roundIndex + 1} 막대 배치 실패 (${MAX_BAR_ATTEMPTS}회 시도)`,
+//       );
+//     } catch (e) {
+//       const message = e instanceof Error ? e.message : String(e);
+
+//       profileLog("GENERATION_ERROR", {
+//         generationId,
+//         level: levelId,
+//         round: roundIndex + 1,
+//         totalMs: profileNow() - totalStart,
+//         error: message,
+//       });
+
+//       return {
+//         ...none,
+//         error: message,
+//       };
+//     }
+//   }, [config, roundIndex, size, game.sessionSeed, levelId]);
+
+//   // ==========================================================
+//   // Wall Geometry - Diagnostic
+//   // ==========================================================
+
+//   const walls = useMemo(() => {
+//     if (!round || !size) {
+//       profileLog("WALL_GEOMETRY_SKIPPED", {
+//         level: levelId,
+//         round: roundIndex + 1,
+//         hasRound: !!round,
+//         hasSize: !!size,
+//       });
+
+//       return null;
+//     }
+
+//     const start = profileNow();
+
+//     const result = buildWallGeometry(
+//       round,
+//       config.walls,
+//       config.ballRadius,
+//       size.w,
+//       size.h,
+//     );
+
+//     profileLog("WALL_GEOMETRY_DONE", {
+//       level: levelId,
+//       round: roundIndex + 1,
+//       elapsedMs: profileNow() - start,
+//       segmentCount: result.segCount,
+//       reach: result.reach,
+//     });
+
+//     return result;
+//   }, [round, size, config]);
+
+//   // ==========================================================
+//   // Resolve Round
+//   // ==========================================================
+
+//   const resolvedSerial = useRef(-1);
+
+//   const resolve = useCallback(
+//     (kind: "SUCCESS" | "FAIL") => {
+//       if (resolvedSerial.current === game.serial) {
+//         return;
+//       }
+
+//       resolvedSerial.current = game.serial;
+
+//       s.locked.value = 1;
+//       s.penActive.value = 0;
+//       s.penTarget.value = PenTarget.NONE;
+
+//       tutorialActive.value = 0;
+//       tutorialPhase.value = TutPhase.IDLE;
+//       tutBallOpacity.value = 0;
+//       realBallVisibility.value = 1;
+
+//       dispatch({
+//         type: kind,
+//       });
+//     },
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//     [game.serial],
+//   );
+
+//   const resolveRef = useRef(resolve);
+//   resolveRef.current = resolve;
+
+//   const onArriveJS = useCallback(() => {
+//     resolveRef.current("SUCCESS");
+//   }, []);
+
+//   const onTimeoutAnimationCompleteJS = useCallback(() => {
+//     resolveRef.current("FAIL");
+//   }, []);
+
+//   const onGoalAnimationStartJS = useCallback(() => {
+//     playMagnetGoalSound();
+//   }, []);
+
+//   const onSuccessBurstJS = useCallback(() => {
+//     playSound("correct_sound");
+//   }, []);
+
+//   const onMagnetWallCollisionJS = useCallback((intensity: number) => {
+//     playMagnetWallSound(intensity);
+//   }, []);
+
+//   const onPenGrabJS = useCallback(() => {
+//     playSound("grab");
+//     triggerHaptic("light");
+//   }, []);
+
+//   // ==========================================================
+//   // Tutorial end / interrupt
+//   // ==========================================================
+
+//   const endTutorialJS = useCallback(() => {
+//     setTutorialDone(true);
+//   }, []);
+
+//   const endTutorialJSRef = useRef(endTutorialJS);
+//   endTutorialJSRef.current = endTutorialJS;
+
+//   const onEndTutorialFromWorklet = useCallback(() => {
+//     endTutorialJSRef.current();
+//   }, []);
+
+//   const onTutorialInterrupted = useCallback(() => {
+//     tutorialPhase.value = TutPhase.IDLE;
+//     tutBallOpacity.value = 0;
+//     realBallVisibility.value = 1;
+//     endTutorialJSRef.current();
+//   }, []);
+
+//   // ==========================================================
+//   // Physics + Arrival Detection + Tutorial
+//   // ==========================================================
+
+//   useFrameCallback((frame) => {
+//     "worklet";
+
+//     const ms = frame.timeSincePreviousFrame;
+
+//     if (ms == null || s.boardW.value === 0) {
+//       return;
+//     }
+
+//     const dt = Math.min(ms / 1000, GAME_CONFIG.MAX_DT);
+
+//     if (timeoutAnimationActive.value === 1) {
+//       timeoutAnimationElapsed.value += dt;
+
+//       const progress = Math.min(
+//         1,
+//         timeoutAnimationElapsed.value / TIMEOUT_ANIMATION_SECONDS,
+//       );
+
+//       timeoutProgress.value = progress;
+
+//       if (progress >= 1) {
+//         timeoutAnimationActive.value = 0;
+//         runOnJS(onTimeoutAnimationCompleteJS)();
+//       }
+
+//       return;
+//     }
+
+//     if (successAnimationActive.value === 1) {
+//       successAnimationElapsed.value += dt;
+
+//       const progress = Math.min(
+//         1,
+//         successAnimationElapsed.value / SUCCESS_ANIMATION_SECONDS,
+//       );
+
+//       successProgress.value = progress;
+
+//       if (progress >= 0.58 && successBurstSoundTriggered.value === 0) {
+//         successBurstSoundTriggered.value = 1;
+//         runOnJS(onSuccessBurstJS)();
+//       }
+
+//       if (progress >= 1) {
+//         successAnimationActive.value = 0;
+//         runOnJS(onArriveJS)();
+//       }
+
+//       return;
+//     }
+
+//     if (s.locked.value === 1) {
+//       return;
+//     }
+
+//     if (tutorialActive.value === 1) {
+//       tutorialElapsed.value += dt;
+//       const phase = tutorialPhase.value;
+
+//       if (phase === TutPhase.APPROACH) {
+//         const tip = getTip(s.penX.value, s.penY.value);
+//         const bx = tutBallX.value;
+//         const by = tutBallY.value;
+//         const dx = bx - tip.x;
+//         const dy = by - tip.y;
+//         const dist = Math.sqrt(dx * dx + dy * dy);
+
+//         s.penActive.value = 1;
+
+//         if (dist <= TUTORIAL_ATTACH_DISTANCE) {
+//           tutorialPhase.value = TutPhase.ATTACH;
+//           tutorialElapsed.value = 0;
+//           tutBallX.value = tip.x;
+//           tutBallY.value = tip.y;
+//         } else if (dist > 0.5) {
+//           const step = Math.min(TUTORIAL_PEN_SPEED * dt, dist);
+//           const nx = tip.x + (dx / dist) * step;
+//           const ny = tip.y + (dy / dist) * step;
+//           const fingerX = nx - GAME_CONFIG.TIP_OFFSET_X;
+//           const fingerY = ny - GAME_CONFIG.TIP_OFFSET_Y;
+//           movePen(s, fingerX, fingerY, false);
+//         }
+//       } else if (phase === TutPhase.ATTACH) {
+//         s.penActive.value = 1;
+//         const tip = getTip(s.penX.value, s.penY.value);
+//         tutBallX.value = tip.x;
+//         tutBallY.value = tip.y;
+
+//         if (tutorialElapsed.value > 0.2) {
+//           tutorialPhase.value = TutPhase.MOVE_TO_GOAL;
+//           tutorialElapsed.value = 0;
+//         }
+//       } else if (phase === TutPhase.MOVE_TO_GOAL) {
+//         s.penActive.value = 1;
+
+//         const tip = getTip(s.penX.value, s.penY.value);
+//         const gx = s.goalX.value;
+//         const gy = s.goalY.value;
+
+//         const dx = gx - tip.x;
+//         const dy = gy - tip.y;
+//         const dist = Math.sqrt(dx * dx + dy * dy);
+
+//         if (dist <= TUTORIAL_GOAL_ARRIVE) {
+//           const fingerX = gx - GAME_CONFIG.TIP_OFFSET_X;
+//           const fingerY = gy - GAME_CONFIG.TIP_OFFSET_Y;
+//           movePen(s, fingerX, fingerY, false);
+
+//           const tip2 = getTip(s.penX.value, s.penY.value);
+//           tutBallX.value = tip2.x;
+//           tutBallY.value = tip2.y;
+
+//           tutorialPhase.value = TutPhase.FINISHING;
+//           tutorialElapsed.value = 0;
+//         } else if (dist > 0.5) {
+//           const step = Math.min(TUTORIAL_PEN_SPEED * dt, dist);
+//           const nx = tip.x + (dx / dist) * step;
+//           const ny = tip.y + (dy / dist) * step;
+//           const fingerX = nx - GAME_CONFIG.TIP_OFFSET_X;
+//           const fingerY = ny - GAME_CONFIG.TIP_OFFSET_Y;
+//           movePen(s, fingerX, fingerY, false);
+
+//           const tip2 = getTip(s.penX.value, s.penY.value);
+//           tutBallX.value = tip2.x;
+//           tutBallY.value = tip2.y;
+//         }
+//       } else if (phase === TutPhase.FINISHING) {
+//         const tip = getTip(s.penX.value, s.penY.value);
+//         tutBallX.value = tip.x;
+//         tutBallY.value = tip.y;
+
+//         if (tutorialElapsed.value > TUTORIAL_FINISH_HOLD) {
+//           const fadeT = tutorialElapsed.value - TUTORIAL_FINISH_HOLD;
+
+//           const fade = Math.max(0, 1 - fadeT / TUTORIAL_FADE_OUT);
+
+//           tutBallOpacity.value = fade;
+
+//           if (fadeT >= TUTORIAL_FADE_OUT) {
+//             s.penActive.value = 0;
+//             tutorialActive.value = 0;
+//             tutorialPhase.value = TutPhase.IDLE;
+//             tutBallOpacity.value = 0;
+//             realBallVisibility.value = 1;
+//             runOnJS(onEndTutorialFromWorklet)();
+//           }
+//         }
+//       }
+
+//       return;
+//     }
+
+//     stepPhysics(s, dt);
+
+//     if (s.wallCollisionEvent.value !== lastWallEventHandled.value) {
+//       lastWallEventHandled.value = s.wallCollisionEvent.value;
+//       runOnJS(onMagnetWallCollisionJS)(s.wallCollisionIntensity.value);
+//     }
+
+//     if (
+//       isArrived(
+//         s.ballX.value,
+//         s.ballY.value,
+//         s.goalX.value,
+//         s.goalY.value,
+//         s.goalR.value,
+//       )
+//     ) {
+//       s.locked.value = 1;
+//       s.penActive.value = 0;
+
+//       successAnimationElapsed.value = 0;
+//       successProgress.value = 0;
+//       successBurstSoundTriggered.value = 0;
+
+//       successAnimationActive.value = 1;
+
+//       runOnJS(onGoalAnimationStartJS)();
+//     }
+//   });
+
+//   // ==========================================================
+//   // Place Ball + Initialize Round
+//   // ==========================================================
+
+//   const placeStart = useCallback(() => {
+//     const placeStartStartedAt = profileNow();
+
+//     profileLog("PLACE_START_BEGIN", {
+//       level: levelId,
+//       round: roundIndex + 1,
+//       hasRound: !!round,
+//       hasWalls: !!walls,
+//     });
+
+//     if (!round || !size) return;
+
+//     const r =
+//       config.ballRadius > 1 ? config.ballRadius : GAME_CONFIG.BALL_RADIUS;
+
+//     s.ballRadius.value = r;
+
+//     successAnimationActive.value = 0;
+//     successAnimationElapsed.value = 0;
+//     successProgress.value = 0;
+//     successBurstSoundTriggered.value = 0;
+
+//     timeoutAnimationActive.value = 0;
+//     timeoutAnimationElapsed.value = 0;
+//     timeoutProgress.value = 0;
+
+//     ballTimeProgress.value = 0;
+
+//     if (walls) {
+//       s.wallSegs.value = walls.segs;
+//       s.wallCount.value = walls.segCount;
+//       s.wallReach.value = walls.reach;
+//     } else {
+//       s.wallSegs.value = [];
+//       s.wallCount.value = 0;
+//       s.wallReach.value = 0;
+//     }
+
+//     let sx = round.startPosition.x * size.w;
+//     let sy = round.startPosition.y * size.h;
+
+//     if (walls && walls.segCount > 0 && walls.reach > 0) {
+//       const snapped = resolveWalls(
+//         walls.segs,
+//         walls.segCount,
+//         walls.reach,
+//         sx,
+//         sy,
+//       );
+
+//       sx = snapped.x;
+//       sy = snapped.y;
+//     }
+
+//     sx = Math.max(r, Math.min(size.w - r, sx));
+//     sy = Math.max(r, Math.min(size.h - r, sy));
+
+//     s.ballX.value = sx;
+//     s.ballY.value = sy;
+
+//     s.ballVX.value = 0;
+//     s.ballVY.value = 0;
+
+//     s.ballMode.value = BallMode.FREE;
+
+//     s.attachOffX.value = 0;
+//     s.attachOffY.value = 0;
+
+//     s.penX.value = size.w * PEN_START.x;
+//     s.penY.value = size.h * PEN_START.y;
+
+//     s.penActive.value = 0;
+
+//     const tip0 = getTip(s.penX.value, s.penY.value);
+//     s.prevTipX.value = tip0.x;
+//     s.prevTipY.value = tip0.y;
+//     s.penVX.value = 0;
+//     s.penVY.value = 0;
+
+//     s.goalX.value = round.goalPosition.x * size.w;
+//     s.goalY.value = round.goalPosition.y * size.h;
+
+//     s.goalR.value = goalArrivalRadiusFor(
+//       config.walls.hasWalls ? config.walls.corridorWidth : undefined,
+//     );
+
+//     if (barSpec && barPlacement) {
+//       s.obstacleHalfLength.value = barSpec.halfLength;
+//       s.obstacleHalfThickness.value = barSpec.halfThickness;
+//       s.obstacleWallReach.value = barSpec.wallReach;
+
+//       resetObstacle(
+//         s,
+//         barPlacement.x,
+//         barPlacement.y,
+//         barPlacement.dirX,
+//         barPlacement.dirY,
+//       );
+
+//       s.obstacleEnabled.value = 1;
+//     } else {
+//       s.obstacleEnabled.value = 0;
+//       s.obstacleHalfLength.value = 0;
+//       s.obstacleHalfThickness.value = 0;
+//       s.obstacleWallReach.value = 0;
+
+//       resetObstacle(s, -100, -100, 1, 0);
+//     }
+
+//     if (barSpec && barPlacement2) {
+//       s.obstacle2HalfLength.value = barSpec.halfLength;
+//       s.obstacle2HalfThickness.value = barSpec.halfThickness;
+//       s.obstacle2WallReach.value = barSpec.wallReach;
+
+//       resetObstacle2(
+//         s,
+//         barPlacement2.x,
+//         barPlacement2.y,
+//         barPlacement2.dirX,
+//         barPlacement2.dirY,
+//       );
+
+//       s.obstacle2Enabled.value = 1;
+//     } else {
+//       s.obstacle2Enabled.value = 0;
+//       s.obstacle2HalfLength.value = 0;
+//       s.obstacle2HalfThickness.value = 0;
+//       s.obstacle2WallReach.value = 0;
+
+//       resetObstacle2(s, -100, -100, 1, 0);
+//     }
+
+//     s.locked.value = 0;
+
+//     profileLog("PLACE_START_DONE", {
+//       level: levelId,
+//       round: roundIndex + 1,
+//       elapsedMs: profileNow() - placeStartStartedAt,
+//       tutorial: shouldRunMazeTutorial(levelId),
+//     });
+
+//     if (shouldRunMazeTutorial(levelId)) {
+//       tutBallX.value = sx;
+//       tutBallY.value = sy;
+//       tutBallRadius.value = r;
+//       tutBallOpacity.value = 1;
+//       realBallVisibility.value = 0;
+
+//       tutorialActive.value = 1;
+//       tutorialPhase.value = TutPhase.APPROACH;
+//       tutorialElapsed.value = 0;
+
+//       setTutorialDone(false);
+
+//       s.penActive.value = 1;
+
+//       const tip = getTip(s.penX.value, s.penY.value);
+//       s.prevTipX.value = tip.x;
+//       s.prevTipY.value = tip.y;
+//     } else {
+//       tutorialActive.value = 0;
+//       tutorialPhase.value = TutPhase.IDLE;
+//       tutorialElapsed.value = 0;
+//       tutBallOpacity.value = 0;
+//       realBallVisibility.value = 1;
+
+//       setTutorialDone(true);
+//     }
+//   }, [
+//     round,
+//     size,
+//     walls,
+//     config,
+//     levelId,
+//     roundIndex,
+//     barSpec,
+//     barPlacement,
+//     barPlacement2,
+//   ]);
+
+//   useEffect(() => {
+//     if (playing) {
+//       placeStart();
+//     } else {
+//       tutorialActive.value = 0;
+//       tutorialPhase.value = TutPhase.IDLE;
+//       tutBallOpacity.value = 0;
+//       realBallVisibility.value = 1;
+//       setTutorialDone(true);
+//     }
+//   }, [placeStart, game.serial, playing, levelId, roundIndex]);
+
+//   // ==========================================================
+//   // Timer
+//   // ==========================================================
+
+//   const totalMs = config.timeLimitSeconds * 1000;
+
+//   const timerActive = playing && !!round && tutorialDone;
+
+//   useEffect(() => {
+//     if (!timerActive) return;
+
+//     const start = Date.now();
+
+//     ballTimeProgress.value = 0;
+
+//     const id = setInterval(() => {
+//       if (s.locked.value === 1) {
+//         clearInterval(id);
+//         return;
+//       }
+
+//       const left = remainingMs(start, Date.now(), totalMs);
+
+//       const progress = Math.max(0, Math.min(1, 1 - left / totalMs));
+
+//       ballTimeProgress.value = progress;
+
+//       if (left <= 0) {
+//         clearInterval(id);
+
+//         if (s.locked.value === 1) return;
+
+//         s.locked.value = 1;
+//         s.penActive.value = 0;
+
+//         void playMagnetTimeoutSound();
+
+//         timeoutAnimationElapsed.value = 0;
+//         timeoutProgress.value = 0;
+//         timeoutAnimationActive.value = 1;
+//       }
+//     }, 50);
+
+//     return () => clearInterval(id);
+//   }, [timerActive, game.serial, totalMs]);
+
+//   // ==========================================================
+//   // Automatic Next Round - Diagnostic
+//   // ==========================================================
+
+//   useEffect(() => {
+//     if (game.phase !== "ROUND_RESULT") return;
+
+//     const result = game.results[game.roundIndex];
+
+//     const delay =
+//       result === "success" ? AUTO_ADVANCE_MS : TIMEOUT_AUTO_ADVANCE_MS;
+
+//     roundResultStartRef.current = profileNow();
+
+//     profileLog("ROUND_RESULT_SHOWN", {
+//       level: game.levelId,
+//       round: game.roundIndex + 1,
+//       result,
+//       autoAdvanceDelayMs: delay,
+//       serial: game.serial,
+//     });
+
+//     const id = setTimeout(() => {
+//       profileLog("NEXT_DISPATCH", {
+//         level: game.levelId,
+//         nextRound: game.roundIndex + 2,
+//         result,
+//         elapsedSinceResultMs:
+//           roundResultStartRef.current == null
+//             ? null
+//             : profileNow() - roundResultStartRef.current,
+//         serial: game.serial,
+//       });
+
+//       dispatch({ type: "NEXT" });
+//     }, delay);
+
+//     return () => clearTimeout(id);
+//   }, [game.phase, game.serial, game.roundIndex]);
+
+//   // ==========================================================
+//   // JS Thread Delay Monitor
+//   // ==========================================================
+
+//   useEffect(() => {
+//     let previousTime = profileNow();
+
+//     const id = setInterval(() => {
+//       const currentTime = profileNow();
+//       const elapsed = currentTime - previousTime;
+//       const delayedMs = elapsed - 100;
+
+//       if (delayedMs >= 100) {
+//         profileLog("JS_THREAD_DELAY", {
+//           level: game.levelId,
+//           round: game.roundIndex + 1,
+//           phase: game.phase,
+//           intervalMs: elapsed,
+//           delayedMs,
+//         });
+//       }
+
+//       previousTime = currentTime;
+//     }, 100);
+
+//     return () => clearInterval(id);
+//   }, [game.levelId, game.roundIndex, game.phase]);
+
+//   // ==========================================================
+//   // Level Actions
+//   // ==========================================================
+
+//   const startLevel = useCallback((id: number) => {
+//     dispatch({
+//       type: "START_LEVEL",
+//       levelId: id,
+//       roundCount: getLevelConfig(id).roundCount,
+//       sessionSeed: newSessionSeed(),
+//     });
+//   }, []);
+
+//   const restartLevel = useCallback(() => {
+//     startLevel(levelId);
+//   }, [startLevel, levelId]);
+
+//   const nextLevelId = LEVEL_CONFIGS.find((c) => c.levelId > levelId)?.levelId;
+
+//   // ==========================================================
+//   // Stars
+//   // ==========================================================
+
+//   const earnedStars = starsOf(game.results);
+
+//   // ==========================================================
+//   // Earned Notes
+//   // ==========================================================
+
+//   const playedNotesSessionRef = useRef<string | null>(null);
+
+//   useEffect(() => {
+//     if (game.phase !== "LEVEL_RESULT") return;
+
+//     const sessionKey = `${levelId}:${game.sessionSeed}`;
+
+//     if (playedNotesSessionRef.current === sessionKey) return;
+
+//     playedNotesSessionRef.current = sessionKey;
+
+//     const noteCount = Math.min(
+//       game.roundCount,
+//       Math.max(0, Math.round(earnedStars)),
+//     );
+
+//     if (noteCount > 0) {
+//       playEarnedNotes(noteCount);
+//     }
+//   }, [game.phase, game.sessionSeed, game.roundCount, levelId, earnedStars]);
+
+//   // ==========================================================
+//   // Navigation Actions
+//   // ==========================================================
+
+//   const handleBack = useCallback(() => {
+//     if (onBack) onBack();
+//     else navigation.goBack();
+//   }, [onBack, navigation]);
+
+//   const handleHome = useCallback(() => {
+//     if (onHome) onHome();
+//     else navigation.reset({ index: 0, routes: [{ name: "Home" }] });
+//   }, [onHome, navigation]);
+
+//   const handleGoRoadmap = useCallback(() => {
+//     if (onGoRoadmap) onGoRoadmap();
+//     else navigation.goBack();
+//   }, [onGoRoadmap, navigation]);
+
+//   const gotoRound = useCallback((index: number) => {
+//     dispatch({ type: "GOTO_ROUND", roundIndex: index });
+//   }, []);
+
+//   const handleNextLevel = useCallback(() => {
+//     if (nextLevelId !== undefined) {
+//       startLevel(nextLevelId);
+//     }
+//   }, [nextLevelId, startLevel]);
+
+//   // ==========================================================
+//   // Render
+//   // ==========================================================
+
+//   return (
+//     <View
+//       style={{
+//         flex: 1,
+//         paddingTop: insets.top,
+//         paddingBottom: insets.bottom,
+//         backgroundColor: "#eef0fe",
+//       }}
+//     >
+//       <LinearGradient
+//         colors={["#D9EAFF", "#EEE8FF", "#F8F5FF"]}
+//         style={StyleSheet.absoluteFill}
+//       />
+
+//       <AppHeader
+//         onBackPress={handleBack}
+//         title={
+//           <StarRow
+//             earnedStars={earnedStars}
+//             totalStars={game.roundCount}
+//             gameType="maze"
+//             size={30}
+//           />
+//         }
+//         onMascotPress={() => navigation.navigate("SettingScreen")}
+//       />
+
+//       <Container>
+//         {error && <ErrorText>{error}</ErrorText>}
+
+//         <GameArea>
+//           <GameBoard
+//             s={s}
+//             margin={margin}
+//             mazeW={size?.w ?? 0}
+//             mazeH={size?.h ?? 0}
+//             onBoardLayout={onBoardLayout}
+//             tutorialActive={tutorialActive}
+//             onTutorialInterrupted={onTutorialInterrupted}
+//             onGrab={onPenGrabJS}
+//           >
+//             {walls && size && (
+//               <PathWall geometry={walls} width={size.w} height={size.h} />
+//             )}
+
+//             {round && size && (
+//               <PathGuide
+//                 round={round}
+//                 width={size.w}
+//                 height={size.h}
+//                 corridorWidth={
+//                   config.walls.hasWalls ? config.walls.corridorWidth : undefined
+//                 }
+//                 ballRadius={config.ballRadius}
+//               />
+//             )}
+
+//             {barSpec && barPlacement && (
+//               <MovableObstacle
+//                 s={s}
+//                 length={barSpec.length}
+//                 thickness={barSpec.thickness}
+//                 horizontal={barPlacement.dirX !== 0}
+//                 timeoutProgress={timeoutProgress}
+//               />
+//             )}
+
+//             {barSpec && barPlacement2 && (
+//               <MovableObstacle
+//                 s={bar2View}
+//                 length={barSpec.length}
+//                 thickness={barSpec.thickness}
+//                 horizontal={barPlacement2.dirX !== 0}
+//                 timeoutProgress={timeoutProgress}
+//               />
+//             )}
+
+//             <MagnetPen s={s} />
+
+//             <IronBall
+//               s={s}
+//               visibility={realBallVisibility}
+//               absorbProgress={successProgress}
+//               timeProgress={ballTimeProgress}
+//               timeoutProgress={timeoutProgress}
+//             />
+
+//             <GoalBurst s={s} progress={successProgress} />
+
+//             <TutorialGhostBall
+//               x={tutBallX}
+//               y={tutBallY}
+//               opacity={tutBallOpacity}
+//               radius={tutBallRadius}
+//             />
+//           </GameBoard>
+//         </GameArea>
+
+//         <FooterWrapper collapsable={false}>
+//           <ColorSortingFooter
+//             totalRounds={game.roundCount}
+//             roundIndex={roundIndex}
+//           />
+//         </FooterWrapper>
+
+//         {SHOW_TEST_CONTROLS && (
+//           <ClassificationTestControls
+//             level={levelId}
+//             totalLevels={LEVEL_CONFIGS.length}
+//             roundIndex={roundIndex}
+//             totalRounds={game.roundCount}
+//             onChangeLevel={startLevel}
+//             onPreviousRound={() => gotoRound(roundIndex - 1)}
+//             onNextRound={() => gotoRound(roundIndex + 1)}
+//           />
+//         )}
+//       </Container>
+
+//       {game.phase === "LEVEL_RESULT" && (
+//         <ResultOverlay
+//           level={levelId}
+//           earnedStars={earnedStars}
+//           isLastLevel={nextLevelId === undefined}
+//           gameType="maze"
+//           onHome={handleHome}
+//           onRestart={restartLevel}
+//           onNextLevel={handleNextLevel}
+//           onGoRoadmap={handleGoRoadmap}
+//         />
+//       )}
+//     </View>
+//   );
+// }
+
+// // ============================================================
+// // Styles
+// // ============================================================
+
+// const Container = styled.View`
+//   flex: 1;
+//   padding-left: 16px;
+//   padding-right: 16px;
+//   padding-bottom: 8px;
+// `;
+
+// const ErrorText = styled.Text`
+//   color: #b91c1c;
+//   padding: 0 4px 4px;
+//   font-size: 12px;
+// `;
+
+// const GameArea = styled.View`
+//   flex: 1;
+//   direction: ltr;
+// `;
+
+// const FooterWrapper = styled.View`
+//   width: 100%;
+//   height: 44px;
+//   justify-content: center;
+//   margin-top: 4px;
+//   margin-bottom: 4px;
+// `;

@@ -954,6 +954,15 @@
   "landmark_niagarafalls_title": "Cataratas del Niágara",
   "landmark_niagarafalls_desc": "Una enorme cascada con mucha agua",
 
+  "landmark_machupicchu_title": "Machu Picchu",
+  "landmark_machupicchu_desc": "La misteriosa ciudad en las alturas de Perú",
+  "landmark_mountfuji_title": "Monte Fuji",
+  "landmark_mountfuji_desc": "Un hermoso volcán en Japón",
+  "landmark_moai_title": "Estatuas Moái",
+  "landmark_moai_desc": "Gigantescas estatuas de piedra por toda la isla",
+  "landmark_saintbasil_title": "Catedral de San Basilio",
+  "landmark_saintbasil_desc": "Una colorida catedral de Rusia",
+
   "rest_modal_adult_title": "¡Espera! ¡Busquemos a un adulto!",
   "rest_modal_adult_desc": "¡Juguemos con un adulto de confianza!",
   "rest_modal_wait_title": "¡Espera un poquito!",

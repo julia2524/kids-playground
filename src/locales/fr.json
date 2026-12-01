@@ -954,6 +954,15 @@
   "landmark_niagarafalls_title": "Chutes du Niagara",
   "landmark_niagarafalls_desc": "Une immense cascade aux eaux puissantes",
 
+  "landmark_machupicchu_title": "Machu Picchu",
+  "landmark_machupicchu_desc": "La mystérieuse cité céleste du Pérou",
+  "landmark_mountfuji_title": "Mont Fuji",
+  "landmark_mountfuji_desc": "Un magnifique volcan au Japon",
+  "landmark_moai_title": "Statues Moaï",
+  "landmark_moai_desc": "D'immenses statues de pierre sur toute l'île",
+  "landmark_saintbasil_title": "Cathédrale Saint-Basile",
+  "landmark_saintbasil_desc": "Une cathédrale colorée en Russie",
+
   "rest_modal_adult_title": "Un instant ! Appelons un adulte !",
   "rest_modal_adult_desc": "Jouons avec un adulte de confiance !",
   "rest_modal_wait_title": "Un peu de patience !",
