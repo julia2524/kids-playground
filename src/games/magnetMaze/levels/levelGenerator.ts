@@ -38,6 +38,8 @@ export interface GenerateOptions {
   boardAspect: number;
   /** 보드 가로 길이(px). 벽이 있는 레벨은 통로 폭(px)을 정규화 좌표와 맞추는 데 필요하다 */
   boardWidthPx?: number;
+  /** Level 17: 출발/목적지 후보 순위 (0 = 가장 좋은 쌍). 막대를 못 두면 다음 순위로 */
+  endsRank?: number;
   /**
    * 시드 기준값. 같은 값이면 항상 같은 라운드가 나온다.
    * 레벨(세션)을 시작할 때 한 번 정해서 그 레벨이 끝날 때까지 같은 값을 넘겨야
@@ -679,7 +681,11 @@ export function generateRound(
             wallThickness: config.walls.wallThickness,
             ballRadius: config.ballRadius,
           },
-          { forkLayout: config.forkLayout === true },
+          {
+            forkLayout: config.forkLayout === true,
+            singleRoute: config.singleRoute === true,
+            endsRank: options.endsRank,
+          },
         );
         const t =
           config.roundCount > 1 ? roundIndex / (config.roundCount - 1) : 0;

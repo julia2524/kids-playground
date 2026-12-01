@@ -697,6 +697,19 @@ const level16: LevelConfig = {
   movableObstacle: { ...level15.movableObstacle!, placement: "TWO_ROUTES" },
 };
 
+// ── Level 17: 두 막대를 모두 옮겨야 목적지에 갈 수 있다 ──
+// 미로는 Level 12~16 과 같은 생성기(외곽 통로 + 안쪽 구불구불한 통로)로 만들되 지름길 순환만 만들지 않는다 (singleRoute).
+// 출발점/목적지는 "반드시 지나야 하는 길"이 있는 쌍으로 고른다 (두 갈래 길이면 막대 둘을 직렬로 세울 수 없다). 막대 A, B 는 그 길 위의 서로 다른 구간을 각각 막는다.
+// A 만 / B 만 옮기면 통과 불가, 둘 다 옮기면 통과 가능한 배치만 확정한다 (collisionGeometry.chooseBothRequiredBars).
+const level17: LevelConfig = {
+  ...level16,
+  levelId: 17,
+  mazeSourceLevelId: undefined, // 순환 없는 미로라서 Level 14 와는 다른 미로 (자기 번호로 시드)
+  forkLayout: false,
+  singleRoute: true,
+  movableObstacle: { ...level16.movableObstacle!, placement: "BOTH_REQUIRED" },
+};
+
 export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level1,
   level2,
@@ -714,6 +727,7 @@ export const LEVEL_CONFIGS: readonly LevelConfig[] = [
   level14,
   level15,
   level16,
+  level17,
 ];
 
 /**

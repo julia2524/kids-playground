@@ -79,6 +79,7 @@ import { generateRound } from "../../games/magnetMaze/levels/levelGenerator";
 import {
   buildWallGeometry,
   chooseBarStart,
+  chooseBothRequiredBars,
   chooseNearEndBars,
   chooseRouteBars,
   chooseTwoBarStarts,
@@ -132,7 +133,7 @@ import { triggerHaptic } from "../../utils/haptic";
 // ============================================================
 
 /** 개발/테스트용 레벨·라운드 컨트롤 (다른 게임과 동일하게 기본 숨김) */
-const SHOW_TEST_CONTROLS = true;
+const SHOW_TEST_CONTROLS = false;
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
 
@@ -409,12 +410,14 @@ export default function MagnetMazePlayScreen({
     if (!size) return none;
 
     try {
-      const makeRound = (seedOffset: number) =>
+      const makeRound = (seedOffset: number, endsRank = 0) =>
         generateRound(config, roundIndex, {
           boardAspect: size.w / size.h,
           boardWidthPx: size.w,
           // 레벨 플레이마다 고정된 시드 → 리렌더링/라운드 재시작에도 같은 미로, 레벨 재시작 시 새 미로
           baseSeed: game.sessionSeed + seedOffset,
+          // Level 17: 같은 미로에서 "다음으로 좋은" 출발/목적지 쌍을 쓰는 번호 (배치가 안 될 때만 올린다)
+          endsRank,
         });
 
       const barCfg = config.movableObstacle;
@@ -437,7 +440,19 @@ export default function MagnetMazePlayScreen({
       }
       const MAX_BAR_ATTEMPTS = 24;
       for (let attempt = 0; attempt < MAX_BAR_ATTEMPTS; attempt++) {
-        const r = makeRound(attempt * 7919);
+        // Level 17(BOTH_REQUIRED): 시도마다 같은 미로의 다음 출발/목적지 쌍 → 4번마다 새 미로.
+        // 이 레벨은 맞는 쌍이 없으면 미로 생성 자체가 실패할 수 있어서, 실패한 시도는 다음 시도로 넘긴다.
+        const bothReq = barCfg.placement === "BOTH_REQUIRED";
+        let r: ReturnType<typeof makeRound>;
+        if (bothReq) {
+          try {
+            r = makeRound((attempt >> 2) * 7919, attempt & 3);
+          } catch {
+            continue;
+          }
+        } else {
+          r = makeRound(attempt * 7919);
+        }
         const g = buildWallGeometry(
           r,
           config.walls,
@@ -459,11 +474,19 @@ export default function MagnetMazePlayScreen({
           // Level 15: 막대 A 는 출발점 가까이, 막대 B 는 목적지 가까이 (우회/이동 둘 다 가능한 배치만)
           // Level 14: 두 막대 모두 랜덤 배치
           const two =
-            barCfg.placement === "TWO_ROUTES"
-              ? // Level 16: 막대 A 는 정답 경로, 막대 B 는 우회로를 막는다 (하나만 옮겨도 통과 가능한 배치만)
-                chooseRouteBars(r, g, ballStart, goal, config.ballRadius, spec)
-              : barCfg.placement === "NEAR_ENDS"
-                ? chooseNearEndBars(
+            barCfg.placement === "BOTH_REQUIRED"
+              ? // Level 17: 막대 둘이 길을 직렬로 막는다 (둘 다 옮겨야만 통과)
+                chooseBothRequiredBars(
+                  r,
+                  g,
+                  ballStart,
+                  goal,
+                  config.ballRadius,
+                  spec,
+                )
+              : barCfg.placement === "TWO_ROUTES"
+                ? // Level 16: 막대 A 는 정답 경로, 막대 B 는 우회로를 막는다 (하나만 옮겨도 통과 가능한 배치만)
+                  chooseRouteBars(
                     r,
                     g,
                     ballStart,
@@ -471,14 +494,23 @@ export default function MagnetMazePlayScreen({
                     config.ballRadius,
                     spec,
                   )
-                : chooseTwoBarStarts(
-                    r,
-                    g,
-                    ballStart,
-                    goal,
-                    config.ballRadius,
-                    spec,
-                  );
+                : barCfg.placement === "NEAR_ENDS"
+                  ? chooseNearEndBars(
+                      r,
+                      g,
+                      ballStart,
+                      goal,
+                      config.ballRadius,
+                      spec,
+                    )
+                  : chooseTwoBarStarts(
+                      r,
+                      g,
+                      ballStart,
+                      goal,
+                      config.ballRadius,
+                      spec,
+                    );
           if (two) {
             return {
               round: r,

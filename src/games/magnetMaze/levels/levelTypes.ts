@@ -292,6 +292,8 @@ export interface LevelConfigBase {
    * "두 갈래 길(서로 겹치지 않는 경로가 정확히 2개)의 양쪽 끝"으로 다시 고른다.
    */
   forkLayout?: boolean;
+  /** Level 17: 출발지→목적지 길이 하나뿐인 쌍을 고른다 (미로 벽은 mazeSourceLevelId 의 것 그대로) */
+  singleRoute?: boolean;
 }
 
 export interface MovableObstacleSettings {
@@ -313,7 +315,7 @@ export interface MovableObstacleSettings {
    * 막대 시작 위치 규칙. 생략하면 "RANDOM"(Level 13/14: 라운드마다 랜덤).
    * "NEAR_ENDS"(Level 15): 막대 1은 쇠구슬 출발점 가까이, 막대 2는 목적지 가까이의 정답 경로 위에 둔다.
    */
-  placement?: "RANDOM" | "NEAR_ENDS" | "TWO_ROUTES";
+  placement?: "RANDOM" | "NEAR_ENDS" | "TWO_ROUTES" | "BOTH_REQUIRED";
 }
 
 export interface GridStretch {

@@ -1452,3 +1452,206 @@ export function chooseRouteBars(
   }
   return null;
 }
+
+/**
+ * 막대가 "처음 자리에서 벗어났다"고 인정하는 최소 거리 (px). 통로 폭의 0.75배 ≈ 막대 두께 정도.
+ * 이보다 조금 움직인 것은 "옮겼다"로 치지 않는다 (옮긴 자리 탐색은 3px 간격이므로 충분히 촘촘하다).
+ */
+export function barMovedEnough(
+  a: BarPlacement,
+  b: BarPlacement,
+  corridorWidth: number,
+): boolean {
+  return Math.hypot(a.x - b.x, a.y - b.y) >= corridorWidth * 0.75;
+}
+
+/**
+ * Level 17 막대 배치: [막대 A, 막대 B]. 못 찾으면 null.
+ * 두 막대가 "반드시 지나야 하는 길"(다리)의 서로 다른 곳을 각각 막는다. 확정 조건:
+ *  1) 둘 다 제자리: 목적지에 갈 수 없다
+ *  2) A 만 옮김(B 제자리): A 가 갈 수 있는 모든 자리에서 갈 수 없다 (B 혼자서도 길을 막고 있다)
+ *  3) B 만 옮김(A 제자리): B 가 갈 수 있는 모든 자리에서 갈 수 없다 (A 혼자서도 길을 막고 있다)
+ *  4) 둘 다 충분히 옮김: 갈 수 있는 조합이 있다. 서로 겹치지 않고, 한쪽을 먼저 옮긴 뒤 다른 쪽을 옮기는 실제 순서로 도달 가능하다
+ * 막대가 갈 수 있는 자리는 자기 축으로 밀어서 닿는 자리뿐이고, 벽/다른 막대/쇠구슬 출발점을 지나치지 못한다.
+ * 결정적이다 (같은 라운드 → 같은 결과).
+ */
+export function chooseBothRequiredBars(
+  round: GeneratedRound,
+  g: WallGeometry,
+  ballStart: Point,
+  goal: Point,
+  ballRadius: number,
+  spec: BarSpec,
+): [BarPlacement, BarPlacement] | null {
+  if (!spec.passable || !g.hasWalls) return null;
+  const toPx = (p: Point): Point => ({
+    x: p.x * g.boardWidth,
+    y: p.y * g.boardHeight,
+  });
+  const mainPts = round.pathPoints.map(toPx);
+
+  const farFromBall = (spec.halfThickness + ballRadius) * 1.35;
+  const farFromGoal = (spec.halfThickness + ballRadius) * 1.35;
+  const STRIDE = 8;
+  const cands: BarPlacement[] = [];
+  for (let i = 0; i < mainPts.length - 1; i++) {
+    const a = mainPts[i];
+    const b = mainPts[i + 1];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 1e-6) continue;
+    const ux = (b.x - a.x) / len;
+    const uy = (b.y - a.y) / len;
+    let dirX = 0;
+    let dirY = 0;
+    if (Math.abs(uy) < 1e-6) dirX = 1;
+    else if (Math.abs(ux) < 1e-6) dirY = 1;
+    else continue;
+    for (let s = 0; s <= len + 1e-6; s += STRIDE) {
+      const c: BarPlacement = { x: a.x + ux * s, y: a.y + uy * s, dirX, dirY };
+      if (!barFitsCached(g, c.x, c.y, c.dirX, c.dirY, spec)) continue;
+      const e = barCoreEnds(c.x, c.y, c.dirX, c.dirY, spec);
+      if (
+        distPointToSegment(ballStart.x, ballStart.y, e.ax, e.ay, e.bx, e.by) <
+        farFromBall
+      )
+        continue;
+      if (
+        distPointToSegment(goal.x, goal.y, e.ax, e.ay, e.bx, e.by) < farFromGoal
+      )
+        continue;
+      cands.push(c);
+    }
+  }
+  if (cands.length === 0) return null;
+
+  // Level 17 의 미로는 나무 모양(어느 두 칸 사이에도 길이 하나)이라, 곁가지 통로는 목적지에 가는 데 쓸모가 없다.
+  // 그래서 쇠구슬이 갈 수 있는 칸을 "정답 길 위"로만 줄여서 검사한다 (결과는 같고 훨씬 빠르다).
+  const wholeGrid = buildBallGrid(g);
+  const mainSegs: number[] = [];
+  for (let i = 1; i < mainPts.length; i++)
+    mainSegs.push(
+      mainPts[i - 1].x,
+      mainPts[i - 1].y,
+      mainPts[i].x,
+      mainPts[i].y,
+    );
+  const onMain = corridorMask(
+    mainSegs,
+    mainSegs.length / 4,
+    wholeGrid.cols,
+    wholeGrid.rows,
+    wholeGrid.step,
+    g.reach,
+  );
+  for (let k = 0; k < onMain.length; k++) onMain[k] &= wholeGrid.free[k];
+  const grid: BallGrid = { ...wholeGrid, free: onMain };
+  const memo = new Map<string, number>();
+  const full = (bars: BarPlacement[]) => {
+    const key = barsKey(bars);
+    let v = memo.get(key);
+    if (v === undefined) {
+      v = gridDistance(
+        grid,
+        blockedByBars(grid, bars, spec, ballRadius),
+        ballStart,
+        goal,
+      );
+      memo.set(key, v);
+    }
+    return v;
+  };
+  if (full([]) < 0) return null;
+
+  const ball = { x: ballStart.x, y: ballStart.y, r: ballRadius };
+  // 혼자서도 길을 막는 막대 + 혼자 있다면 충분히 옮겨서 길을 열 수 있는 막대만 (둘 다 옮긴 상태가 열리려면 필요한 조건)
+  const good = cands.filter((c) => {
+    if (full([c]) >= 0) return false;
+    return slidePositions(g, c, spec, 5, undefined, ball).some(
+      (p) => barMovedEnough(c, p, g.corridorWidth) && full([p]) >= 0,
+    );
+  });
+  if (good.length < 2) return null;
+
+  const jit = (k: number) =>
+    ((Math.imul(round.seed ^ Math.imul(k + 1, 0x9e3779b1), 2654435761) >>> 0) %
+      1000) /
+    1000;
+  const ordered = good
+    .map((c, k) => ({ c, key: jit(k) }))
+    .sort((p, q) => p.key - q.key)
+    .map((p) => p.c);
+
+  const keyOf = (p: BarPlacement) => barsKey([p]);
+  const reachable = (
+    from: BarPlacement,
+    other: BarPlacement,
+  ): Map<string, BarPlacement> => {
+    const m = new Map<string, BarPlacement>();
+    for (const p of slidePositions(
+      g,
+      from,
+      spec,
+      5,
+      { bar: other, ballRadius },
+      ball,
+    ))
+      m.set(keyOf(p), p);
+    return m;
+  };
+
+  let evals = 0;
+  const MAX_EVALS = 250;
+  for (const a of ordered) {
+    for (const b of ordered) {
+      if (a === b) continue;
+      if (!barsClear(a, b, spec, ballRadius)) continue;
+      if (++evals > MAX_EVALS) return null;
+      if (full([a, b]) >= 0) continue; // 1) (각각 길을 막고 있으니 항상 통과 불가이지만 한 번 더 확인)
+      // 4) 실제 순서: A 먼저 옮기고 → B 옮김, 또는 B 먼저 → A
+      const aSlides = [...reachable(a, b).values()].filter((p) =>
+        barMovedEnough(a, p, g.corridorWidth),
+      );
+      const bSlides = [...reachable(b, a).values()].filter((p) =>
+        barMovedEnough(b, p, g.corridorWidth),
+      );
+      let ok = false;
+      for (const pa of aSlides) {
+        if (full([pa, b]) >= 0) continue; // 2) B 가 제자리면 A 만 옮겨서는 통과 불가여야 한다 (아니면 이 쌍은 탈락)
+        const bAfterA = reachable(b, pa);
+        for (const pb of bSlides) {
+          const q = bAfterA.get(keyOf(pb));
+          if (q && barsClear(pa, q, spec, 0) && full([pa, q]) >= 0) {
+            ok = true;
+            break;
+          }
+        }
+        if (ok) break;
+      }
+      if (!ok) {
+        for (const pb of bSlides) {
+          if (full([a, pb]) >= 0) continue;
+          const aAfterB = reachable(a, pb);
+          for (const pa of aSlides) {
+            const q = aAfterB.get(keyOf(pa));
+            if (q && barsClear(q, pb, spec, 0) && full([q, pb]) >= 0) {
+              ok = true;
+              break;
+            }
+          }
+          if (ok) break;
+        }
+      }
+      if (!ok) continue;
+      // 2), 3) 한쪽만 옮기면 막혀 있어야 한다: 혼자서도 길을 막는 막대만 후보였으므로, 각 막대의 모든 자리에서 확인한다
+      const onlyA = [...reachable(a, b).values()].every(
+        (p) => full([p, b]) < 0,
+      );
+      const onlyB = [...reachable(b, a).values()].every(
+        (p) => full([a, p]) < 0,
+      );
+      if (!onlyA || !onlyB) continue;
+      return [a, b];
+    }
+  }
+  return null;
+}

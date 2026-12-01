@@ -168,7 +168,11 @@ const pickOne = <T>(rng: Rng, list: readonly T[]): T =>
 // ── 생성 ──────────────────────────────────────────────────────
 
 /** 격자 위에 미로를 만든다. 조건을 못 맞추면 throw (호출한 쪽에서 다시 뽑는다) */
-export function generateGridMaze(rng: Rng, grid: MazeGrid): GridMaze {
+export function generateGridMaze(
+  rng: Rng,
+  grid: MazeGrid,
+  braid = true,
+): GridMaze {
   const R = GRID_MAZE_RANGE;
   const g = grid;
   const open = new Set<number>();
@@ -231,8 +235,10 @@ export function generateGridMaze(rng: Rng, grid: MazeGrid): GridMaze {
   const maze: GridMaze = { grid: g, open, ring, ringOrder: order, start, goal };
 
   // 5) 막다른 길 대부분을 이웃과 이어 순환(지름길)을 만든다
+  //    (Level 17 은 braid = false: 순환을 만들지 않아야 "반드시 지나야 하는 길"이 생긴다)
   const adj = adjacency(maze);
   for (let i = 0; i < cellCount(g); i++) {
+    if (!braid) break;
     if (adj[i].length !== 1 || i === start || i === goal) continue;
     if (rng() >= R.braidChance) continue;
     const closed = neighborsOf(g, i).filter((n) => !open.has(edgeKey(g, i, n)));
@@ -242,6 +248,42 @@ export function generateGridMaze(rng: Rng, grid: MazeGrid): GridMaze {
     open.add(edgeKey(g, i, pickOne(rng, inner.length > 0 ? inner : closed)));
   }
   return maze;
+}
+
+/**
+ * Level 17 전용: 모든 칸을 하나의 나무로 잇는 미로 (DFS). 어느 두 칸 사이에도 길이 정확히 하나라서
+ * 길의 모든 통로가 "다리"다 (막대 하나가 길 전체를 막을 수 있고, 막대 두 개를 직렬로 세울 수 있다).
+ * 외곽 한 바퀴/문 같은 Level 12~16 구조는 없다. 출발지/목적지는 rankSingleRouteEnds 로 따로 고른다.
+ */
+export function generateTreeMaze(rng: Rng, grid: MazeGrid): GridMaze {
+  const g = grid;
+  const open = new Set<number>();
+  const N = cellCount(g);
+  const seen = new Set<number>();
+  const first = Math.floor(rng() * N);
+  const stack = [first];
+  seen.add(first);
+  while (stack.length > 0) {
+    const cur = stack[stack.length - 1];
+    const next = shuffled(rng, neighborsOf(g, cur)).filter((n) => !seen.has(n));
+    if (next.length === 0) {
+      stack.pop();
+      continue;
+    }
+    seen.add(next[0]);
+    open.add(edgeKey(g, cur, next[0]));
+    stack.push(next[0]);
+  }
+  const order = ringCells(g);
+  const doors = order.filter((i) => !isCorner(g, i));
+  return {
+    grid: g,
+    open,
+    ring: new Set<number>(),
+    ringOrder: order,
+    start: doors[0],
+    goal: doors[doors.length - 1],
+  };
 }
 
 // ── 검증 (Level 12 전용) ──────────────────────────────────────
@@ -485,6 +527,90 @@ export function chooseForkEnds(
   return { start: best.s, goal: best.g, shortest: best.path, alt: best.alt };
 }
 
+// ── Level 17: 길이 딱 하나인 구간 (두 막대를 직렬로 세운다) ───────────────
+
+/** 길이 하나뿐인 길 후보: 최단 경로 칸 수 범위와 목표값 */
+const SINGLE_ROUTE = { min: 8, max: 16, target: 11 };
+
+/**
+ * 미로(벽/통로)는 그대로 두고, 출발지→목적지에 "반드시 지나야 하는 통로 칸 사이(다리)"가 있는 쌍만 골라 좋은 순서로 돌려준다.
+ *  - 서로 간선이 겹치지 않는 경로가 1개뿐 (= 다리가 있다. 막대 하나가 길 전체를 막을 수 있다)
+ *  - 최단 경로가 꺾이는 곳 중, 직전 통로 칸 사이가 다리이고 그 너머로 곧은 통로가 2칸 이상 이어지는 곳
+ *    ("막대가 비켜날 자리")이 서로 다른 두 곳 이상 → 막대 두 개를 각각 치울 수 있다
+ * 난수를 쓰지 않는다 (같은 미로 → 같은 결과). 순위가 낮을수록 좋은 후보.
+ */
+export function rankSingleRouteEnds(
+  m: GridMaze,
+): { start: number; goal: number; shortest: number[] }[] {
+  const g = m.grid;
+  const N = cellCount(g);
+  const adj = adjacency(m);
+  const cands: number[] = [];
+  for (let i = 0; i < N; i++) {
+    if ((adj[i].length === 2 || adj[i].length === 1) && !isCorner(g, i))
+      cands.push(i);
+  }
+  const dirOf = (a: number, b: number) =>
+    `${colOf(g, b) - colOf(g, a)},${rowOf(g, b) - rowOf(g, a)}`;
+  const cellAt = (c: number, r: number) =>
+    c < 0 || r < 0 || c >= g.cols || r >= g.rows ? -1 : id(g, c, r);
+  // 나무 미로(간선 수 = 칸 수 - 1)면 어느 두 칸 사이의 길도 하나뿐이고 모든 통로가 다리다 → 아래 검사를 건너뛴다
+  const isTree = m.open.size === N - 1;
+  const out: { s: number; g: number; score: number; path: number[] }[] = [];
+  for (let a = 0; a < cands.length; a++) {
+    for (let b = a + 1; b < cands.length; b++) {
+      const S = cands[a];
+      const G = cands[b];
+      const path = bfsPath(adj, S, G, () => true);
+      if (!path) continue;
+      const d = path.length - 1;
+      if (d < SINGLE_ROUTE.min || d > SINGLE_ROUTE.max) continue;
+      if (!isTree && edgeDisjointRoutes(adj, N, S, G, 2) !== 1) continue;
+      // 경로의 각 통로 칸 사이가 다리인가
+      const bridge: boolean[] = [];
+      for (let k = 1; k < path.length; k++) {
+        if (isTree) {
+          bridge.push(true);
+          continue;
+        }
+        const ek = edgeKey(g, path[k - 1], path[k]);
+        bridge.push(!bfsPath(adj, S, G, (x, y) => edgeKey(g, x, y) !== ek));
+      }
+      // 막대가 비켜날 자리: 꺾이는 칸 p 에서, 직전 칸 사이가 다리이고, 직진 방향으로 곧은 통로가 2칸 이상 이어짐
+      const escapes: number[] = [];
+      for (let i = 1; i < path.length - 1; i++) {
+        const prev = path[i - 1];
+        const p = path[i];
+        const next = path[i + 1];
+        if (dirOf(prev, p) === dirOf(p, next)) continue;
+        if (!bridge[i - 1]) continue;
+        const dc = colOf(g, p) - colOf(g, prev);
+        const dr = rowOf(g, p) - rowOf(g, prev);
+        const q = cellAt(colOf(g, p) + dc, rowOf(g, p) + dr);
+        if (q < 0 || !m.open.has(edgeKey(g, p, q))) continue;
+        const q2 = cellAt(colOf(g, q) + dc, rowOf(g, q) + dr);
+        if (q2 < 0 || !m.open.has(edgeKey(g, q, q2))) continue;
+        escapes.push(i);
+      }
+      // 서로 다른 구간의 비켜날 자리가 두 곳 이상
+      let apart = 0;
+      for (let x = 0; x < escapes.length; x++)
+        for (let y = x + 1; y < escapes.length; y++)
+          if (escapes[y] - escapes[x] >= 2) apart++;
+      if (apart === 0) continue;
+      const tie =
+        ((Math.imul(S + 1, 2654435761) ^ Math.imul(G + 1, 40503)) >>> 0) % 1000;
+      const score =
+        Math.abs(d - SINGLE_ROUTE.target) * 3 -
+        Math.min(apart, 4) * 2 +
+        tie / 1000;
+      out.push({ s: S, g: G, score, path });
+    }
+  }
+  out.sort((p, q) => p.score - q.score);
+  return out.map((x) => ({ start: x.s, goal: x.g, shortest: x.path }));
+}
+
 // ── 좌표 변환 ─────────────────────────────────────────────────
 
 export interface GridMazeBuild {
@@ -512,14 +638,23 @@ const r4 = (n: number) => Math.round(n * 10000) / 10000;
 export function buildGridMazeRound(
   rng: Rng,
   ctx: GridMazeContext,
-  opts?: { forkLayout?: boolean },
+  opts?: { forkLayout?: boolean; singleRoute?: boolean; endsRank?: number },
 ): GridMazeBuild {
   const grid = computeMazeGrid(ctx);
   const g = grid;
-  const baseMaze = generateGridMaze(rng, grid);
+  // Level 17 (singleRoute): 순환(지름길)을 만들지 않는 미로. 두 갈래 길/외곽-내부 경로 같은 Level 12~16 용 조건은 적용하지 않고,
+  // 모든 칸이 이어져 있는지(갇힌 칸 없음)만 확인한다.
+  const baseMaze = opts?.singleRoute
+    ? generateTreeMaze(rng, grid)
+    : generateGridMaze(rng, grid, true);
   const analysis = validateGridMaze(baseMaze);
-  if (analysis.issues.length > 0) {
-    throw new Error(`[gridMaze] ${analysis.issues.join(", ")}`);
+  const blocking = opts?.singleRoute
+    ? analysis.issues.filter(
+        (i) => i.includes("연결되지") || i.includes("통로가 없는"),
+      )
+    : analysis.issues;
+  if (blocking.length > 0) {
+    throw new Error(`[gridMaze] ${blocking.join(", ")}`);
   }
 
   // Level 15: 벽/통로(open)는 Level 14 와 똑같이 두고, 출발지/목적지(와 그 사이 최단 경로)만 바꾼다.
@@ -534,6 +669,16 @@ export function buildGridMazeRound(
     maze = { ...baseMaze, start: fork.start, goal: fork.goal };
     shortestCells = fork.shortest;
     altCells = fork.alt;
+  }
+
+  // Level 17: 출발지→목적지 길이 하나뿐인 쌍 (rng 를 쓰지 않으므로 미로 모양은 Level 14 와 같다)
+  if (opts?.singleRoute) {
+    const ranked = rankSingleRouteEnds(baseMaze);
+    const pick = ranked[opts.endsRank ?? 0];
+    if (!pick)
+      throw new Error("[gridMaze] 길이 하나뿐인 출발/목적지 쌍을 찾지 못함");
+    maze = { ...baseMaze, start: pick.start, goal: pick.goal };
+    shortestCells = pick.shortest;
   }
 
   const flipX = rng() < 0.5;

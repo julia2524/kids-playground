@@ -799,8 +799,8 @@ export default function StageMapScreen() {
         subtitle: i18n.t("landmark_bigben_desc"),
       },
       colosseum: {
-        title: i18n.t("flag_colosseum_title"),
-        subtitle: i18n.t("flag_colosseum_desc"),
+        title: i18n.t("landmark_colosseum_title"),
+        subtitle: i18n.t("landmark_colosseum_desc"),
       },
       eiffel: {
         title: i18n.t("landmark_eiffel_title"),
