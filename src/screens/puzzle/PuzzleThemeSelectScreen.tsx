@@ -93,6 +93,10 @@ import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/Gr
 import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
 import { NiagaraFallsPuzzleScene } from "../../components/Puzzle/assets/landmark/NiagaraFallsPuzzleScene";
 import { MachuPicchuPuzzleScene } from "../../components/Puzzle/assets/landmark/MachuPicchuPuzzleScene";
+import { MountFujiPuzzleScene } from "../../components/Puzzle/assets/landmark/MountFujiPuzzleScene";
+import { MoaiPuzzleScene } from "../../components/Puzzle/assets/landmark/MoaiPuzzleScene";
+import { SaintBasilPuzzleScene } from "../../components/Puzzle/assets/landmark/SaintBasilPuzzleScene";
+import { AngkorWatPuzzleScene } from "../../components/Puzzle/assets/landmark/AngkorWatPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -537,6 +541,13 @@ export const FLAG_CONFIGS: readonly PuzzleItemConfig[] = [
 
 export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
   {
+    id: "angkorwat",
+    titleKey: "landmark_angkorwat_title",
+    descKey: "landmark_angkorwat_desc",
+    accentColor: "#5B6CFF",
+    cardBg: "#F2F5FF",
+  },
+  {
     id: "bigben",
     titleKey: "landmark_bigben_title",
     descKey: "landmark_bigben_desc",
@@ -547,6 +558,20 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     id: "eiffel",
     titleKey: "landmark_eiffel_title",
     descKey: "landmark_eiffel_desc",
+    accentColor: "#4D8DFF",
+    cardBg: "#F0F5FF",
+  },
+  {
+    id: "moai",
+    titleKey: "landmark_moai_title",
+    descKey: "landmark_moai_desc",
+    accentColor: "#4D8DFF",
+    cardBg: "#F0F5FF",
+  },
+  {
+    id: "mountfuji",
+    titleKey: "landmark_mountfuji_title",
+    descKey: "landmark_mountfuji_desc",
     accentColor: "#4D8DFF",
     cardBg: "#F0F5FF",
   },
@@ -603,6 +628,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     id: "sagradafamilia",
     titleKey: "landmark_sagradafamilia_title",
     descKey: "landmark_sagradafamilia_desc",
+    accentColor: "#FFB020",
+    cardBg: "#FFF7E8",
+  },
+  {
+    id: "saintbasil",
+    titleKey: "landmark_saintbasil_title",
+    descKey: "landmark_saintbasil_desc",
     accentColor: "#FFB020",
     cardBg: "#FFF7E8",
   },
@@ -750,10 +782,16 @@ export function renderPuzzleIllustration(id: string) {
       return <TaiwanFlagPuzzleScene />;
 
     // 랜드마크
+    case "angkorwat":
+      return <AngkorWatPuzzleScene />;
     case "bigben":
       return <BigBenPuzzleScene />;
     case "eiffel":
       return <EiffelTowerPuzzleScene />;
+    case "moai":
+      return <MoaiPuzzleScene />;
+    case "mountfuji":
+      return <MountFujiPuzzleScene />;
     case "machupicchu":
       return <MachuPicchuPuzzleScene />;
     case "niagarafalls":
@@ -774,7 +812,8 @@ export function renderPuzzleIllustration(id: string) {
       return <GreatWallPuzzleScene />;
     case "sagradafamilia":
       return <SagradaFamiliaPuzzleScene />;
-
+    case "saintbasil":
+      return <SaintBasilPuzzleScene />;
     default:
       return null;
   }

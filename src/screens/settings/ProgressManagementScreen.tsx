@@ -124,6 +124,10 @@ const PUZZLE_RESET_ITEMS: readonly PuzzleResetItem[] = [
       "sagradafamilia",
       "niagarafalls",
       "machupicchu",
+      "mountfuji",
+      "moai",
+      "saintbasil",
+      "angkorwat",
     ],
   },
 ];

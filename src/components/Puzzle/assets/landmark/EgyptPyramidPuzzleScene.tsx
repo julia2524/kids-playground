@@ -3,7 +3,7 @@ import Svg, { Rect, Path, Circle, Ellipse, G, Line } from "react-native-svg";
 
 export function EgyptPyramidPuzzleScene() {
   return (
-    <>
+    <G transform="translate(0,-20)">
       {/* ===================================== */}
       {/* 1. 하늘과 구름 */}
       {/* ===================================== */}
@@ -451,6 +451,6 @@ export function EgyptPyramidPuzzleScene() {
         <Path d="M91 198 L91 204 M88 201 L94 201" />
         <Path d="M184 225 L184 231 M181 228 L187 228" />
       </G> */}
-    </>
+    </G>
   );
 }

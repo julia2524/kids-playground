@@ -97,6 +97,10 @@ import { GreatWallPuzzleScene } from "../../components/Puzzle/assets/landmark/Gr
 import { SagradaFamiliaPuzzleScene } from "../../components/Puzzle/assets/landmark/SagradaFamiliaPuzzleScene";
 import { NiagaraFallsPuzzleScene } from "../../components/Puzzle/assets/landmark/NiagaraFallsPuzzleScene";
 import { MachuPicchuPuzzleScene } from "../../components/Puzzle/assets/landmark/MachuPicchuPuzzleScene";
+import { MountFujiPuzzleScene } from "../../components/Puzzle/assets/landmark/MountFujiPuzzleScene";
+import { MoaiPuzzleScene } from "../../components/Puzzle/assets/landmark/MoaiPuzzleScene";
+import { SaintBasilPuzzleScene } from "../../components/Puzzle/assets/landmark/SaintBasilPuzzleScene";
+import { AngkorWatPuzzleScene } from "../../components/Puzzle/assets/landmark/AngkorWatPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -400,6 +404,22 @@ const LANDMARK_PUZZLE_DATA: Record<
   machupicchu: {
     title: "🇵🇪 마추픽추 퍼즐",
     Artwork: MachuPicchuPuzzleScene,
+  },
+  mountfuji: {
+    title: "🇯🇵 후지산 퍼즐",
+    Artwork: MountFujiPuzzleScene,
+  },
+  moai: {
+    title: "🇨🇱 모아이 석상 퍼즐",
+    Artwork: MoaiPuzzleScene,
+  },
+  saintbasil: {
+    title: "🇷🇺 성 바실리 대성당 퍼즐",
+    Artwork: SaintBasilPuzzleScene,
+  },
+  angkorwat: {
+    title: "🇰🇭 앙코르와트 퍼즐",
+    Artwork: AngkorWatPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;

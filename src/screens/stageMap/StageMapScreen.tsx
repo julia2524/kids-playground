@@ -789,7 +789,10 @@ export default function StageMapScreen() {
         title: i18n.t("flag_taiwan_title"),
         subtitle: i18n.t("flag_taiwan_desc"),
       },
-
+      angkorwat: {
+        title: i18n.t("landmark_angkorwat_title"),
+        subtitle: i18n.t("landmark_angkorwat_desc"),
+      },
       bigben: {
         title: i18n.t("landmark_bigben_title"),
         subtitle: i18n.t("landmark_bigben_desc"),
@@ -797,6 +800,14 @@ export default function StageMapScreen() {
       eiffel: {
         title: i18n.t("landmark_eiffel_title"),
         subtitle: i18n.t("landmark_eiffel_desc"),
+      },
+      moai: {
+        title: i18n.t("landmark_moai_title"),
+        subtitle: i18n.t("landmark_moai_desc"),
+      },
+      mountfuji: {
+        title: i18n.t("landmark_mountfuji_title"),
+        subtitle: i18n.t("landmark_mountfuji_desc"),
       },
       greatwall: {
         title: i18n.t("landmark_greatwall_title"),
@@ -831,6 +842,10 @@ export default function StageMapScreen() {
       sagradafamilia: {
         title: i18n.t("landmark_sagradafamilia_title"),
         subtitle: i18n.t("landmark_sagradafamilia_desc"),
+      },
+      saintbasil: {
+        title: i18n.t("landmark_saintbasil_title"),
+        subtitle: i18n.t("landmark_saintbasil_desc"),
       },
       tajmahal: {
         title: i18n.t("landmark_tajmahal_title"),
