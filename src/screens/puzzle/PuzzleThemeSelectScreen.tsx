@@ -97,6 +97,7 @@ import { MountFujiPuzzleScene } from "../../components/Puzzle/assets/landmark/Mo
 import { MoaiPuzzleScene } from "../../components/Puzzle/assets/landmark/MoaiPuzzleScene";
 import { SaintBasilPuzzleScene } from "../../components/Puzzle/assets/landmark/SaintBasilPuzzleScene";
 import { AngkorWatPuzzleScene } from "../../components/Puzzle/assets/landmark/AngkorWatPuzzleScene";
+import { ColosseumPuzzleScene } from "../../components/Puzzle/assets/landmark/ColosseumPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -555,6 +556,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     cardBg: "#F2F5FF",
   },
   {
+    id: "colosseum",
+    titleKey: "landmark_colosseum_title",
+    descKey: "landmark_colosseum_desc",
+    accentColor: "#5B6CFF",
+    cardBg: "#F2F5FF",
+  },
+  {
     id: "eiffel",
     titleKey: "landmark_eiffel_title",
     descKey: "landmark_eiffel_desc",
@@ -786,6 +794,8 @@ export function renderPuzzleIllustration(id: string) {
       return <AngkorWatPuzzleScene />;
     case "bigben":
       return <BigBenPuzzleScene />;
+    case "colosseum":
+      return <ColosseumPuzzleScene />;
     case "eiffel":
       return <EiffelTowerPuzzleScene />;
     case "moai":

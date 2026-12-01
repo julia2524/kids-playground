@@ -769,6 +769,7 @@ export default function StageMapScreen() {
         title: i18n.t("flag_belgium_title"),
         subtitle: i18n.t("flag_belgium_desc"),
       },
+
       drcongo: {
         title: i18n.t("flag_drcongo_title"),
         subtitle: i18n.t("flag_drcongo_desc"),
@@ -796,6 +797,10 @@ export default function StageMapScreen() {
       bigben: {
         title: i18n.t("landmark_bigben_title"),
         subtitle: i18n.t("landmark_bigben_desc"),
+      },
+      colosseum: {
+        title: i18n.t("flag_colosseum_title"),
+        subtitle: i18n.t("flag_colosseum_desc"),
       },
       eiffel: {
         title: i18n.t("landmark_eiffel_title"),

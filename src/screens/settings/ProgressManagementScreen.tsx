@@ -128,6 +128,7 @@ const PUZZLE_RESET_ITEMS: readonly PuzzleResetItem[] = [
       "moai",
       "saintbasil",
       "angkorwat",
+      "colosseum",
     ],
   },
 ];

@@ -101,6 +101,7 @@ import { MountFujiPuzzleScene } from "../../components/Puzzle/assets/landmark/Mo
 import { MoaiPuzzleScene } from "../../components/Puzzle/assets/landmark/MoaiPuzzleScene";
 import { SaintBasilPuzzleScene } from "../../components/Puzzle/assets/landmark/SaintBasilPuzzleScene";
 import { AngkorWatPuzzleScene } from "../../components/Puzzle/assets/landmark/AngkorWatPuzzleScene";
+import { ColosseumPuzzleScene } from "../../components/Puzzle/assets/landmark/ColosseumPuzzleScene";
 
 type RouteProps = RouteProp<RootStackParamList, "PuzzlePlayScreen">;
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
@@ -420,6 +421,10 @@ const LANDMARK_PUZZLE_DATA: Record<
   angkorwat: {
     title: "🇰🇭 앙코르와트 퍼즐",
     Artwork: AngkorWatPuzzleScene,
+  },
+  colosseum: {
+    title: "🇮🇹 콜로세움 퍼즐",
+    Artwork: ColosseumPuzzleScene,
   },
 };
 const HIDE_ARTWORK_FROM_LEVEL = 11;
