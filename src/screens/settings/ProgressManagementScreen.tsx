@@ -380,6 +380,10 @@ export default function ProgressManagementScreen() {
               gameType="pattern"
               onPress={() => handleResetGame("pattern")}
             />
+            <ResetProgressButton
+              gameType="maze"
+              onPress={() => handleResetGame("maze")}
+            />
           </SettingCard>
         </Section>
 
