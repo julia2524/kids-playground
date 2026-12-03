@@ -17,14 +17,14 @@
   "filter_classification": "वर्गीकरण",
   "filter_pattern": "क्रमबंध",
   "filter_puzzle": "कोडी",
-  "filter_maze": "भुलभुलैया",
+  "filter_maze": "चुंबक भूलभुलैया",
   "game_classification_title": "वर्गीकरणाचे खेळ",
   "game_classification_desc": "सारख्या गोष्टी शोधू या!",
   "game_pattern_title": "क्रमबंध",
   "game_pattern_desc": "क्रमबंधाचा नियम शोधू या!",
   "game_puzzle_title": "कोडी",
   "game_puzzle_desc": "तुकडे जोडू या!",
-  "game_maze_title": "भुलभुलैया",
+  "game_maze_title": "चुंबक भूलभुलैया",
   "game_maze_desc": "वाट शोधू या!",
   "coming_soon": "आणखी खेळ\nलवकरच येत आहेत!",
   "nav_home": "मुख्यपृष्ठ",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "क्रमबंधाचा नियम शोधू या!",
   "stage_puzzle_title": "कोडी",
   "stage_puzzle_subtitle": "तुकडे जोडून चित्र पूर्ण कर!",
-  "stage_maze_title": "भुलभुलैया",
+  "stage_maze_title": "चुंबक भूलभुलैया",
   "stage_maze_subtitle": "वाट शोध आणि निघू या!",
 
   "color_natural": "मूळ",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "स्टिकर पुस्तक रीसेट करा",
   "reset_stickerbook_desc": "गोळा केलेले सर्व स्टिकर सुरुवातीच्या स्थितीत आणा.",
 
-  "setting_game_maze_title": "भुलभुलैया",
+  "setting_game_maze_title": "चुंबक भूलभुलैया",
   "setting_game_maze_desc": "खेळाची प्रगती रीसेट करा: भुलभुलैया.",
   "setting_game_maze_sticker_desc": "गोळा केलेले स्टिकर रीसेट करा: भुलभुलैया.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "कंबोडियातील भव्य मंदिर",
   "landmark_colosseum_title": "कोलोसियम",
   "landmark_colosseum_desc": "इटलीतील भव्य गोलाकार रंगमंच",
+  "landmark_triumphalarch_title": "आर्क द ट्रायम्फ",
+  "landmark_triumphalarch_desc": "फ्रान्सचे भव्य स्मारक",
 
   "rest_modal_adult_title": "थांब! मोठ्या माणसाला बोलावू या!",
   "rest_modal_adult_desc": "विश्वासू मोठ्या माणसाबरोबर खेळू या!",

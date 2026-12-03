@@ -17,14 +17,14 @@
   "filter_classification": "Sorteren",
   "filter_pattern": "Patronen",
   "filter_puzzle": "Puzzels",
-  "filter_maze": "Doolhoven",
+  "filter_maze": "Magneetdoolhof",
   "game_classification_title": "Sorteerspelletjes",
   "game_classification_desc": "Zoeken we dezelfde dingen?",
   "game_pattern_title": "Patronen",
   "game_pattern_desc": "Ontdekken we het patroon?",
   "game_puzzle_title": "Puzzels",
   "game_puzzle_desc": "Leggen we de stukjes bij elkaar?",
-  "game_maze_title": "Doolhoven",
+  "game_maze_title": "Magneetdoolhof",
   "game_maze_desc": "Zoeken we de weg?",
   "coming_soon": "Er komen\nmeer spellen aan!",
   "nav_home": "Start",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Ontdekken we het patroon?",
   "stage_puzzle_title": "Puzzels",
   "stage_puzzle_subtitle": "Maak het plaatje af met de stukjes!",
-  "stage_maze_title": "Doolhoven",
+  "stage_maze_title": "Magneetdoolhof",
   "stage_maze_subtitle": "Vind de weg en daar gaan we!",
 
   "color_natural": "Origineel",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Stickerboek resetten",
   "reset_stickerbook_desc": "Zet alle verzamelde stickers terug naar de beginstand.",
 
-  "setting_game_maze_title": "Doolhoven",
+  "setting_game_maze_title": "Magneetdoolhof",
   "setting_game_maze_desc": "Spelvoortgang resetten: Doolhoven.",
   "setting_game_maze_sticker_desc": "Verzamelde stickers resetten: Doolhoven.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Een majestueuze tempel in Cambodja",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Een enorm rond stadion in Italië",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Een indrukwekkende triomfboog in Frankrijk",
 
   "rest_modal_adult_title": "Wacht! Haal er een volwassene bij!",
   "rest_modal_adult_desc": "Speel samen met een vertrouwde volwassene!",

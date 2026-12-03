@@ -17,14 +17,14 @@
   "filter_classification": "Sortare",
   "filter_pattern": "Șiruri",
   "filter_puzzle": "Puzzle-uri",
-  "filter_maze": "Labirinturi",
+  "filter_maze": "Labirint Magnetic",
   "game_classification_title": "Jocuri de sortare",
   "game_classification_desc": "Găsim lucrurile la fel?",
   "game_pattern_title": "Șiruri",
   "game_pattern_desc": "Descoperim regula șirului?",
   "game_puzzle_title": "Puzzle-uri",
   "game_puzzle_desc": "Potrivim piesele?",
-  "game_maze_title": "Labirinturi",
+  "game_maze_title": "Labirint Magnetic",
   "game_maze_desc": "Găsim drumul?",
   "coming_soon": "Mai multe jocuri\nvin în curând!",
   "nav_home": "Acasă",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Descoperim regula șirului?",
   "stage_puzzle_title": "Puzzle-uri",
   "stage_puzzle_subtitle": "Potrivește piesele și termină imaginea!",
-  "stage_maze_title": "Labirinturi",
+  "stage_maze_title": "Labirint Magnetic",
   "stage_maze_subtitle": "Găsește drumul și să pornim!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Resetează albumul de abțibilduri",
   "reset_stickerbook_desc": "Readuce toate abțibildurile adunate la starea inițială.",
 
-  "setting_game_maze_title": "Labirinturi",
+  "setting_game_maze_title": "Labirint Magnetic",
   "setting_game_maze_desc": "Resetează progresul jocului: Labirinturi.",
   "setting_game_maze_sticker_desc": "Resetează abțibildurile adunate: Labirinturi.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Un templu impunător din Cambodgia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "O arenă circulară uriașă în Italia",
+  "landmark_triumphalarch_title": "Arcul de Triumf",
+  "landmark_triumphalarch_desc": "Un monument impresionant din Franța",
 
   "rest_modal_adult_title": "Stai! Să chemăm un adult!",
   "rest_modal_adult_desc": "Să ne jucăm cu un adult de încredere!",

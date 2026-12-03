@@ -17,14 +17,14 @@
   "filter_classification": "分類",
   "filter_pattern": "規律遊戲",
   "filter_puzzle": "拼圖",
-  "filter_maze": "迷宮",
+  "filter_maze": "磁鐵迷宮",
   "game_classification_title": "分類遊戲",
   "game_classification_desc": "一齊搵相同嘅嘢啦！",
   "game_pattern_title": "規律遊戲",
   "game_pattern_desc": "一齊搵排列嘅規律啦！",
   "game_puzzle_title": "拼圖",
   "game_puzzle_desc": "一齊拼好啲拼圖塊啦！",
-  "game_maze_title": "迷宮",
+  "game_maze_title": "磁鐵迷宮",
   "game_maze_desc": "一齊搵路啦！",
   "coming_soon": "仲有好多遊戲\n就快有得玩喇！",
   "nav_home": "主頁",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "一齊搵排列嘅規律啦！",
   "stage_puzzle_title": "拼圖",
   "stage_puzzle_subtitle": "拼好啲拼圖塊，完成幅畫啦！",
-  "stage_maze_title": "迷宮",
+  "stage_maze_title": "磁鐵迷宮",
   "stage_maze_subtitle": "搵到條路就出發啦！",
 
   "color_natural": "原本顏色",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "重設貼紙簿",
   "reset_stickerbook_desc": "將收集咗嘅貼紙全部還原到最初狀態。",
 
-  "setting_game_maze_title": "迷宮",
+  "setting_game_maze_title": "磁鐵迷宮",
   "setting_game_maze_desc": "重設遊戲進度：迷宮。",
   "setting_game_maze_sticker_desc": "重設收集咗嘅貼紙：迷宮。",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "柬埔寨好壯觀嘅寺廟",
   "landmark_colosseum_title": "羅馬鬥獸場",
   "landmark_colosseum_desc": "意大利好大嘅圓形競技場",
+  "landmark_triumphalarch_title": "凱旋門",
+  "landmark_triumphalarch_desc": "法國好壯觀嘅紀念門",
 
   "rest_modal_adult_title": "等陣！叫埋大人一齊啦！",
   "rest_modal_adult_desc": "同信得過嘅大人一齊玩啦！",

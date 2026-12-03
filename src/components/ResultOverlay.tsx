@@ -10,7 +10,7 @@ import { colors } from "../design-system/tokens/colors";
 import { triggerHaptic } from "../utils/haptic";
 import GameRewardBadge from "./common/GameRewardBadge";
 import i18n from "../i18n";
-import { useLanguage } from "../context/LangaugeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { stopEarnedNotes } from "../utils/sound";
 import { useBackgroundMusic } from "../utils/BackgroundMusicContext";
 

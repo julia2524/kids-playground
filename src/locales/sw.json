@@ -17,14 +17,14 @@
   "filter_classification": "Kupanga Makundi",
   "filter_pattern": "Mifumo",
   "filter_puzzle": "Fumbo la Picha",
-  "filter_maze": "Njia Tata",
+  "filter_maze": "Maze ya Sumaku",
   "game_classification_title": "Michezo ya Kupanga Makundi",
   "game_classification_desc": "Tutafute vitu vinavyofanana!",
   "game_pattern_title": "Mifumo",
   "game_pattern_desc": "Tutafute kanuni ya mfumo!",
   "game_puzzle_title": "Fumbo la Picha",
   "game_puzzle_desc": "Tuunganishe vipande!",
-  "game_maze_title": "Njia Tata",
+  "game_maze_title": "Maze ya Sumaku",
   "game_maze_desc": "Tutafute njia!",
   "coming_soon": "Michezo mingine\ninakuja hivi karibuni!",
   "nav_home": "Mwanzo",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Tutafute kanuni ya mfumo!",
   "stage_puzzle_title": "Fumbo la Picha",
   "stage_puzzle_subtitle": "Unganisha vipande ukamilishe picha!",
-  "stage_maze_title": "Njia Tata",
+  "stage_maze_title": "Maze ya Sumaku",
   "stage_maze_subtitle": "Tafuta njia, kisha twende!",
 
   "color_natural": "Ya Asili",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Weka Upya Kitabu cha Vibandiko",
   "reset_stickerbook_desc": "Rudisha vibandiko vyote vilivyokusanywa kwenye hali ya mwanzo.",
 
-  "setting_game_maze_title": "Njia Tata",
+  "setting_game_maze_title": "Maze ya Sumaku",
   "setting_game_maze_desc": "Anzisha upya maendeleo ya mchezo: Njia Tata.",
   "setting_game_maze_sticker_desc": "Weka upya vibandiko vilivyokusanywa: Njia Tata.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Hekalu kubwa la kuvutia nchini Kambodia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Uwanja mkubwa wa mviringo nchini Italia",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Mnara wa kumbukumbu mkubwa nchini Ufaransa",
 
   "rest_modal_adult_title": "Subiri! Tumwite mtu mzima!",
   "rest_modal_adult_desc": "Tucheze pamoja na mtu mzima tunayemwamini!",

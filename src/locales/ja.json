@@ -17,14 +17,14 @@
   "filter_classification": "なかま分け",
   "filter_pattern": "パターン遊び",
   "filter_puzzle": "パズル",
-  "filter_maze": "めいろ",
+  "filter_maze": "じしゃくめいろ",
   "game_classification_title": "なかま分け遊び",
   "game_classification_desc": "同じものを見つけよう！",
   "game_pattern_title": "パターン遊び",
   "game_pattern_desc": "ならび方のきまりを見つけよう！",
   "game_puzzle_title": "パズル",
   "game_puzzle_desc": "ピースを合わせてみよう！",
-  "game_maze_title": "めいろ",
+  "game_maze_title": "じしゃくめいろ",
   "game_maze_desc": "道を見つけよう！",
   "coming_soon": "いろいろなゲームが\nもうすぐ登場するよ！",
   "nav_home": "ホーム",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "ならび方のきまりを見つけよう！",
   "stage_puzzle_title": "パズル",
   "stage_puzzle_subtitle": "ピースを合わせて完成させよう！",
-  "stage_maze_title": "めいろ",
+  "stage_maze_title": "じしゃくめいろ",
   "stage_maze_subtitle": "道を見つけて出発しよう！",
 
   "color_natural": "もとのいろ",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "シールブックをリセット",
   "reset_stickerbook_desc": "集めたシールをすべて最初の状態に戻します。",
 
-  "setting_game_maze_title": "めいろ",
+  "setting_game_maze_title": "じしゃくめいろ",
   "setting_game_maze_desc": "ゲームの記録をリセット：めいろ",
   "setting_game_maze_sticker_desc": "集めたシールをリセット：めいろ",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "カンボジアの壮大な寺院",
   "landmark_colosseum_title": "コロッセオ",
   "landmark_colosseum_desc": "イタリアの大きな円形競技場",
+  "landmark_triumphalarch_title": "凱旋門",
+  "landmark_triumphalarch_desc": "フランスの壮大な記念門",
 
   "rest_modal_adult_title": "待って！大人の人と一緒にね！",
   "rest_modal_adult_desc": "身近な大人の人と一緒に遊ぼう！",

@@ -17,14 +17,14 @@
   "filter_classification": "ونڈ چھانٹ",
   "filter_pattern": "ترتیباں",
   "filter_puzzle": "بجھارتاں",
-  "filter_maze": "بھل بھلیاں",
+  "filter_maze": "مقناطیسی بھل بھلیاں",
   "game_classification_title": "ونڈ چھانٹ دیاں کھیڈاں",
   "game_classification_desc": "آؤ، اکو جیہیاں شیواں لبھیئے!",
   "game_pattern_title": "ترتیباں",
   "game_pattern_desc": "آؤ، ترتیب دا اصول لبھیئے!",
   "game_puzzle_title": "بجھارتاں",
   "game_puzzle_desc": "آؤ، ٹوٹے جوڑیئے!",
-  "game_maze_title": "بھل بھلیاں",
+  "game_maze_title": "مقناطیسی بھل بھلیاں",
   "game_maze_desc": "آؤ، راہ لبھیئے!",
   "coming_soon": "ہور کھیڈاں\nچھیتی آ رہیاں نیں!",
   "nav_home": "گھر",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "آؤ، ترتیب دا اصول لبھیئے!",
   "stage_puzzle_title": "بجھارتاں",
   "stage_puzzle_subtitle": "ٹوٹے جوڑ کے تصویر پوری کرو!",
-  "stage_maze_title": "بھل بھلیاں",
+  "stage_maze_title": "مقناطیسی بھل بھلیاں",
   "stage_maze_subtitle": "راہ لبھو، فیر تُریئے!",
 
   "color_natural": "اصلی",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "سٹکر بُک ری سیٹ کرو",
   "reset_stickerbook_desc": "اکٹھے کیتے سارے سٹکر شروع والی حالت وچ لیاؤ۔",
 
-  "setting_game_maze_title": "بھل بھلیاں",
+  "setting_game_maze_title": "مقناطیسی بھل بھلیاں",
   "setting_game_maze_desc": "کھیڈ دی ترقی ری سیٹ کرو: بھل بھلیاں۔",
   "setting_game_maze_sticker_desc": "اکٹھے کیتے سٹکر ری سیٹ کرو: بھل بھلیاں۔",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "کمبوڈیا دا شاندار مندر",
   "landmark_colosseum_title": "کولوسیئم",
   "landmark_colosseum_desc": "اٹلی دا وڈا گول میدان",
+  "landmark_triumphalarch_title": "طاقِ فتح",
+  "landmark_triumphalarch_desc": "فرانس دا شاندار یادگاری دروازہ",
 
   "rest_modal_adult_title": "ذرا رکو! کسے وڈے نوں بلائیے!",
   "rest_modal_adult_desc": "کسے بھروسے والے وڈے نال کھیڈیئے!",

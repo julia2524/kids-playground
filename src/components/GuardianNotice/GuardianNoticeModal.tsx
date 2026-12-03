@@ -10,7 +10,7 @@ import i18n from "../../i18n";
 
 import { AppText } from "../../utils/AppText";
 
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { triggerHaptic } from "../../utils/haptic";
 
 interface GuardianNoticeModalProps {

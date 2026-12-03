@@ -17,14 +17,14 @@
   "filter_classification": "வகைப்படுத்தல்",
   "filter_pattern": "வரிசை அமைப்புகள்",
   "filter_puzzle": "படப்புதிர்கள்",
-  "filter_maze": "வழிப்புதிர்கள்",
+  "filter_maze": "காந்த புதிர்ப்பாதை",
   "game_classification_title": "வகைப்படுத்தும் விளையாட்டுகள்",
   "game_classification_desc": "ஒரே மாதிரியானவற்றைக் கண்டுபிடிப்போம்!",
   "game_pattern_title": "வரிசை அமைப்புகள்",
   "game_pattern_desc": "வரிசையின் விதியைக் கண்டுபிடிப்போம்!",
   "game_puzzle_title": "படப்புதிர்கள்",
   "game_puzzle_desc": "துண்டுகளைச் சேர்ப்போம்!",
-  "game_maze_title": "வழிப்புதிர்கள்",
+  "game_maze_title": "காந்த புதிர்ப்பாதை",
   "game_maze_desc": "வழியைக் கண்டுபிடிப்போம்!",
   "coming_soon": "மேலும் பல விளையாட்டுகள்\nவிரைவில் வருகின்றன!",
   "nav_home": "முகப்பு",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "வரிசையின் விதியைக் கண்டுபிடிப்போம்!",
   "stage_puzzle_title": "படப்புதிர்கள்",
   "stage_puzzle_subtitle": "துண்டுகளைச் சேர்த்துப் படத்தை முடி!",
-  "stage_maze_title": "வழிப்புதிர்கள்",
+  "stage_maze_title": "காந்த புதிர்ப்பாதை",
   "stage_maze_subtitle": "வழியைக் கண்டுபிடித்துப் புறப்படுவோம்!",
 
   "color_natural": "இயல்பானது",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "ஸ்டிக்கர் புத்தகத்தை மீட்டமை",
   "reset_stickerbook_desc": "சேகரித்த அனைத்து ஸ்டிக்கர்களையும் ஆரம்ப நிலைக்குத் திருப்பும்.",
 
-  "setting_game_maze_title": "வழிப்புதிர்கள்",
+  "setting_game_maze_title": "காந்த புதிர்ப்பாதை",
   "setting_game_maze_desc": "விளையாட்டு முன்னேற்றத்தை மீட்டமை: வழிப்புதிர்கள்.",
   "setting_game_maze_sticker_desc": "சேகரித்த ஸ்டிக்கர்களை மீட்டமை: வழிப்புதிர்கள்.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "கம்போடியாவின் பிரமாண்ட கோவில்",
   "landmark_colosseum_title": "கொலோசியம்",
   "landmark_colosseum_desc": "இத்தாலியின் பெரிய வட்ட வடிவ அரங்கம்",
+  "landmark_triumphalarch_title": "வெற்றி வளைவு",
+  "landmark_triumphalarch_desc": "பிரான்ஸின் பிரமாண்ட நினைவுச் சின்னம்",
 
   "rest_modal_adult_title": "பொறு! ஒரு பெரியவரை அழைப்போம்!",
   "rest_modal_adult_desc": "நம்பிக்கையான பெரியவருடன் விளையாடுவோம்!",

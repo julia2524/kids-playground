@@ -17,14 +17,14 @@
   "filter_classification": "تصنيف",
   "filter_pattern": "أنماط",
   "filter_puzzle": "بازل",
-  "filter_maze": "متاهات",
+  "filter_maze": "متاهة المغناطيس",
   "game_classification_title": "ألعاب التصنيف",
   "game_classification_desc": "يلا نلاقي الحاجات اللي شبه بعض!",
   "game_pattern_title": "أنماط",
   "game_pattern_desc": "يلا نكتشف قاعدة النمط!",
   "game_puzzle_title": "بازل",
   "game_puzzle_desc": "يلا نركب القطع مع بعض!",
-  "game_maze_title": "متاهات",
+  "game_maze_title": "متاهة المغناطيس",
   "game_maze_desc": "يلا نلاقي الطريق!",
   "coming_soon": "ألعاب أكتر\nجاية قريب!",
   "nav_home": "الرئيسية",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "يلا نكتشف قاعدة النمط!",
   "stage_puzzle_title": "بازل",
   "stage_puzzle_subtitle": "ركب القطع وكمل الصورة!",
-  "stage_maze_title": "متاهات",
+  "stage_maze_title": "متاهة المغناطيس",
   "stage_maze_subtitle": "لاقي الطريق ويلا ننطلق!",
 
   "color_natural": "أصلي",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "إعادة ضبط دفتر الاستيكرات",
   "reset_stickerbook_desc": "يرجع كل الاستيكرات اللي جمعتها لحالتها الأولى.",
 
-  "setting_game_maze_title": "متاهات",
+  "setting_game_maze_title": "متاهة المغناطيس",
   "setting_game_maze_desc": "إعادة ضبط تقدم اللعبة: متاهات.",
   "setting_game_maze_sticker_desc": "إعادة ضبط الاستيكرات اللي اتجمعت: متاهات.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "معبد ضخم في كمبوديا",
   "landmark_colosseum_title": "الكولوسيوم",
   "landmark_colosseum_desc": "مدرج ضخم في إيطاليا",
+  "landmark_triumphalarch_title": "قوس النصر",
+  "landmark_triumphalarch_desc": "نصب تذكاري ضخم في فرنسا",
 
   "rest_modal_adult_title": "استنى! يلا ننادي حد كبير!",
   "rest_modal_adult_desc": "يلا نلعب مع حد كبير بنثق فيه!",

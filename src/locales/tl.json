@@ -17,14 +17,14 @@
   "filter_classification": "Pagpapangkat",
   "filter_pattern": "Padron",
   "filter_puzzle": "Palaisipang Larawan",
-  "filter_maze": "Pasikot-sikot",
+  "filter_maze": "Magnet Maze",
   "game_classification_title": "Larong Pagpapangkat",
   "game_classification_desc": "Hanapin natin ang magkakatulad!",
   "game_pattern_title": "Padron",
   "game_pattern_desc": "Hanapin natin ang padron!",
   "game_puzzle_title": "Palaisipang Larawan",
   "game_puzzle_desc": "Pagdugtungin natin ang mga piraso!",
-  "game_maze_title": "Pasikot-sikot",
+  "game_maze_title": "Magnet Maze",
   "game_maze_desc": "Hanapin natin ang daan!",
   "coming_soon": "Mas marami pang laro\nang paparating!",
   "nav_home": "Tahanan",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Hanapin natin ang padron!",
   "stage_puzzle_title": "Palaisipang Larawan",
   "stage_puzzle_subtitle": "Pagdugtungin ang mga piraso para mabuo ang larawan!",
-  "stage_maze_title": "Pasikot-sikot",
+  "stage_maze_title": "Magnet Maze",
   "stage_maze_subtitle": "Hanapin ang daan at tara na!",
 
   "color_natural": "Orihinal",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Ibalik sa Simula ang Aklat ng Sticker",
   "reset_stickerbook_desc": "Ibalik ang lahat ng nakolektang sticker sa unang kalagayan.",
 
-  "setting_game_maze_title": "Pasikot-sikot",
+  "setting_game_maze_title": "Magnet Maze",
   "setting_game_maze_desc": "Ibalik sa simula ang progreso: Pasikot-sikot.",
   "setting_game_maze_sticker_desc": "Ibalik sa simula ang mga nakolektang sticker: Pasikot-sikot.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Isang napakagandang templo sa Cambodia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Isang napakalaking pabilog na arena sa Italya",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Isang kahanga-hangang monumento sa France",
 
   "rest_modal_adult_title": "Sandali! Tumawag tayo ng nakatatanda!",
   "rest_modal_adult_desc": "Maglaro kasama ang pinagkakatiwalaang nakatatanda!",

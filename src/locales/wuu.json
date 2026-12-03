@@ -17,14 +17,14 @@
   "filter_classification": "分类",
   "filter_pattern": "规律游戏",
   "filter_puzzle": "拼图",
-  "filter_maze": "迷宫",
+  "filter_maze": "磁铁迷宫",
   "game_classification_title": "分类游戏",
   "game_classification_desc": "一道寻相同个物事！",
   "game_pattern_title": "规律游戏",
   "game_pattern_desc": "一道寻排列个规律！",
   "game_puzzle_title": "拼图",
   "game_puzzle_desc": "一道搭拼图片拼好！",
-  "game_maze_title": "迷宫",
+  "game_maze_title": "磁铁迷宫",
   "game_maze_desc": "一道寻路！",
   "coming_soon": "还有交关游戏\n马上就好白相啦！",
   "nav_home": "首页",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "一道寻排列个规律！",
   "stage_puzzle_title": "拼图",
   "stage_puzzle_subtitle": "搭拼图片拼好，完成图画！",
-  "stage_maze_title": "迷宫",
+  "stage_maze_title": "磁铁迷宫",
   "stage_maze_subtitle": "寻着路就出发！",
 
   "color_natural": "原色",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "重置贴纸册",
   "reset_stickerbook_desc": "搭收集好个贴纸全部恢复到初始状态。",
 
-  "setting_game_maze_title": "迷宫",
+  "setting_game_maze_title": "磁铁迷宫",
   "setting_game_maze_desc": "重置游戏进度：迷宫。",
   "setting_game_maze_sticker_desc": "重置收集好个贴纸：迷宫。",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "柬埔寨个雄伟寺庙",
   "landmark_colosseum_title": "斗兽场",
   "landmark_colosseum_desc": "意大利个大圆形竞技场",
+  "landmark_triumphalarch_title": "凯旋门",
+  "landmark_triumphalarch_desc": "法国个雄伟纪念门",
 
   "rest_modal_adult_title": "等歇！叫大人一道来！",
   "rest_modal_adult_desc": "搭信得过个大人一道白相！",

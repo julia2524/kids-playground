@@ -17,14 +17,14 @@
   "filter_classification": "Sortering",
   "filter_pattern": "Mönster",
   "filter_puzzle": "Pussel",
-  "filter_maze": "Labyrinter",
+  "filter_maze": "Magnetlabyrint",
   "game_classification_title": "Sorteringslekar",
   "game_classification_desc": "Ska vi hitta saker som är lika?",
   "game_pattern_title": "Mönster",
   "game_pattern_desc": "Kan du hitta mönstret?",
   "game_puzzle_title": "Pussel",
   "game_puzzle_desc": "Ska vi sätta ihop bitarna?",
-  "game_maze_title": "Labyrinter",
+  "game_maze_title": "Magnetlabyrint",
   "game_maze_desc": "Ska vi hitta vägen?",
   "coming_soon": "Fler spel\nkommer snart!",
   "nav_home": "Hem",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Kan du hitta mönstret?",
   "stage_puzzle_title": "Pussel",
   "stage_puzzle_subtitle": "Sätt ihop bitarna och gör bilden klar!",
-  "stage_maze_title": "Labyrinter",
+  "stage_maze_title": "Magnetlabyrint",
   "stage_maze_subtitle": "Hitta vägen, så ger vi oss av!",
 
   "color_natural": "Ursprunglig",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Återställ klistermärkesboken",
   "reset_stickerbook_desc": "Återställer alla samlade klistermärken till ursprungsläget.",
 
-  "setting_game_maze_title": "Labyrinter",
+  "setting_game_maze_title": "Magnetlabyrint",
   "setting_game_maze_desc": "Återställ spelframsteg: Labyrinter.",
   "setting_game_maze_sticker_desc": "Återställ samlade klistermärken: Labyrinter.",
 
@@ -967,6 +967,8 @@
   "landmark_angkorwat_desc": "Ett storslaget tempel i Kambodja",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "En enorm rund arena i Italien",
+  "landmark_triumphalarch_title": "Triumfbågen",
+  "landmark_triumphalarch_desc": "Ett storslaget monument i Frankrike",
 
   "rest_modal_adult_title": "Vänta! Vi hämtar en vuxen!",
   "rest_modal_adult_desc": "Vi leker med en trygg vuxen!",

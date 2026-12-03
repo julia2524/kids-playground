@@ -17,14 +17,14 @@
   "filter_classification": "จัดกลุ่ม",
   "filter_pattern": "แบบรูป",
   "filter_puzzle": "จิ๊กซอว์",
-  "filter_maze": "เขาวงกต",
+  "filter_maze": "เขาวงกตแม่เหล็ก",
   "game_classification_title": "เกมจัดกลุ่ม",
   "game_classification_desc": "มาหาสิ่งที่เหมือนกันเถอะ!",
   "game_pattern_title": "แบบรูป",
   "game_pattern_desc": "มาหากฎของแบบรูปกัน!",
   "game_puzzle_title": "จิ๊กซอว์",
   "game_puzzle_desc": "มาต่อชิ้นส่วนกันเถอะ!",
-  "game_maze_title": "เขาวงกต",
+  "game_maze_title": "เขาวงกตแม่เหล็ก",
   "game_maze_desc": "มาหาทางกันเถอะ!",
   "coming_soon": "เกมอีกมากมาย\nกำลังจะมาแล้ว!",
   "nav_home": "หน้าหลัก",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "มาหากฎของแบบรูปกัน!",
   "stage_puzzle_title": "จิ๊กซอว์",
   "stage_puzzle_subtitle": "ต่อชิ้นส่วนให้ภาพสมบูรณ์กัน!",
-  "stage_maze_title": "เขาวงกต",
+  "stage_maze_title": "เขาวงกตแม่เหล็ก",
   "stage_maze_subtitle": "หาทางแล้วออกเดินทางกันเลย!",
 
   "color_natural": "สีเดิม",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "รีเซ็ตสมุดสติกเกอร์",
   "reset_stickerbook_desc": "คืนสติกเกอร์ที่สะสมทั้งหมดสู่สถานะเริ่มต้น",
 
-  "setting_game_maze_title": "เขาวงกต",
+  "setting_game_maze_title": "เขาวงกตแม่เหล็ก",
   "setting_game_maze_desc": "รีเซ็ตความคืบหน้าเกม: เขาวงกต",
   "setting_game_maze_sticker_desc": "รีเซ็ตสติกเกอร์ที่สะสม: เขาวงกต",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "วิหารอันยิ่งใหญ่ของกัมพูชา",
   "landmark_colosseum_title": "โคลอสเซียม",
   "landmark_colosseum_desc": "สนามกีฬาทรงกลมขนาดใหญ่ของอิตาลี",
+  "landmark_triumphalarch_title": "ประตูชัย",
+  "landmark_triumphalarch_desc": "อนุสรณ์สถานอันยิ่งใหญ่ของฝรั่งเศส",
 
   "rest_modal_adult_title": "เดี๋ยวก่อน! ชวนผู้ใหญ่มาด้วยนะ!",
   "rest_modal_adult_desc": "มาเล่นกับผู้ใหญ่ที่หนูไว้ใจกัน!",

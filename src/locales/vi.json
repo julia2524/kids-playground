@@ -17,14 +17,14 @@
   "filter_classification": "Phân loại",
   "filter_pattern": "Quy luật",
   "filter_puzzle": "Ghép hình",
-  "filter_maze": "Mê cung",
+  "filter_maze": "Mê Cung Nam Châm",
   "game_classification_title": "Trò chơi phân loại",
   "game_classification_desc": "Cùng tìm những thứ giống nhau nhé!",
   "game_pattern_title": "Quy luật",
   "game_pattern_desc": "Cùng tìm quy luật nhé!",
   "game_puzzle_title": "Ghép hình",
   "game_puzzle_desc": "Cùng ghép các mảnh nhé!",
-  "game_maze_title": "Mê cung",
+  "game_maze_title": "Mê Cung Nam Châm",
   "game_maze_desc": "Cùng tìm đường nhé!",
   "coming_soon": "Nhiều trò chơi mới\nsắp xuất hiện!",
   "nav_home": "Trang chủ",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Cùng tìm quy luật nhé!",
   "stage_puzzle_title": "Ghép hình",
   "stage_puzzle_subtitle": "Ghép các mảnh để hoàn thành bức tranh nhé!",
-  "stage_maze_title": "Mê cung",
+  "stage_maze_title": "Mê Cung Nam Châm",
   "stage_maze_subtitle": "Tìm đường rồi cùng lên đường nào!",
 
   "color_natural": "Màu gốc",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Đặt lại sổ nhãn dán",
   "reset_stickerbook_desc": "Đưa tất cả nhãn dán đã thu thập về trạng thái ban đầu.",
 
-  "setting_game_maze_title": "Mê cung",
+  "setting_game_maze_title": "Mê Cung Nam Châm",
   "setting_game_maze_desc": "Đặt lại tiến trình trò chơi: Mê cung.",
   "setting_game_maze_sticker_desc": "Đặt lại nhãn dán đã thu thập: Mê cung.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Ngôi đền hùng vĩ của Campuchia",
   "landmark_colosseum_title": "Đấu trường Colosseum",
   "landmark_colosseum_desc": "Đấu trường hình tròn khổng lồ của Ý",
+  "landmark_triumphalarch_title": "Khải Hoàn Môn",
+  "landmark_triumphalarch_desc": "Công trình tưởng niệm hùng vĩ của Pháp",
 
   "rest_modal_adult_title": "Khoan đã! Cùng gọi người lớn nhé!",
   "rest_modal_adult_desc": "Cùng chơi với người lớn mà bé tin tưởng nhé!",

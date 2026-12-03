@@ -17,14 +17,14 @@
   "filter_classification": "Ταξινόμηση",
   "filter_pattern": "Μοτίβα",
   "filter_puzzle": "Παζλ",
-  "filter_maze": "Λαβύρινθοι",
+  "filter_maze": "Μαγνητικός Λαβύρινθος",
   "game_classification_title": "Παιχνίδια ταξινόμησης",
   "game_classification_desc": "Βρίσκουμε όσα είναι ίδια;",
   "game_pattern_title": "Μοτίβα",
   "game_pattern_desc": "Βρίσκουμε τον κανόνα του μοτίβου;",
   "game_puzzle_title": "Παζλ",
   "game_puzzle_desc": "Ενώνουμε τα κομμάτια;",
-  "game_maze_title": "Λαβύρινθοι",
+  "game_maze_title": "Μαγνητικός Λαβύρινθος",
   "game_maze_desc": "Βρίσκουμε τον δρόμο;",
   "coming_soon": "Περισσότερα παιχνίδια\nέρχονται σύντομα!",
   "nav_home": "Αρχική",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Βρίσκουμε τον κανόνα του μοτίβου;",
   "stage_puzzle_title": "Παζλ",
   "stage_puzzle_subtitle": "Ένωσε τα κομμάτια και ολοκλήρωσε την εικόνα!",
-  "stage_maze_title": "Λαβύρινθοι",
+  "stage_maze_title": "Μαγνητικός Λαβύρινθος",
   "stage_maze_subtitle": "Βρες τον δρόμο και φύγαμε!",
 
   "color_natural": "Αρχικό",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Επαναφορά άλμπουμ αυτοκόλλητων",
   "reset_stickerbook_desc": "Επαναφέρει όλα τα αυτοκόλλητα στην αρχική τους κατάσταση.",
 
-  "setting_game_maze_title": "Λαβύρινθοι",
+  "setting_game_maze_title": "Μαγνητικός Λαβύρινθος",
   "setting_game_maze_desc": "Επαναφορά προόδου παιχνιδιού: Λαβύρινθοι.",
   "setting_game_maze_sticker_desc": "Επαναφορά συλλεγμένων αυτοκόλλητων: Λαβύρινθοι.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Ένας επιβλητικός ναός στην Καμπότζη",
   "landmark_colosseum_title": "Κολοσσαίο",
   "landmark_colosseum_desc": "Ένα τεράστιο κυκλικό στάδιο στην Ιταλία",
+  "landmark_triumphalarch_title": "Αψίδα του Θριάμβου",
+  "landmark_triumphalarch_desc": "Ένα επιβλητικό μνημείο στη Γαλλία",
 
   "rest_modal_adult_title": "Περίμενε! Ας φωνάξουμε έναν μεγάλο!",
   "rest_modal_adult_desc": "Ας παίξουμε με έναν μεγάλο που εμπιστευόμαστε!",

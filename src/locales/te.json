@@ -17,14 +17,14 @@
   "filter_classification": "వర్గీకరణ",
   "filter_pattern": "నమూనాలు",
   "filter_puzzle": "చిత్ర పజిళ్లు",
-  "filter_maze": "చిక్కుదారులు",
+  "filter_maze": "అయస్కాంత మేజ్",
   "game_classification_title": "వర్గీకరణ ఆటలు",
   "game_classification_desc": "ఒకేలా ఉన్న వాటిని వెతుకుదాం!",
   "game_pattern_title": "నమూనాలు",
   "game_pattern_desc": "వరుసలోని నియమాన్ని కనుక్కుందాం!",
   "game_puzzle_title": "చిత్ర పజిళ్లు",
   "game_puzzle_desc": "ముక్కలను కలుపుదాం!",
-  "game_maze_title": "చిక్కుదారులు",
+  "game_maze_title": "అయస్కాంత మేజ్",
   "game_maze_desc": "దారిని వెతుకుదాం!",
   "coming_soon": "మరిన్ని ఆటలు\nత్వరలో వస్తున్నాయి!",
   "nav_home": "హోమ్",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "వరుసలోని నియమాన్ని కనుక్కుందాం!",
   "stage_puzzle_title": "చిత్ర పజిళ్లు",
   "stage_puzzle_subtitle": "ముక్కలు కలిపి చిత్రాన్ని పూర్తి చేయి!",
-  "stage_maze_title": "చిక్కుదారులు",
+  "stage_maze_title": "అయస్కాంత మేజ్",
   "stage_maze_subtitle": "దారి కనుక్కుని బయలుదేరుదాం!",
 
   "color_natural": "అసలు",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "స్టిక్కర్ పుస్తకాన్ని రీసెట్ చేయి",
   "reset_stickerbook_desc": "సేకరించిన స్టిక్కర్లన్నిటినీ మొదటి స్థితికి తీసుకెళ్తుంది.",
 
-  "setting_game_maze_title": "చిక్కుదారులు",
+  "setting_game_maze_title": "అయస్కాంత మేజ్",
   "setting_game_maze_desc": "ఆట పురోగతిని రీసెట్ చేయి: చిక్కుదారులు.",
   "setting_game_maze_sticker_desc": "సేకరించిన స్టిక్కర్లను రీసెట్ చేయి: చిక్కుదారులు.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "కంబోడియాలోని అద్భుతమైన దేవాలయం",
   "landmark_colosseum_title": "కొలొస్సియమ్",
   "landmark_colosseum_desc": "ఇటలీలోని భారీ వృత్తాకార క్రీడా వేదిక",
+  "landmark_triumphalarch_title": "ఆర్క్ డి ట్రయాంఫ్",
+  "landmark_triumphalarch_desc": "ఫ్రాన్స్‌లోని అద్భుత స్మారక చిహ్నం",
 
   "rest_modal_adult_title": "ఆగు! ఒక పెద్దవారిని పిలుద్దాం!",
   "rest_modal_adult_desc": "నమ్మకమైన పెద్దవారితో ఆడుకుందాం!",

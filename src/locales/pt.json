@@ -17,14 +17,14 @@
   "filter_classification": "Classificação",
   "filter_pattern": "Padrões",
   "filter_puzzle": "Quebra-cabeças",
-  "filter_maze": "Labirintos",
+  "filter_maze": "Labirinto Magnético",
   "game_classification_title": "Jogos de classificação",
   "game_classification_desc": "Vamos achar o que é igual?",
   "game_pattern_title": "Padrões",
   "game_pattern_desc": "Vamos descobrir o padrão?",
   "game_puzzle_title": "Quebra-cabeças",
   "game_puzzle_desc": "Vamos juntar as peças?",
-  "game_maze_title": "Labirintos",
+  "game_maze_title": "Labirinto Magnético",
   "game_maze_desc": "Vamos achar o caminho?",
   "coming_soon": "Mais jogos\nestão chegando!",
   "nav_home": "Início",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Vamos descobrir o padrão?",
   "stage_puzzle_title": "Quebra-cabeças",
   "stage_puzzle_subtitle": "Junte as peças para completar a imagem!",
-  "stage_maze_title": "Labirintos",
+  "stage_maze_title": "Labirinto Magnético",
   "stage_maze_subtitle": "Ache o caminho e vamos lá!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Reiniciar álbum de adesivos",
   "reset_stickerbook_desc": "Devolve todos os adesivos coletados ao estado inicial.",
 
-  "setting_game_maze_title": "Labirintos",
+  "setting_game_maze_title": "Labirinto Magnético",
   "setting_game_maze_desc": "Reiniciar progresso: Labirintos.",
   "setting_game_maze_sticker_desc": "Reiniciar adesivos coletados: Labirintos.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Um magnífico templo no Camboja",
   "landmark_colosseum_title": "Coliseu",
   "landmark_colosseum_desc": "Uma enorme arena circular na Itália",
+  "landmark_triumphalarch_title": "Arco do Triunfo",
+  "landmark_triumphalarch_desc": "Um magnífico monumento na França",
 
   "rest_modal_adult_title": "Espere! Vamos chamar um adulto!",
   "rest_modal_adult_desc": "Vamos brincar com um adulto de confiança!",

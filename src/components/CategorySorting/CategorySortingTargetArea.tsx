@@ -9,7 +9,7 @@ import type {
   CategorySortingObject,
   CategorySortingTarget,
 } from "../../generators/classification/generateCategorySortingProblem";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import i18n from "../../i18n";
 
 type CategorySortingTargetAreaProps = {

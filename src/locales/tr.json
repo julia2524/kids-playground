@@ -17,14 +17,14 @@
   "filter_classification": "Gruplama",
   "filter_pattern": "Örüntüler",
   "filter_puzzle": "Yapbozlar",
-  "filter_maze": "Labirentler",
+  "filter_maze": "Mıknatıs Labirenti",
   "game_classification_title": "Gruplama Oyunları",
   "game_classification_desc": "Aynı olanları bulalım mı?",
   "game_pattern_title": "Örüntüler",
   "game_pattern_desc": "Örüntünün kuralını bulalım mı?",
   "game_puzzle_title": "Yapbozlar",
   "game_puzzle_desc": "Parçaları birleştirelim mi?",
-  "game_maze_title": "Labirentler",
+  "game_maze_title": "Mıknatıs Labirenti",
   "game_maze_desc": "Yolu bulalım mı?",
   "coming_soon": "Yeni oyunlar\nyakında geliyor!",
   "nav_home": "Ana Sayfa",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Örüntünün kuralını bulalım mı?",
   "stage_puzzle_title": "Yapbozlar",
   "stage_puzzle_subtitle": "Parçaları birleştir, resmi tamamla!",
-  "stage_maze_title": "Labirentler",
+  "stage_maze_title": "Mıknatıs Labirenti",
   "stage_maze_subtitle": "Yolu bul, yola çıkalım!",
 
   "color_natural": "Özgün",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Çıkartma Albümünü Sıfırla",
   "reset_stickerbook_desc": "Toplanan tüm çıkartmaları başlangıç durumuna döndürür.",
 
-  "setting_game_maze_title": "Labirentler",
+  "setting_game_maze_title": "Mıknatıs Labirenti",
   "setting_game_maze_desc": "Oyun ilerlemesini sıfırla: Labirentler.",
   "setting_game_maze_sticker_desc": "Toplanan çıkartmaları sıfırla: Labirentler.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Kamboçya'daki görkemli tapınak",
   "landmark_colosseum_title": "Kolezyum",
   "landmark_colosseum_desc": "İtalya'daki devasa yuvarlak arena",
+  "landmark_triumphalarch_title": "Zafer Takı",
+  "landmark_triumphalarch_desc": "Fransa'daki görkemli anıt",
 
   "rest_modal_adult_title": "Dur! Bir büyüğümüzü çağıralım!",
   "rest_modal_adult_desc": "Güvendiğimiz bir yetişkinle oynayalım!",

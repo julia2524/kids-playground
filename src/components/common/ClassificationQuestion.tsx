@@ -3,7 +3,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import styled from "styled-components/native";
 import { AppText } from "../../utils/AppText";
 import i18n from "../../i18n";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 type QuestionProps = {
   text?: string;

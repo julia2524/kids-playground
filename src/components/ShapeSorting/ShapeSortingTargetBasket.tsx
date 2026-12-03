@@ -14,7 +14,7 @@ import {
   ShapeSortingTarget,
   SimpleShapeObject,
 } from "../../generators/classification/generateShapeSortingProblem";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import i18n from "../../i18n";
 import { ObjectArtwork, StickerPlacement } from "./ShapeSortingObjectComponent";
 import { colors } from "../../design-system/tokens/colors";

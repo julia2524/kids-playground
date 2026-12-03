@@ -17,14 +17,14 @@
   "filter_classification": "分類",
   "filter_pattern": "規律遊戲",
   "filter_puzzle": "拼圖",
-  "filter_maze": "迷宮",
+  "filter_maze": "磁鐵迷宮",
   "game_classification_title": "分類遊戲",
   "game_classification_desc": "找找相同的東西吧！",
   "game_pattern_title": "規律遊戲",
   "game_pattern_desc": "找找排列的規律吧！",
   "game_puzzle_title": "拼圖",
   "game_puzzle_desc": "試著把拼圖塊拼起來吧！",
-  "game_maze_title": "迷宮",
+  "game_maze_title": "磁鐵迷宮",
   "game_maze_desc": "一起找路吧！",
   "coming_soon": "更多遊戲\n就要來啦！",
   "nav_home": "首頁",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "找找排列的規律吧！",
   "stage_puzzle_title": "拼圖",
   "stage_puzzle_subtitle": "拼好所有拼圖塊，完成圖畫吧！",
-  "stage_maze_title": "迷宮",
+  "stage_maze_title": "磁鐵迷宮",
   "stage_maze_subtitle": "找到路線，出發吧！",
 
   "color_natural": "原本顏色",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "重設貼紙冊",
   "reset_stickerbook_desc": "將收集的所有貼紙恢復為初始狀態。",
 
-  "setting_game_maze_title": "迷宮",
+  "setting_game_maze_title": "磁鐵迷宮",
   "setting_game_maze_desc": "重設遊戲進度：迷宮。",
   "setting_game_maze_sticker_desc": "重設已收集的貼紙：迷宮。",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "柬埔寨宏偉的寺廟",
   "landmark_colosseum_title": "羅馬競技場",
   "landmark_colosseum_desc": "義大利巨大的圓形競技場",
+  "landmark_triumphalarch_title": "凱旋門",
+  "landmark_triumphalarch_desc": "法國宏偉的紀念門",
 
   "rest_modal_adult_title": "等一下！請大人一起來吧！",
   "rest_modal_adult_desc": "和信任的大人一起玩吧！",

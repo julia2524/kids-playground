@@ -17,14 +17,14 @@
   "filter_classification": "분류",
   "filter_pattern": "패턴",
   "filter_puzzle": "퍼즐",
-  "filter_maze": "미로",
+  "filter_maze": "자석 미로",
   "game_classification_title": "분류 놀이",
   "game_classification_desc": "같은 것을 찾아볼까요?",
   "game_pattern_title": "패턴 놀이",
   "game_pattern_desc": "규칙을 찾아볼까요?",
   "game_puzzle_title": "퍼즐 맞추기",
   "game_puzzle_desc": "조각을 맞춰볼까요?",
-  "game_maze_title": "미로 찾기",
+  "game_maze_title": "자석 미로",
   "game_maze_desc": "길을 찾아갈까요?",
   "coming_soon": "다양한 게임이\n기다리고 있어요!",
   "nav_home": "홈",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "규칙을 찾아요!",
   "stage_puzzle_title": "퍼즐 맞추기",
   "stage_puzzle_subtitle": "조각을 맞춰 완성해요!",
-  "stage_maze_title": "미로 찾기",
+  "stage_maze_title": "자석 미로",
   "stage_maze_subtitle": "길을 찾아 출발해요!",
 
   "color_natural": "자연색",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "스티커북 초기화",
   "reset_stickerbook_desc": "수집한 모든 스티커를 초기 상태로 돌립니다.",
 
-  "setting_game_maze_title": "미로 찾기",
+  "setting_game_maze_title": "자석 미로",
   "setting_game_maze_desc": "미로 찾기 게임의 진행 기록을 초기화합니다.",
   "setting_game_maze_sticker_desc": "획득한 미로 찾기 스티커를 초기화합니다.",
 
@@ -967,6 +967,8 @@
   "landmark_angkorwat_desc": "캄보디아의 웅장한 사원",
   "landmark_colosseum_title": "콜로세움",
   "landmark_colosseum_desc": "이탈리아의 거대한 원형 경기장",
+  "landmark_triumphalarch_title": "개선문",
+  "landmark_triumphalarch_desc": "프랑스의 웅장한 기념문",
 
   "rest_modal_adult_title": "잠깐! 어른과 함께할게요!!",
   "rest_modal_adult_desc": "소중한 어른과 같이 놀아요!",

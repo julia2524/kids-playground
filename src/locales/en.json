@@ -17,14 +17,14 @@
   "filter_classification": "Sorting",
   "filter_pattern": "Patterns",
   "filter_puzzle": "Puzzles",
-  "filter_maze": "Mazes",
+  "filter_maze": "Magnet Maze",
   "game_classification_title": "Sorting Games",
   "game_classification_desc": "Shall we find things that match?",
   "game_pattern_title": "Patterns",
   "game_pattern_desc": "Can you spot the pattern?",
   "game_puzzle_title": "Puzzles",
   "game_puzzle_desc": "Shall we fit the pieces together?",
-  "game_maze_title": "Mazes",
+  "game_maze_title": "Magnet Maze",
   "game_maze_desc": "Shall we find the way?",
   "coming_soon": "More games are\non their way!",
   "nav_home": "Home",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Can you spot the pattern?",
   "stage_puzzle_title": "Puzzles",
   "stage_puzzle_subtitle": "Fit the pieces to finish the picture!",
-  "stage_maze_title": "Mazes",
+  "stage_maze_title": "Magnet Maze",
   "stage_maze_subtitle": "Find a path and off we go!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Reset Sticker Book",
   "reset_stickerbook_desc": "Return all collected stickers to their initial state.",
 
-  "setting_game_maze_title": "Mazes",
+  "setting_game_maze_title": "Magnet Maze",
   "setting_game_maze_desc": "Reset game progress: Mazes.",
   "setting_game_maze_sticker_desc": "Reset collected stickers: Mazes.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "A magnificent temple in Cambodia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "A giant circular arena in Italy",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "A magnificent monument in France",
 
   "rest_modal_adult_title": "Wait! Let's get a grown-up!",
   "rest_modal_adult_desc": "Let's play together with a trusted grown-up!",

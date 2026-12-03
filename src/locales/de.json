@@ -17,14 +17,14 @@
   "filter_classification": "Sortieren",
   "filter_pattern": "Musterspiele",
   "filter_puzzle": "Puzzles",
-  "filter_maze": "Labyrinthe",
+  "filter_maze": "Magnet-Labyrinth",
   "game_classification_title": "Sortierspiele",
   "game_classification_desc": "Finden wir die gleichen Dinge!",
   "game_pattern_title": "Musterspiele",
   "game_pattern_desc": "Findest du das Muster?",
   "game_puzzle_title": "Puzzles",
   "game_puzzle_desc": "Setzen wir die Teile zusammen!",
-  "game_maze_title": "Labyrinthe",
+  "game_maze_title": "Magnet-Labyrinth",
   "game_maze_desc": "Finden wir den Weg!",
   "coming_soon": "Weitere Spiele\nkommen bald!",
   "nav_home": "Start",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Findest du das Muster?",
   "stage_puzzle_title": "Puzzles",
   "stage_puzzle_subtitle": "Setze die Teile zum fertigen Bild zusammen!",
-  "stage_maze_title": "Labyrinthe",
+  "stage_maze_title": "Magnet-Labyrinth",
   "stage_maze_subtitle": "Finde den Weg und los geht's!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Stickerbuch zurücksetzen",
   "reset_stickerbook_desc": "Alle gesammelten Sticker in den Anfangszustand zurückversetzen.",
 
-  "setting_game_maze_title": "Labyrinthe",
+  "setting_game_maze_title": "Magnet-Labyrinth",
   "setting_game_maze_desc": "Spielstand zurücksetzen: Labyrinthe.",
   "setting_game_maze_sticker_desc": "Gesammelte Sticker zurücksetzen: Labyrinthe.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Ein prachtvoller Tempel in Kambodscha",
   "landmark_colosseum_title": "Kolosseum",
   "landmark_colosseum_desc": "Eine riesige Arena in Italien",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Ein prachtvolles Denkmal in Frankreich",
 
   "rest_modal_adult_title": "Moment! Holen wir einen Erwachsenen dazu!",
   "rest_modal_adult_desc": "Spielen wir mit einem vertrauten Erwachsenen!",

@@ -17,14 +17,14 @@
   "filter_classification": "वर्गीकरण",
   "filter_pattern": "ढाँचा",
   "filter_puzzle": "पजल",
-  "filter_maze": "भूलभुलैया",
+  "filter_maze": "चुम्बक भूलभुलैया",
   "game_classification_title": "वर्गीकरणका खेल",
   "game_classification_desc": "उस्तै चीजहरू खोजौँ!",
   "game_pattern_title": "ढाँचा",
   "game_pattern_desc": "ढाँचाको नियम पत्ता लगाऔँ!",
   "game_puzzle_title": "पजल",
   "game_puzzle_desc": "टुक्राहरू जोडौँ!",
-  "game_maze_title": "भूलभुलैया",
+  "game_maze_title": "चुम्बक भूलभुलैया",
   "game_maze_desc": "बाटो खोजौँ!",
   "coming_soon": "अझ धेरै खेलहरू\nचाँडै आउँदैछन्!",
   "nav_home": "गृहपृष्ठ",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "ढाँचाको नियम पत्ता लगाऔँ!",
   "stage_puzzle_title": "पजल",
   "stage_puzzle_subtitle": "टुक्राहरू जोडेर चित्र पूरा गर!",
-  "stage_maze_title": "भूलभुलैया",
+  "stage_maze_title": "चुम्बक भूलभुलैया",
   "stage_maze_subtitle": "बाटो खोज अनि अघि बढौँ!",
 
   "color_natural": "मूल",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "स्टिकर पुस्तक रिसेट गर्नुहोस्",
   "reset_stickerbook_desc": "सङ्कलित सबै स्टिकरलाई सुरुको अवस्थामा फर्काउँछ।",
 
-  "setting_game_maze_title": "भूलभुलैया",
+  "setting_game_maze_title": "चुम्बक भूलभुलैया",
   "setting_game_maze_desc": "खेलको प्रगति रिसेट गर्नुहोस्: भूलभुलैया।",
   "setting_game_maze_sticker_desc": "सङ्कलित स्टिकर रिसेट गर्नुहोस्: भूलभुलैया।",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "कम्बोडियाको भव्य मन्दिर",
   "landmark_colosseum_title": "कोलोसियम",
   "landmark_colosseum_desc": "इटालीको विशाल गोलाकार रंगशाला",
+  "landmark_triumphalarch_title": "आर्क दे त्रिओम्फ",
+  "landmark_triumphalarch_desc": "फ्रान्सको भव्य स्मारक ढोका",
 
   "rest_modal_adult_title": "पख! कुनै ठूलालाई बोलाऔँ!",
   "rest_modal_adult_desc": "विश्वासिलो ठूलो मान्छेसँग खेलौँ!",

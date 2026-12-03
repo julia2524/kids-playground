@@ -13,7 +13,7 @@ import { RootStackParamList } from "../../navigation/types";
 import { ASSETS } from "../../assets/assets";
 import AppHeader from "../../components/AppHeader";
 import i18n from "../../i18n";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { triggerHaptic } from "../../utils/haptic";
 import BannerAd from "../../services/BannerAd";
 
@@ -98,6 +98,7 @@ import { MoaiPuzzleScene } from "../../components/Puzzle/assets/landmark/MoaiPuz
 import { SaintBasilPuzzleScene } from "../../components/Puzzle/assets/landmark/SaintBasilPuzzleScene";
 import { AngkorWatPuzzleScene } from "../../components/Puzzle/assets/landmark/AngkorWatPuzzleScene";
 import { ColosseumPuzzleScene } from "../../components/Puzzle/assets/landmark/ColosseumPuzzleScene";
+import { TriumphalArchPuzzleScene } from "../../components/Puzzle/assets/landmark/TriumphalArchPuzzleScene";
 
 export type AnimalCharacterType =
   | "rabbit"
@@ -660,6 +661,13 @@ export const LANDMARK_CONFIGS: readonly PuzzleItemConfig[] = [
     accentColor: "#FF6FAE",
     cardBg: "#FFF0F5",
   },
+  {
+    id: "triumphalarch",
+    titleKey: "landmark_triumphalarch_title",
+    descKey: "landmark_triumphalarch_desc",
+    accentColor: "#FF6FAE",
+    cardBg: "#FFF0F5",
+  },
 ] as const;
 
 // ⭐ 각 아이템 ID에 맞는 SVG 일러스트를 렌더링하는 헬퍼 함수
@@ -818,6 +826,8 @@ export function renderPuzzleIllustration(id: string) {
       return <TajMahalPuzzleScene />;
     case "tokyotower":
       return <TokyoTowerPuzzleScene />;
+    case "triumphalarch":
+      return <TriumphalArchPuzzleScene />;
     case "greatwall":
       return <GreatWallPuzzleScene />;
     case "sagradafamilia":

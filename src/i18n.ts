@@ -143,13 +143,39 @@ i18n.enableFallback = true;
 i18n.defaultLocale = "en";
 
 // 6. 기기 언어 감지 및 표준화 적용
-const deviceLocale =
-  getLocales()[0]?.languageTag || getLocales()[0]?.languageCode || "en";
-if (deviceLocale in translations) {
-  i18n.locale = deviceLocale;
-} else {
-  i18n.locale = "en";
-}
+// const deviceLocale =
+//   getLocales()[0]?.languageTag || getLocales()[0]?.languageCode || "en";
+// if (deviceLocale in translations) {
+//   i18n.locale = deviceLocale;
+// } else {
+//   i18n.locale = "en";
+// }
+
+// 6. 기기 언어 감지 및 표준화 적용
+const resolveSupportedLocale = (): SupportedLanguage => {
+  const first = getLocales()[0];
+  const tag = first?.languageTag || "";
+  const code = first?.languageCode || "";
+
+  if (tag in translations) {
+    return tag as SupportedLanguage;
+  }
+
+  if (tag.startsWith("zh-Hant") || tag.includes("TW") || tag.includes("HK")) {
+    return "zh-Hant";
+  }
+  if (tag.startsWith("zh")) {
+    return "zh-Hans";
+  }
+
+  if (code in translations) {
+    return code as SupportedLanguage;
+  }
+
+  return "en";
+};
+
+i18n.locale = resolveSupportedLocale();
 
 /**
  * RTL 언어 여부를 확인하고 레이아웃 방향을 변경한 뒤 앱을 재시작합니다.

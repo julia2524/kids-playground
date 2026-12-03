@@ -17,14 +17,14 @@
   "filter_classification": "Tri",
   "filter_pattern": "Jeux de suites",
   "filter_puzzle": "Puzzles",
-  "filter_maze": "Labyrinthes",
+  "filter_maze": "Labyrinthe Magnétique",
   "game_classification_title": "Jeux de tri",
   "game_classification_desc": "Trouvons ce qui va ensemble !",
   "game_pattern_title": "Jeux de suites",
   "game_pattern_desc": "Trouvons la règle de la suite !",
   "game_puzzle_title": "Puzzles",
   "game_puzzle_desc": "Assemblons les pièces !",
-  "game_maze_title": "Labyrinthes",
+  "game_maze_title": "Labyrinthe Magnétique",
   "game_maze_desc": "Trouvons le chemin !",
   "coming_soon": "D'autres jeux\narrivent bientôt !",
   "nav_home": "Accueil",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Trouvons la règle de la suite !",
   "stage_puzzle_title": "Puzzles",
   "stage_puzzle_subtitle": "Assemble les pièces pour finir l'image !",
-  "stage_maze_title": "Labyrinthes",
+  "stage_maze_title": "Labyrinthe Magnétique",
   "stage_maze_subtitle": "Trouve le chemin et c'est parti !",
 
   "color_natural": "D'origine",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Réinitialiser le livre d'autocollants",
   "reset_stickerbook_desc": "Remet tous les autocollants collectés à leur état initial.",
 
-  "setting_game_maze_title": "Labyrinthes",
+  "setting_game_maze_title": "Labyrinthe Magnétique",
   "setting_game_maze_desc": "Réinitialiser la progression : Labyrinthes.",
   "setting_game_maze_sticker_desc": "Réinitialiser les autocollants collectés : Labyrinthes.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Un magnifique temple au Cambodge",
   "landmark_colosseum_title": "Colisée",
   "landmark_colosseum_desc": "Une immense arène circulaire en Italie",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Un magnifique monument en France",
 
   "rest_modal_adult_title": "Un instant ! Appelons un adulte !",
   "rest_modal_adult_desc": "Jouons avec un adulte de confiance !",

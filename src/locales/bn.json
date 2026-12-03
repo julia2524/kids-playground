@@ -17,14 +17,14 @@
   "filter_classification": "বাছাই",
   "filter_pattern": "বিন্যাস",
   "filter_puzzle": "পাজল",
-  "filter_maze": "গোলকধাঁধা",
+  "filter_maze": "চুম্বক গোলকধাঁধা",
   "game_classification_title": "বাছাইয়ের খেলা",
   "game_classification_desc": "একই রকম জিনিস খুঁজি!",
   "game_pattern_title": "বিন্যাস",
   "game_pattern_desc": "বিন্যাসের নিয়ম খুঁজি!",
   "game_puzzle_title": "পাজল",
   "game_puzzle_desc": "টুকরোগুলো জোড়া লাগাই!",
-  "game_maze_title": "গোলকধাঁধা",
+  "game_maze_title": "চুম্বক গোলকধাঁধা",
   "game_maze_desc": "পথ খুঁজি!",
   "coming_soon": "আরও খেলা\nশিগগিরই আসছে!",
   "nav_home": "হোম",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "বিন্যাসের নিয়ম খুঁজি!",
   "stage_puzzle_title": "পাজল",
   "stage_puzzle_subtitle": "টুকরো জুড়ে ছবি সম্পূর্ণ করো!",
-  "stage_maze_title": "গোলকধাঁধা",
+  "stage_maze_title": "চুম্বক গোলকধাঁধা",
   "stage_maze_subtitle": "পথ খুঁজে চলো এগিয়ে যাই!",
 
   "color_natural": "মূল",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "স্টিকার বই রিসেট করুন",
   "reset_stickerbook_desc": "সংগ্রহ করা সব স্টিকার শুরুর অবস্থায় ফিরিয়ে দিন।",
 
-  "setting_game_maze_title": "গোলকধাঁধা",
+  "setting_game_maze_title": "চুম্বক গোলকধাঁধা",
   "setting_game_maze_desc": "খেলার অগ্রগতি রিসেট করুন: গোলকধাঁধা।",
   "setting_game_maze_sticker_desc": "সংগৃহীত স্টিকার রিসেট করুন: গোলকধাঁধা।",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "কম্বোডিয়ার মহিমান্বিত মন্দির",
   "landmark_colosseum_title": "কলোসিয়াম",
   "landmark_colosseum_desc": "ইতালির বিশাল গোলাকার স্টেডিয়াম",
+  "landmark_triumphalarch_title": "আর্ক দে ত্রিয়ঁফ",
+  "landmark_triumphalarch_desc": "ফ্রান্সের মহিমান্বিত স্মৃতিস্তম্ভ",
 
   "rest_modal_adult_title": "দাঁড়াও! কোনো বড়কে ডাকি!",
   "rest_modal_adult_desc": "ভরসার কোনো বড়র সঙ্গে খেলি!",

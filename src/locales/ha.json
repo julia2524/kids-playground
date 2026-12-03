@@ -17,14 +17,14 @@
   "filter_classification": "Rarrabawa",
   "filter_pattern": "Tsari",
   "filter_puzzle": "Haɗa Hoto",
-  "filter_maze": "Hanyoyi Masu Sarƙaƙiya",
+  "filter_maze": "Maze na Maganadisu",
   "game_classification_title": "Wasannin Rarrabawa",
   "game_classification_desc": "Mu nemo abubuwa iri ɗaya!",
   "game_pattern_title": "Tsari",
   "game_pattern_desc": "Mu gano ƙa'idar tsarin!",
   "game_puzzle_title": "Haɗa Hoto",
   "game_puzzle_desc": "Mu haɗa gutsattsarin!",
-  "game_maze_title": "Hanyoyi Masu Sarƙaƙiya",
+  "game_maze_title": "Maze na Maganadisu",
   "game_maze_desc": "Mu nemo hanya!",
   "coming_soon": "Ƙarin wasanni\nsuna nan tafe!",
   "nav_home": "Gida",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Mu gano ƙa'idar tsarin!",
   "stage_puzzle_title": "Haɗa Hoto",
   "stage_puzzle_subtitle": "Haɗa gutsattsarin, a kammala hoton!",
-  "stage_maze_title": "Hanyoyi Masu Sarƙaƙiya",
+  "stage_maze_title": "Maze na Maganadisu",
   "stage_maze_subtitle": "Nemo hanya, mu tafi!",
 
   "color_natural": "Na Asali",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Mayar da Littafin Sitika Farko",
   "reset_stickerbook_desc": "Mayar da duk sitikar da aka tara zuwa yanayin farko.",
 
-  "setting_game_maze_title": "Hanyoyi Masu Sarƙaƙiya",
+  "setting_game_maze_title": "Maze na Maganadisu",
   "setting_game_maze_desc": "Mayar da ci gaban wasa farko: Hanyoyi Masu Sarƙaƙiya.",
   "setting_game_maze_sticker_desc": "Mayar da sitikar da aka tara farko: Hanyoyi Masu Sarƙaƙiya.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Babban haikali mai ban sha'awa a Cambodia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Babban filin wasa mai zagaye a Italiya",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Babban abin tunawa a Faransa",
 
   "rest_modal_adult_title": "Dakata! Mu kira babba!",
   "rest_modal_adult_desc": "Mu yi wasa tare da babban da muka yarda da shi!",

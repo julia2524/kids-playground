@@ -7,7 +7,7 @@ import i18n from "../../i18n"; // 상대 경로 확인 필요
 import ColorSortingTargetBasket from "./ColorSortingTargetBasket";
 import type { StickerPlacement } from "./ColorSortingObjectComponent";
 
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { COLOR_LABELS } from "../../generators/classification/generateColorSortingProblem";
 import { ColorSortingProblem } from "../../types/Classification/Color/colorSotringTypes";
 

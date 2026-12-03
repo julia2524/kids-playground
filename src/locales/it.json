@@ -17,14 +17,14 @@
   "filter_classification": "Classificare",
   "filter_pattern": "Sequenze",
   "filter_puzzle": "Puzzle",
-  "filter_maze": "Labirinti",
+  "filter_maze": "Labirinto Magnetico",
   "game_classification_title": "Giochi di classificazione",
   "game_classification_desc": "Troviamo le cose uguali!",
   "game_pattern_title": "Sequenze",
   "game_pattern_desc": "Scopriamo la regola della sequenza!",
   "game_puzzle_title": "Puzzle",
   "game_puzzle_desc": "Uniamo i pezzi!",
-  "game_maze_title": "Labirinti",
+  "game_maze_title": "Labirinto Magnetico",
   "game_maze_desc": "Troviamo la strada!",
   "coming_soon": "Altri giochi\nstanno arrivando!",
   "nav_home": "Home",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Scopriamo la regola della sequenza!",
   "stage_puzzle_title": "Puzzle",
   "stage_puzzle_subtitle": "Unisci i pezzi per completare l'immagine!",
-  "stage_maze_title": "Labirinti",
+  "stage_maze_title": "Labirinto Magnetico",
   "stage_maze_subtitle": "Trova la strada e partiamo!",
 
   "color_natural": "Originale",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Azzera l'album di adesivi",
   "reset_stickerbook_desc": "Riporta tutti gli adesivi raccolti allo stato iniziale.",
 
-  "setting_game_maze_title": "Labirinti",
+  "setting_game_maze_title": "Labirinto Magnetico",
   "setting_game_maze_desc": "Azzera i progressi: Labirinti.",
   "setting_game_maze_sticker_desc": "Azzera gli adesivi raccolti: Labirinti.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Un magnifico tempio in Cambogia",
   "landmark_colosseum_title": "Colosseo",
   "landmark_colosseum_desc": "Un'enorme arena circolare in Italia",
+  "landmark_triumphalarch_title": "Arco di Trionfo",
+  "landmark_triumphalarch_desc": "Un magnifico monumento in Francia",
 
   "rest_modal_adult_title": "Aspetta! Chiamiamo un adulto!",
   "rest_modal_adult_desc": "Giochiamo con un adulto di fiducia!",

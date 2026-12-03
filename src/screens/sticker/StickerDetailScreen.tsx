@@ -45,7 +45,7 @@ import AppHeader from "../../components/AppHeader";
 
 import { AppText } from "../../utils/AppText";
 
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 import CustomAlert from "../../components/CustomAlert";
 

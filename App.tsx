@@ -6,7 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as SplashScreen from "expo-splash-screen";
 import mobileAds, { MaxAdContentRating } from "react-native-google-mobile-ads";
-import { LanguageProvider } from "./src/context/LangaugeContext";
+import { LanguageProvider } from "./src/context/LanguageContext";
 import AppNavigator from "./src/navigation/AppNavigator";
 import { theme } from "./src/design-system/theme";
 import { loadSavedLanguage } from "./src/i18n";

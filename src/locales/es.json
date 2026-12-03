@@ -17,14 +17,14 @@
   "filter_classification": "Clasificar",
   "filter_pattern": "Patrones",
   "filter_puzzle": "Puzles",
-  "filter_maze": "Laberintos",
+  "filter_maze": "Laberinto Magnético",
   "game_classification_title": "Juegos de clasificación",
   "game_classification_desc": "¡Busquemos lo que es igual!",
   "game_pattern_title": "Patrones",
   "game_pattern_desc": "¡Descubramos el patrón!",
   "game_puzzle_title": "Puzles",
   "game_puzzle_desc": "¡Juntemos las piezas!",
-  "game_maze_title": "Laberintos",
+  "game_maze_title": "Laberinto Magnético",
   "game_maze_desc": "¡Busquemos el camino!",
   "coming_soon": "¡Pronto llegarán\nmás juegos!",
   "nav_home": "Inicio",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "¡Descubramos el patrón!",
   "stage_puzzle_title": "Puzles",
   "stage_puzzle_subtitle": "¡Junta las piezas para completar la imagen!",
-  "stage_maze_title": "Laberintos",
+  "stage_maze_title": "Laberinto Magnético",
   "stage_maze_subtitle": "¡Encuentra el camino y vamos allá!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Reiniciar álbum de pegatinas",
   "reset_stickerbook_desc": "Devuelve todas las pegatinas a su estado inicial.",
 
-  "setting_game_maze_title": "Laberintos",
+  "setting_game_maze_title": "Laberinto Magnético",
   "setting_game_maze_desc": "Reiniciar progreso: Laberintos.",
   "setting_game_maze_sticker_desc": "Reiniciar pegatinas conseguidas: Laberintos.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Un majestuoso templo de Camboya",
   "landmark_colosseum_title": "Coliseo",
   "landmark_colosseum_desc": "Una enorme arena circular en Italia",
+  "landmark_triumphalarch_title": "Arco del Triunfo",
+  "landmark_triumphalarch_desc": "Un magnífico monumento de Francia",
 
   "rest_modal_adult_title": "¡Espera! ¡Busquemos a un adulto!",
   "rest_modal_adult_desc": "¡Juguemos con un adulto de confianza!",

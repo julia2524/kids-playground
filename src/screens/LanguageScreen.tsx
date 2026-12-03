@@ -13,7 +13,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 // 💡 프로젝트 경로 구조에 맞춘 임포트
 import AppHeader from "../components/AppHeader"; // 혹은 올바른 경로
 import GradientBackground from "../design-system/components/GradientBackground"; // 혹은 올바른 경로
-import { useLanguage } from "../context/LangaugeContext";
+import { useLanguage } from "../context/LanguageContext";
 import i18n, { SupportedLanguage } from "../i18n";
 import { LANGUAGE_OPTIONS, LanguageOption } from "../constants/languages";
 

@@ -24,7 +24,7 @@ import type {
 
 import i18n from "../../../i18n";
 
-import { useLanguage } from "../../../context/LangaugeContext";
+import { useLanguage } from "../../../context/LanguageContext";
 import { colors } from "../../../design-system/tokens/colors";
 import PuzzleTutorialOverlay from "../../Tutorial/PuzzleTutorialOverlay";
 import { AppText } from "../../../utils/AppText";

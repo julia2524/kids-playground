@@ -17,14 +17,14 @@
   "filter_classification": "Sortowanie",
   "filter_pattern": "Wzory",
   "filter_puzzle": "Puzzle",
-  "filter_maze": "Labirynty",
+  "filter_maze": "Magnetyczny Labirynt",
   "game_classification_title": "Zabawy w sortowanie",
   "game_classification_desc": "Znajdźmy takie same rzeczy!",
   "game_pattern_title": "Wzory",
   "game_pattern_desc": "Odkryjmy regułę wzoru!",
   "game_puzzle_title": "Puzzle",
   "game_puzzle_desc": "Połączmy elementy!",
-  "game_maze_title": "Labirynty",
+  "game_maze_title": "Magnetyczny Labirynt",
   "game_maze_desc": "Znajdźmy drogę!",
   "coming_soon": "Więcej gier\njuż wkrótce!",
   "nav_home": "Start",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Odkryjmy regułę wzoru!",
   "stage_puzzle_title": "Puzzle",
   "stage_puzzle_subtitle": "Połącz elementy i dokończ obrazek!",
-  "stage_maze_title": "Labirynty",
+  "stage_maze_title": "Magnetyczny Labirynt",
   "stage_maze_subtitle": "Znajdź drogę i ruszaj!",
 
   "color_natural": "Oryginalny",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Resetuj album naklejek",
   "reset_stickerbook_desc": "Przywraca wszystkie zebrane naklejki do stanu początkowego.",
 
-  "setting_game_maze_title": "Labirynty",
+  "setting_game_maze_title": "Magnetyczny Labirynt",
   "setting_game_maze_desc": "Resetuj postępy gry: Labirynty.",
   "setting_game_maze_sticker_desc": "Resetuj zebrane naklejki: Labirynty.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Wspaniała świątynia w Kambodży",
   "landmark_colosseum_title": "Koloseum",
   "landmark_colosseum_desc": "Ogromna okrągła arena we Włoszech",
+  "landmark_triumphalarch_title": "Łuk Triumfalny",
+  "landmark_triumphalarch_desc": "Wspaniały pomnik we Francji",
 
   "rest_modal_adult_title": "Chwileczkę! Zawołajmy dorosłego!",
   "rest_modal_adult_desc": "Bawmy się z zaufanym dorosłym!",

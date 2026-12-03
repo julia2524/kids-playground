@@ -1,4 +1,4 @@
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { classificationItems } from "../../data/classification/classificationItems";
 import i18n from "../../i18n";
 import { SizeSortingLevels } from "../../types/Classification/Size/sizeSortingLevels";

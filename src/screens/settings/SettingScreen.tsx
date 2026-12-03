@@ -21,7 +21,7 @@ import {
 } from "../../components/GuardianNotice/getGuardianNoticeEnabled";
 import { resetUnlockedStickers } from "../../utils/asyncStorage/stickerStorage";
 import LanguageSwitcher from "../../components/common/LanguageSwitcher";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { useBackgroundMusic } from "../../utils/BackgroundMusicContext";
 import {
   getCorrectEffectEnabled,

@@ -17,14 +17,14 @@
   "filter_classification": "دسته‌بندی",
   "filter_pattern": "الگوها",
   "filter_puzzle": "پازل‌ها",
-  "filter_maze": "هزارتوها",
+  "filter_maze": "هزارتوی آهنربایی",
   "game_classification_title": "بازی‌های دسته‌بندی",
   "game_classification_desc": "چیزهای مثل هم را پیدا کنیم!",
   "game_pattern_title": "الگوها",
   "game_pattern_desc": "قاعدهٔ الگو را پیدا کنیم!",
   "game_puzzle_title": "پازل‌ها",
   "game_puzzle_desc": "تکه‌ها را کنار هم بگذاریم!",
-  "game_maze_title": "هزارتوها",
+  "game_maze_title": "هزارتوی آهنربایی",
   "game_maze_desc": "راه را پیدا کنیم!",
   "coming_soon": "بازی‌های بیشتر\nبه‌زودی می‌آیند!",
   "nav_home": "خانه",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "قاعدهٔ الگو را پیدا کنیم!",
   "stage_puzzle_title": "پازل‌ها",
   "stage_puzzle_subtitle": "تکه‌ها را بچین و تصویر را کامل کن!",
-  "stage_maze_title": "هزارتوها",
+  "stage_maze_title": "هزارتوی آهنربایی",
   "stage_maze_subtitle": "راه را پیدا کن تا راه بیفتیم!",
 
   "color_natural": "اصلی",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "بازنشانی دفتر برچسب",
   "reset_stickerbook_desc": "همهٔ برچسب‌های جمع‌شده را به حالت اولیه برمی‌گرداند.",
 
-  "setting_game_maze_title": "هزارتوها",
+  "setting_game_maze_title": "هزارتوی آهنربایی",
   "setting_game_maze_desc": "بازنشانی پیشرفت بازی: هزارتوها.",
   "setting_game_maze_sticker_desc": "بازنشانی برچسب‌های جمع‌شده: هزارتوها.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "معبد باشکوه کامبوج",
   "landmark_colosseum_title": "کلوسئوم",
   "landmark_colosseum_desc": "آمفی‌تئاتر بزرگ دایره‌ای در ایتالیا",
+  "landmark_triumphalarch_title": "طاق پیروزی",
+  "landmark_triumphalarch_desc": "بنای باشکوه فرانسه",
 
   "rest_modal_adult_title": "صبر کن! یک بزرگ‌تر را صدا کنیم!",
   "rest_modal_adult_desc": "با یک بزرگ‌تر مورداعتماد بازی کنیم!",

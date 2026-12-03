@@ -8,7 +8,7 @@ import i18n, { SupportedLanguage } from "../../i18n";
 import { LANGUAGE_OPTIONS, LanguageOption } from "../../constants/languages";
 import { AppText } from "../../utils/AppText";
 import { triggerHaptic } from "../../utils/haptic";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 interface LanguageSwitcherProps {
   onLanguageChange?: () => void;

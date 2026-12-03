@@ -21,7 +21,7 @@ import { resetProgress } from "../../utils/asyncStorage/progressStorage";
 import { resetUnlockedStickers } from "../../utils/asyncStorage/stickerStorage";
 import { resetPuzzleProgressByCharacters } from "../../utils/asyncStorage/puzzleProgressStorage";
 import { triggerHaptic } from "../../utils/haptic";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { clearAllStickerDrawings } from "../../utils/asyncStorage/stickerArtworkStorage";
 
 type NavigationProp = NativeStackNavigationProp<
@@ -129,6 +129,7 @@ const PUZZLE_RESET_ITEMS: readonly PuzzleResetItem[] = [
       "saintbasil",
       "angkorwat",
       "colosseum",
+      "triumphalarch",
     ],
   },
 ];

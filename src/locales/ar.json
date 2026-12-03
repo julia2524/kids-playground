@@ -17,14 +17,14 @@
   "filter_classification": "التصنيف",
   "filter_pattern": "الأنماط",
   "filter_puzzle": "الأحجيات",
-  "filter_maze": "المتاهات",
+  "filter_maze": "متاهة المغناطيس",
   "game_classification_title": "ألعاب التصنيف",
   "game_classification_desc": "لنجد الأشياء المتشابهة!",
   "game_pattern_title": "الأنماط",
   "game_pattern_desc": "لنكتشف قاعدة النمط!",
   "game_puzzle_title": "الأحجيات",
   "game_puzzle_desc": "لنجمع القطع معًا!",
-  "game_maze_title": "المتاهات",
+  "game_maze_title": "متاهة المغناطيس",
   "game_maze_desc": "لنجد الطريق!",
   "coming_soon": "ألعاب أخرى\nقادمة قريبًا!",
   "nav_home": "الرئيسية",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "لنكتشف قاعدة النمط!",
   "stage_puzzle_title": "الأحجيات",
   "stage_puzzle_subtitle": "اجمع القطع لإكمال الصورة!",
-  "stage_maze_title": "المتاهات",
+  "stage_maze_title": "متاهة المغناطيس",
   "stage_maze_subtitle": "اعثر على الطريق وهيا ننطلق!",
 
   "color_natural": "أصلي",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "إعادة ضبط دفتر الملصقات",
   "reset_stickerbook_desc": "إعادة كل الملصقات التي جمعتها إلى حالتها الأولى.",
 
-  "setting_game_maze_title": "المتاهات",
+  "setting_game_maze_title": "متاهة المغناطيس",
   "setting_game_maze_desc": "إعادة ضبط تقدم اللعبة: المتاهات.",
   "setting_game_maze_sticker_desc": "إعادة ضبط الملصقات المجموعة: المتاهات.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "معبد مهيب في كمبوديا",
   "landmark_colosseum_title": "الكولوسيوم",
   "landmark_colosseum_desc": "مدرج ضخم في إيطاليا",
+  "landmark_triumphalarch_title": "قوس النصر",
+  "landmark_triumphalarch_desc": "نصب تذكاري مهيب في فرنسا",
 
   "rest_modal_adult_title": "لحظة! لنطلب من شخص بالغ أن يرافقنا!",
   "rest_modal_adult_desc": "لنلعب مع شخص بالغ نثق به!",

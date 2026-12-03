@@ -17,14 +17,14 @@
   "filter_classification": "Pengelasan",
   "filter_pattern": "Corak",
   "filter_puzzle": "Susun Gambar",
-  "filter_maze": "Pagar Sesat",
+  "filter_maze": "Maze Magnet",
   "game_classification_title": "Permainan Pengelasan",
   "game_classification_desc": "Mari cari yang sama!",
   "game_pattern_title": "Corak",
   "game_pattern_desc": "Mari cari aturan coraknya!",
   "game_puzzle_title": "Susun Gambar",
   "game_puzzle_desc": "Mari cantumkan kepingan!",
-  "game_maze_title": "Pagar Sesat",
+  "game_maze_title": "Maze Magnet",
   "game_maze_desc": "Mari cari jalan!",
   "coming_soon": "Lebih banyak permainan\nakan tiba tidak lama lagi!",
   "nav_home": "Utama",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Mari cari aturan coraknya!",
   "stage_puzzle_title": "Susun Gambar",
   "stage_puzzle_subtitle": "Cantumkan kepingan untuk melengkapkan gambar!",
-  "stage_maze_title": "Pagar Sesat",
+  "stage_maze_title": "Maze Magnet",
   "stage_maze_subtitle": "Cari jalan dan mari bergerak!",
 
   "color_natural": "Asal",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Tetapkan Semula Buku Pelekat",
   "reset_stickerbook_desc": "Kembalikan semua pelekat yang dikumpulkan ke keadaan asal.",
 
-  "setting_game_maze_title": "Pagar Sesat",
+  "setting_game_maze_title": "Maze Magnet",
   "setting_game_maze_desc": "Tetapkan semula kemajuan permainan: Pagar Sesat.",
   "setting_game_maze_sticker_desc": "Tetapkan semula pelekat yang dikumpulkan: Pagar Sesat.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Kuil yang megah di Kemboja",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Arena bulat yang besar di Itali",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Monumen megah di Perancis",
 
   "rest_modal_adult_title": "Tunggu! Mari panggil orang dewasa!",
   "rest_modal_adult_desc": "Mari bermain bersama orang dewasa yang dipercayai!",

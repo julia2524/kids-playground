@@ -19,7 +19,7 @@ import { RootStackParamList } from "../../navigation/types";
 import i18n from "../../i18n";
 import CustomAlert from "../../components/CustomAlert";
 import GuardianNoticeModal from "../../components/GuardianNotice/GuardianNoticeModal";
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { getGuardianNoticeEnabled } from "../../components/GuardianNotice/getGuardianNoticeEnabled";
 import { GameType } from "../../types/game";
 import { ASSETS } from "../../assets/assets";

@@ -17,14 +17,14 @@
   "filter_classification": "Mengelompokkan",
   "filter_pattern": "Pola",
   "filter_puzzle": "Puzzle",
-  "filter_maze": "Labirin",
+  "filter_maze": "Labirin Magnet",
   "game_classification_title": "Permainan Pengelompokan",
   "game_classification_desc": "Yuk, cari yang sama!",
   "game_pattern_title": "Pola",
   "game_pattern_desc": "Yuk, temukan polanya!",
   "game_puzzle_title": "Puzzle",
   "game_puzzle_desc": "Yuk, satukan potongannya!",
-  "game_maze_title": "Labirin",
+  "game_maze_title": "Labirin Magnet",
   "game_maze_desc": "Yuk, cari jalannya!",
   "coming_soon": "Game lainnya\nsegera hadir!",
   "nav_home": "Beranda",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Yuk, temukan polanya!",
   "stage_puzzle_title": "Puzzle",
   "stage_puzzle_subtitle": "Satukan potongannya hingga gambar selesai!",
-  "stage_maze_title": "Labirin",
+  "stage_maze_title": "Labirin Magnet",
   "stage_maze_subtitle": "Temukan jalan, lalu berangkat!",
 
   "color_natural": "Asli",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Reset Buku Stiker",
   "reset_stickerbook_desc": "Kembalikan semua stiker yang terkumpul ke kondisi awal.",
 
-  "setting_game_maze_title": "Labirin",
+  "setting_game_maze_title": "Labirin Magnet",
   "setting_game_maze_desc": "Reset progres game: Labirin.",
   "setting_game_maze_sticker_desc": "Reset stiker yang terkumpul: Labirin.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Kuil megah di Kamboja",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Arena melingkar raksasa di Italia",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Monumen megah di Prancis",
 
   "rest_modal_adult_title": "Tunggu! Ayo panggil orang dewasa!",
   "rest_modal_adult_desc": "Ayo bermain bersama orang dewasa tepercaya!",

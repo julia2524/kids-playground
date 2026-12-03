@@ -51,7 +51,7 @@ import { ASSETS } from "../../assets/assets";
 
 import useGameProgress from "../../hooks/useGameProgress";
 
-import { useLanguage } from "../../context/LangaugeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import i18n from "../../i18n";
 
 import { triggerHaptic } from "../../utils/haptic";
@@ -859,6 +859,10 @@ export default function StageMapScreen() {
       tokyotower: {
         title: i18n.t("landmark_tokyotower_title"),
         subtitle: i18n.t("landmark_tokyotower_desc"),
+      },
+      triumphalarch: {
+        title: i18n.t("landmark_triumphalarch_title"),
+        subtitle: i18n.t("landmark_triumphalarch_desc"),
       },
     }),
     [locale],

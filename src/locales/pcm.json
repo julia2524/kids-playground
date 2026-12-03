@@ -17,14 +17,14 @@
   "filter_classification": "Sorting",
   "filter_pattern": "Patterns",
   "filter_puzzle": "Puzzles",
-  "filter_maze": "Maze",
+  "filter_maze": "Magnet Maze",
   "game_classification_title": "Sorting Games",
   "game_classification_desc": "Make we find di ones wey match!",
   "game_pattern_title": "Patterns",
   "game_pattern_desc": "Make we find how di pattern dey follow!",
   "game_puzzle_title": "Puzzles",
   "game_puzzle_desc": "Make we join di pieces!",
-  "game_maze_title": "Maze",
+  "game_maze_title": "Magnet Maze",
   "game_maze_desc": "Make we find di road!",
   "coming_soon": "More games\ndey come soon!",
   "nav_home": "Home",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Make we find how di pattern dey follow!",
   "stage_puzzle_title": "Puzzles",
   "stage_puzzle_subtitle": "Join di pieces to finish di picture!",
-  "stage_maze_title": "Maze",
+  "stage_maze_title": "Magnet Maze",
   "stage_maze_subtitle": "Find di road, make we go!",
 
   "color_natural": "Original",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Reset Sticker Book",
   "reset_stickerbook_desc": "Return all di stickers wey you collect to how dem be for beginning.",
 
-  "setting_game_maze_title": "Maze",
+  "setting_game_maze_title": "Magnet Maze",
   "setting_game_maze_desc": "Reset game progress: Maze.",
   "setting_game_maze_sticker_desc": "Reset stickers wey you collect: Maze.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Big beautiful temple for Cambodia",
   "landmark_colosseum_title": "Colosseum",
   "landmark_colosseum_desc": "Big round arena for Italy",
+  "landmark_triumphalarch_title": "Arc de Triomphe",
+  "landmark_triumphalarch_desc": "Big monument for France",
 
   "rest_modal_adult_title": "Wait! Make we call grown-up!",
   "rest_modal_adult_desc": "Make we play with grown-up wey we trust!",

@@ -17,14 +17,14 @@
   "filter_classification": "گروہ بندی",
   "filter_pattern": "ترتیبی نمونے",
   "filter_puzzle": "پہیلیاں",
-  "filter_maze": "بھول بھلیاں",
+  "filter_maze": "مقناطیسی بھول بھلیاں",
   "game_classification_title": "گروہ بندی کے کھیل",
   "game_classification_desc": "آئیں، ایک جیسی چیزیں ڈھونڈیں!",
   "game_pattern_title": "ترتیبی نمونے",
   "game_pattern_desc": "آئیں، ترتیب کا اصول ڈھونڈیں!",
   "game_puzzle_title": "پہیلیاں",
   "game_puzzle_desc": "آئیں، ٹکڑے جوڑیں!",
-  "game_maze_title": "بھول بھلیاں",
+  "game_maze_title": "مقناطیسی بھول بھلیاں",
   "game_maze_desc": "آئیں، راستہ ڈھونڈیں!",
   "coming_soon": "مزید کھیل\nجلد آ رہے ہیں!",
   "nav_home": "ہوم",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "آئیں، ترتیب کا اصول ڈھونڈیں!",
   "stage_puzzle_title": "پہیلیاں",
   "stage_puzzle_subtitle": "ٹکڑے جوڑ کر تصویر مکمل کریں!",
-  "stage_maze_title": "بھول بھلیاں",
+  "stage_maze_title": "مقناطیسی بھول بھلیاں",
   "stage_maze_subtitle": "راستہ ڈھونڈیں، پھر چلتے ہیں!",
 
   "color_natural": "اصل",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "اسٹیکر بک ری سیٹ کریں",
   "reset_stickerbook_desc": "جمع کیے گئے تمام اسٹیکر ابتدائی حالت میں واپس لائیں۔",
 
-  "setting_game_maze_title": "بھول بھلیاں",
+  "setting_game_maze_title": "مقناطیسی بھول بھلیاں",
   "setting_game_maze_desc": "کھیل کی پیش رفت ری سیٹ کریں: بھول بھلیاں۔",
   "setting_game_maze_sticker_desc": "جمع کیے گئے اسٹیکر ری سیٹ کریں: بھول بھلیاں۔",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "کمبوڈیا کا شاندار مندر",
   "landmark_colosseum_title": "کولوسیئم",
   "landmark_colosseum_desc": "اٹلی کا عظیم گول میدان",
+  "landmark_triumphalarch_title": "طاقِ فتح",
+  "landmark_triumphalarch_desc": "فرانس کا شاندار یادگاری دروازہ",
 
   "rest_modal_adult_title": "ذرا رکیں! کسی بڑے کو بلائیں!",
   "rest_modal_adult_desc": "کسی قابلِ اعتماد بڑے کے ساتھ کھیلیں!",

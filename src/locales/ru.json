@@ -17,14 +17,14 @@
   "filter_classification": "Сортировка",
   "filter_pattern": "Закономерности",
   "filter_puzzle": "Пазлы",
-  "filter_maze": "Лабиринты",
+  "filter_maze": "Магнитный лабиринт",
   "game_classification_title": "Игры на сортировку",
   "game_classification_desc": "Найдём одинаковые предметы!",
   "game_pattern_title": "Закономерности",
   "game_pattern_desc": "Найдём закономерность!",
   "game_puzzle_title": "Пазлы",
   "game_puzzle_desc": "Соберём детали вместе!",
-  "game_maze_title": "Лабиринты",
+  "game_maze_title": "Магнитный лабиринт",
   "game_maze_desc": "Найдём дорогу!",
   "coming_soon": "Скоро появятся\nновые игры!",
   "nav_home": "Главная",
@@ -142,7 +142,7 @@
   "stage_pattern_subtitle": "Найдём закономерность!",
   "stage_puzzle_title": "Пазлы",
   "stage_puzzle_subtitle": "Собери детали, чтобы закончить картинку!",
-  "stage_maze_title": "Лабиринты",
+  "stage_maze_title": "Магнитный лабиринт",
   "stage_maze_subtitle": "Найди путь — и вперёд!",
 
   "color_natural": "Исходный",
@@ -169,7 +169,7 @@
   "reset_stickerbook_title": "Сброс альбома наклеек",
   "reset_stickerbook_desc": "Возвращает все собранные наклейки в исходное состояние.",
 
-  "setting_game_maze_title": "Лабиринты",
+  "setting_game_maze_title": "Магнитный лабиринт",
   "setting_game_maze_desc": "Сброс прогресса игры: Лабиринты.",
   "setting_game_maze_sticker_desc": "Сброс собранных наклеек: Лабиринты.",
 
@@ -966,6 +966,8 @@
   "landmark_angkorwat_desc": "Величественный храм Камбоджи",
   "landmark_colosseum_title": "Колизей",
   "landmark_colosseum_desc": "Огромный круглый амфитеатр в Италии",
+  "landmark_triumphalarch_title": "Триумфальная арка",
+  "landmark_triumphalarch_desc": "Величественный памятник Франции",
 
   "rest_modal_adult_title": "Подожди! Позовём взрослого!",
   "rest_modal_adult_desc": "Давай играть со взрослым, которому доверяем!",
